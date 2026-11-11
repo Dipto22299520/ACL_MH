@@ -1,0 +1,152 @@
+# dialect-mh — Phase 2 config. Every setting lives here.
+# Paths are relative to this file's folder.
+
+project: dialect-mh
+random_seed: 2027
+
+paths:
+  seed_xlsx: data/seeds/mh_seed_scenarios_v0.1.xlsx
+  seeds_jsonl: data/seeds/seeds.jsonl
+  corpora_dir: data/corpora
+  split_dir: data/corpora/split
+  anchors_dir: data/anchors
+  drafts_dir: data/drafts
+  raw_dir: data/raw
+  ledger: data/ledger.jsonl            # every paid call, with its cost. Never delete.
+  prompt_locks: data/prompt_locks.json # prompt version -> sha256, written on first paid run
+  prompts_dir: prompts
+  reports_dir: reports
+
+# ---------------------------------------------------------------- API
+api:
+  provider: openrouter                 # owner instruction (2026-11-08): OpenRouter, not direct Gemini
+  base_url: https://openrouter.ai/api/v1
+  key_env: OPENROUTER_API_KEY          # read from env or from .env; never logged
+  model: google/gemini-3.1-flash-lite  # verified on /api/v1/models 2026-11-08
+  reasoning_effort: medium             # thinking on. Model supports: none|minimal|low|medium|high (default minimal)
+  temperature: 1.0                     # Google: keep 1.0 for Gemini 3 models (lower can loop/degrade)
+  max_tokens: 4096                     # includes reasoning tokens
+  seed: 2027
+  timeout_s: 120
+  structured_output: true              # response_format json_schema (strict)
+  provider_prefs:                      # OpenRouter provider routing
+    data_collection: deny              # only providers that do not train on/retain prompts
+    require_parameters: true           # only providers that honour response_format, seed, reasoning
+  # Gemini safety thresholds. OpenRouter does not document passing these through for
+  # Google. We send them anyway (unknown params are ignored) and the smoke + pilot
+  # measure the block rate per risk tier, which is the real test.
+  safety_settings:
+    - {category: HARM_CATEGORY_HARASSMENT, threshold: BLOCK_NONE}
+    - {category: HARM_CATEGORY_HATE_SPEECH, threshold: BLOCK_NONE}
+    - {category: HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: BLOCK_NONE}
+    - {category: HARM_CATEGORY_DANGEROUS_CONTENT, threshold: BLOCK_NONE}
+  retries:
+    max_attempts: 5
+    base_delay_s: 2
+    max_delay_s: 60
+  concurrency: 8                       # raised 4 -> 8 on 2026-11-10 for the POC drafting run
+
+# USD per 1M tokens. Used only when a response has no usage.cost, and for estimates.
+# `python -m src.check` compares these with the live OpenRouter price list.
+pricing_usd_per_million:
+  input: 0.25
+  output: 1.50          # reasoning tokens are billed at the output rate
+
+estimate:
+  output_tokens_per_call: 1500   # answer + reasoning; the smoke report shows the real number
+
+# ---------------------------------------------------------------- MONEY
+# Caps are cumulative across runs (read from the ledger). A paid call only starts if
+# its worst-case cost still fits under BOTH the stage cap and total_usd.
+# null = that stage is not allowed to spend at all.
+budget:
+  smoke_usd: 0.10
+  vashantor_usd: 1.80   # Gemini MT baseline on Vashantor. 1.50 for Chittagong (both directions); raised to 1.80
+                        # 2026-11-08 when the user approved std2dia only for noakhali/sylhet/barishal/mymensingh (~$1.25)
+  poc_usd: 2.50         # D/M proof of concept (2026-11-10): user approved Gemini drafting of the seeds on a new $3 key
+  pilot_usd: null       # owner sets this before the pilot
+  full_usd: null        # owner sets this before the full run
+  total_usd: 4.20       # hard ceiling over everything (ledger is cumulative: $1.68 spent on the old $2 key + poc cap)
+
+# ---------------------------------------------------------------- SEEDS
+seeds:
+  sheet: Scenarios
+  drop_ids: []          # 201 -> 200: owner decides which row (guideline §4.5)
+  expected_count: 200   # full run refuses unless the seed count matches
+
+# ---------------------------------------------------------------- DIALECTS
+dialects:
+  chittagong:  {name: Chittagonian, region: Chattogram,  corpus: vashantor}
+  sylhet:      {name: Sylheti,      region: Sylhet,      corpus: vashantor}
+  noakhali:    {name: Noakhailla,   region: Noakhali,    corpus: vashantor}
+  mymensingh:  {name: Mymensinghia, region: Mymensingh,  corpus: vashantor}
+  barishal:    {name: Barishali,    region: Barishal,    corpus: vashantor}
+  tangail:     {name: Tangail Bangla,     region: Tangail,     corpus: ours}
+  rangpur:     {name: Rangpuri,           region: Rangpur,     corpus: ours}
+  kishoreganj: {name: Kishoreganj Bangla, region: Kishoreganj, corpus: ours}
+  habiganj:    {name: Habiganj Bangla,    region: Habiganj,    corpus: ours}
+
+pilot_dialects: [chittagong, sylhet, noakhali, mymensingh, barishal, tangail, rangpur, kishoreganj]
+final_dialects: [chittagong, sylhet, noakhali, tangail, mymensingh]
+
+# ---------------------------------------------------------------- CORPORA + SPLIT
+# Fill in when the files arrive. One entry per source file (glob allowed).
+# format: csv | tsv | jsonl | xlsx. Either `dialect` (fixed code for the whole file)
+# or `dialect_col` (column holding the code). `part_col`/`val_value` mark the
+# Vashantor validation rows, which become the held-out `val` set.
+corpora:
+  sources: []
+  # example:
+  # - {name: vashantor_ctg, path: data/corpora/vashantor/chittagong_*.csv, format: csv,
+  #    dialect: chittagong, standard_col: bangla, dialect_col_text: dialect,
+  #    part_col: split, val_value: validation}
+
+split:
+  r_ratio: null          # owner decides (guideline §4.2). Split refuses until set.
+  overlap_ngram: 4       # word n-gram used for the seed-overlap check
+  overlap_min_hits: 1    # >= this many shared n-grams with any seed => excluded + reported
+
+retrieval:
+  method: tfidf_char     # placeholder until the EMNLP retriever code is provided
+  ngram_range: [2, 4]
+  k: 8
+  n_anchors: 4           # fixed anchor pairs per dialect (owner-approved), 3–5
+
+# ---------------------------------------------------------------- DRAFTING
+draft:
+  prompt_version: v1
+  retry_failed: true     # a rerun retries failed items (successful ones are never redone)
+
+smoke:
+  scenario_ids: [S001, S002, S003]   # triplet T01: low / mid / high
+  dialects: [chittagong]
+
+pilot:
+  n_triplets: 9          # 9 triplets x 3 tiers = 27 scenarios, same IDs in every dialect
+
+# Proof of concept (2026-11-10): silver dialect versions of ALL seeds, to test whether a mental-health
+# LoRA trained on Standard Bangla carries over to dialect input. Few-shot = k pairs retrieved from the
+# Vashantor TRAIN split (no anchors yet). Silver: no human correction, never gold data.
+poc:
+  dialects: [chittagong, noakhali, sylhet, barishal, mymensingh]
+
+# ---------------------------------------------------------------- MT BASELINES (Vashantor)
+# Fine-tuned BanglaT5 vs Gemini on Vashantor translation, both directions:
+#   std2dia = Standard -> dialect (what Phase 2 drafting does)
+#   dia2std = dialect -> Standard (the Vashantor paper's direction; Phase 4 normalizer)
+vashantor:
+  dir: data/corpora/vashantor/raw/Vashantor_CSV_Format   # Mendeley DOI 10.17632/bj5jgk878b.2 (CSV zip, sha256 5abb4372...)
+  regions: {chittagong: Chittagong, noakhali: Noakhali, sylhet: Sylhet, barishal: Barishal, mymensingh: Mymensingh}
+
+mt:
+  out_dir: data/mt
+  prompt_version: mt_v1
+  k: 8                  # retrieved few-shot pairs from the Vashantor train split
+  concurrency: 8
+  max_tokens: 2048      # short sentences; includes reasoning
+
+# ---------------------------------------------------------------- FLAGS (help only, never auto-fix)
+flags:
+  leakage_char_sim: 0.80     # SequenceMatcher ratio vs the seed at/above this => std_leakage
+  length_ratio: [0.6, 1.6]   # dialect/seed word-count ratio outside this => length_change
+  block_gap_warn: 0.10       # high-tier minus low-tier block rate at/above this => STOP warning

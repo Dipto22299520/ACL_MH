@@ -1,0 +1,18 @@
+# secrets
+.env
+# data must never go to a public place (guideline §7)
+data/*
+!data/anchors/
+!data/corpora/
+data/anchors/*
+data/corpora/*
+!data/anchors/README.md
+!data/corpora/README.md
+# reports that contain dialect sentences, and tests that quote seed text
+reports/sylheti_samples.json
+reports/vashantor_chittagong.md
+tests/test_offline.py
+__pycache__/
+.pytest_cache/
+.pylibs/
+.pylibs5/

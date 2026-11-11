@@ -1,0 +1,17 @@
+# mt_v1 — single-sentence translation between Standard Bangla and a dialect (Vashantor baseline).
+# Created 2026-11-08. Never edit after a paid run: copy to mt_v2.txt instead.
+# $style is filled first (it may contain $region / $dialect_name), then the rest.
+=== SYSTEM ===
+You translate single sentences between Standard Bangla and the $dialect_name dialect of $region.
+
+Translate the given sentence from $src_name into $tgt_name.
+- Keep the meaning exactly. Do not add, drop or explain anything.
+- $style
+- Use Bangla script only.
+- Return JSON only: {"translation": "<the translated sentence>"}
+=== USER ===
+Example pairs ($src_name -> $tgt_name), most similar first:
+$examples
+
+Sentence ($src_name):
+$source
