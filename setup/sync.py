@@ -31,6 +31,17 @@ sys.path.insert(0, str(ROOT))
 from src.common import adapters_dir, feats_dir  # noqa: E402
 
 RETRAIN = ("mlora", "vthenm", "mlora_cd50", "vthenm_cd50", "cthenm")  # redone on the helper
+PASS_B = ("mlora", "vthenm", "mlora_cd50", "vthenm_cd50")
+EXTRA_TAGS = ("gold", "swap")
+FOLDS = 5
+
+
+def pass_b_complete(names_in_tar, m):
+    """every fold of every pass-B system, with both extra sets, is in the archive for model m"""
+    base = f"repo/data/poc/mh/{m}/"
+    need = [f"{base}preds_{s}_f{k}.jsonl" for s in PASS_B for k in range(FOLDS)]
+    need += [f"{base}extra/{t}_{s}_f{k}.jsonl" for t in EXTRA_TAGS for s in PASS_B for k in range(FOLDS)]
+    return all(n in names_in_tar for n in need)
 
 
 def homes():
@@ -123,10 +134,10 @@ def keep_model(arc, models):
             return parts[4] in models
         if parts[1:4] == ["data", "poc", "logs"]:
             return parts[-1] in {f"mh_{m}.log" for m in models}
-        return True
+        return False  # reports, stage markers, inputs: never from another machine when unpacking by model
     if parts[0] in ("adapters", "feats"):
         return len(parts) > 1 and parts[1] in models
-    return True
+    return parts[0] != "logs"
 
 
 # ------------------------------------------------------------------ commands
@@ -147,9 +158,26 @@ def cmd_handoff(a):
 def cmd_unpack(a):
     models = set(names(a.models))
     n = skipped = 0
+    drop = set()  # models whose pass B is unfinished in the archive: its retrained systems are left out
+    if a.drop_incomplete:
+        with tarfile.open(a.tar) as t:
+            all_names = set(t.getnames())
+        in_tar = {x.split("/")[4] for x in all_names if x.startswith("repo/data/poc/mh/") and x.count("/") >= 5}
+        for m in sorted(in_tar & models if models else in_tar):
+            done = pass_b_complete(all_names, m)
+            print(f"   {m}: pass B {'finished there, kept whole' if done else 'not finished there: ' + ', '.join(RETRAIN) + ' will be trained here'}")
+            if not done:
+                drop.add(m)
     with tarfile.open(a.tar) as t:
         for mem in t:
             if not mem.isfile() or not safe(mem.name):
+                continue
+            parts = mem.name.split("/")
+            if drop and parts[0] == "repo" and parts[1:4] == ["data", "poc", "mh"] and len(parts) > 5 \
+                    and parts[4] in drop and is_retrained("/".join(parts[5:])):
+                continue
+            if drop and parts[0] == "adapters" and len(parts) > 3 and parts[1] in drop and parts[2] == "folds" \
+                    and parts[3] in RETRAIN:
                 continue
             if mem.name.startswith("logs/") and not a.with_logs:
                 continue
@@ -227,6 +255,8 @@ def main():
     p.add_argument("--models", help="only these models (default: all in the tar)")
     p.add_argument("--keep-newer", action="store_true", help="do not overwrite files that are newer here")
     p.add_argument("--with-logs", action="store_true", help="also restore stage markers (helpers only)")
+    p.add_argument("--drop-incomplete", action="store_true",
+                   help="models whose pass B is unfinished in the archive: leave out their retrained systems")
     p = sub.add_parser("mirror")
     p.add_argument("--dst", required=True)
     p.add_argument("--models", required=True)
