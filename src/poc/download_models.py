@@ -10,6 +10,7 @@ tokenizer files. Each model lands in $DMH_MODELS/<org>__<name>. Re-running skips
 BanglaLLama: wave 1 fetches its LoRA repo and base; `src.poc.merge_adapter` builds the merged instruct model.
 """
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -53,24 +54,25 @@ def main():
     ap.add_argument("--repos", help="comma-separated override")
     a = ap.parse_args()
     ROOT.mkdir(parents=True, exist_ok=True)
-    # Waves 1-2 are public: send no token (the machine's HF_TOKEN env var is invalid).
-    # Wave 3 (gated) uses HF_TOKEN_POC from the git-ignored .env. Never printed.
-    token = False
-    if a.wave == 3:
-        env = Path(__file__).resolve().parents[2] / ".env"
-        if not env.exists():
-            raise SystemExit("wave 3 is gated: create .env with HF_TOKEN_POC=<your Hugging Face token>")
-        token = next((ln.split("=", 1)[1].strip() for ln in env.read_text(encoding="utf-8").splitlines()
-                      if ln.startswith("HF_TOKEN_POC=")), None)
-        if not token:
-            raise SystemExit("HF_TOKEN_POC missing from .env")
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from src.progress import bar
     repos = a.repos.split(",") if a.repos else WAVES[a.wave]
+    # Public repos: send no token (the Windows machine's HF_TOKEN env var is invalid).
+    # Gated repos (wave 3, also when named in --repos) use HF_TOKEN_POC: the environment variable (Colab secret)
+    # or the git-ignored .env. Never printed.
+    token = False
+    if set(repos) & set(WAVES[3]):
+        token = os.environ.get("HF_TOKEN_POC", "").strip() or None
+        env = Path(__file__).resolve().parents[2] / ".env"
+        if not token and env.exists():
+            token = next((ln.split("=", 1)[1].strip() for ln in env.read_text(encoding="utf-8").splitlines()
+                          if ln.startswith("HF_TOKEN_POC=")), None)
+        if not token:
+            raise SystemExit("gated models requested: set HF_TOKEN_POC (environment or .env) to your Hugging Face token")
     for repo in bar(repos, desc=f"download wave {a.wave if not a.repos else '-'}", unit="model"):
         try:
-            fetch(repo, token)
+            fetch(repo, token if repo in WAVES[3] else False)
         except Exception as e:  # keep going; report at the end of the line
             print(f"FAIL {repo:<62} {type(e).__name__}: {str(e).splitlines()[0][:160]}", flush=True)
 

@@ -1,7 +1,7 @@
 # The paper in one file: mental-health risk in Bangla dialects
 
-Status on 2026-11-19. Target: ACL 2027 via ARR (deadline 2027-01-04). Not submitted, no draft written yet.
-Every number below comes from a report in [reports/](reports/); each section links to its source.
+Status on 2026-12-17. Target: ACL 2027 via ARR (deadline 2027-01-04). Not submitted, no draft written yet.
+The full rerun on the BRAC DGX Spark ([RERUN.md](RERUN.md)) has not started yet. Every number below comes from a report in [reports/](reports/) of the Windows run (2026-11-08 to 11-22); each section links to its source.
 
 **Main caveat.** The dialect text behind E1–E9 is *silver*: Gemini drafts that no native speaker had corrected. All labels are the seed file's draft labels, which clinicians have not signed off yet.
 
@@ -13,12 +13,19 @@ The first native corrections came back on 2026-11-22: about 55 items in Chittago
 
 People in Bangladesh often write about distress in their regional dialect, not in Standard Bangla. We built a benchmark of help-seeking messages with clinician-designed risk labels, written in Standard Bangla and in 5 regional dialects. We then asked whether language models that learn to triage risk from Standard text still triage correctly when the same message comes in dialect.
 
-- **Part 1 (benchmark).** 201 clinician-designed seed messages, dialect versions drafted by Gemini, corrected by native speakers (in progress).
+- **Part 1 (benchmark).** 201 clinician-designed seed messages, dialect versions drafted by Gemini, corrected by native speakers (about 10% done).
+  - **Finding:** the Gemini drafts were too close to Standard Bangla. Native correction moved the text away from Standard in 74 of 91 corrected items (§4.6). LLM-drafted dialect data is homogenised, which fits the ACL 2027 theme.
 - **Part 2 (mechanism + mitigation):**
   - Models trained on Standard Bangla lose accuracy on dialect.
   - The information is still inside the model; what fails is reading it out.
   - The failure is largest when risk is **hinted** rather than stated outright. In dialect, M (§3) misses about 3 in 10 hinted high-risk messages.
   - A targeted training fix ("cue dropout") is being tested now.
+
+**Proposed headline** (not yet decided; to be fixed before the DGX results come in):
+
+> LLM-drafted dialect data is flattened toward Standard, so benchmarks built from it overstate how well triage models handle real dialect. The failure concentrates on hinted risk, because fine-tuned classifiers learn explicit cue phrases as a shortcut.
+
+Under this framing, Part 1 (homogenisation) and the gold check are the headline. Probes (E5), the swap test (E7) and cue dropout (E9) are supporting evidence.
 
 ---
 
@@ -40,7 +47,7 @@ The original plan is in [../guideline (2).md](<../guideline (2).md>). It was a l
 | **triplet** | 3 seeds that share one situation and condition and differ only in risk: low, mid, high (67 triplets) |
 | **cue span** | The words in a seed that carry the risk, marked in the seed file (about 2.6 per seed, about 34–36% of the text) |
 | **explicit / hinted** | Seed label `cue_type`: risk is stated outright (101 seeds) or only hinted (100 seeds) |
-| **silver / gold** | Silver = Gemini draft, uncorrected. Gold = corrected by a native speaker (none yet) |
+| **silver / gold** | Silver = Gemini draft, uncorrected (all 1,005). Gold = corrected by a native speaker: 91 versions of 54 items so far (§4.6), scored as an extra test set by every reader |
 | **M** (`mlora`) | LoRA trained on the mental-health task with **Standard** text only |
 | **D** (`vlora`) | LoRA trained on Vashantor dialect→Standard **translation** only (no mental health) |
 | **D→M** (`vthenm`) | D's adapter merged into the model, then M trained on top |
@@ -114,7 +121,7 @@ The original plan is in [../guideline (2).md](<../guideline (2).md>). It was a l
 - **Supervisor's check:** a Sylheti speaker judged Gemini's Sylheti output better than the Vashantor references.
 - **Does Gemini flatten dialect toward Standard?** Not on matched sentences. On the Vashantor test set, Gemini's dialect output is not closer to the Standard source than the human dialect reference is: −2.4 / +0.7 / −13.1 / +0.1 / −2.8 chrF++ (Ctg / Noa / Syl / Bar / Mym).
   - The mental-health drafts are closer to Standard (chrF++ 53.7 vs about 39 for Vashantor), probably because of the text type.
-  - So "LLMs homogenise dialect" is not a free result here. Native corrections are the real test.
+  - So "LLMs homogenise dialect" was not a free result here. Native corrections were the real test, and they **do** show flattening (§4.6). The two tests differ in text type: short Vashantor sentences vs emotional help-seeking messages.
 
 ### 4.5 Native-speaker curation, round 1 ([src/curation/export_xlsx.py](src/curation/export_xlsx.py))
 
@@ -176,18 +183,24 @@ The original plan is in [../guideline (2).md](<../guideline (2).md>). It was a l
       │
       ├─► Gemini 3.1 Flash-Lite + 8 Vashantor examples ──► 1,005 silver dialect drafts (+ dialect cue spans)
       │                                                       │
-      │                                                       └─► round-1 Excel files ──► native correction (pending)
+      │                                                       └─► round-1 Excel files ──► native correction (~10% back)
+      │                                                                                    │
+      │                     src/curation/import_gold.py ◄── all_dialects.xlsx ◄──────────┘
+      │                              └─► data/gold/items.jsonl (Standard + draft + gold, same scenarios)
       ▼
  items = 201 seeds × {Standard + 5 dialects} = 1,206 messages, 5 folds by triplet (seed 2027)
+      │        extra test sets scored by every fold's adapter: gold set, swap set (--extra)
       │
       ├─► fine-tuned readers (src/poc/mh_cls.py), per model × fold:
-      │        M, D, D→M, control→M, D translates→M, M-dia, M-both, (+ cue dropout variants)
-      │        scored by constrained option log-probability ──► data/poc/mh/<model>/preds_*.jsonl
+      │        M, D, D→M, control→M, D translates→M, M-dia, M-both, cue dropout variants
+      │        scored by constrained option log-probability ──► data/poc/mh/<model>/preds_*.jsonl, extra/*
+      │        fold adapters saved (--save-adapters) so new gold text is scored without retraining (--rescore)
       │
       ├─► frozen readers (src/mech/probe.py): hidden states per layer ──► ridge probes
-      │        ──► data/poc/mech/<model>/probe.json, probe_scores_*.pt
+      │        ──► data/poc/mech/<model>/probe.json, probe_scores_*.pt, swap/gold probe scores
       │
       └─► analysis (src/mech/*, src/poc/mh_report.py, mh_fair.py) ──► reports/*.md
+   all of it, in order: run_all.sh (RERUN.md)
 ```
 
 ### 5.2 Code map
@@ -199,9 +212,13 @@ The original plan is in [../guideline (2).md](<../guideline (2).md>). It was a l
 | [src/draft.py](src/draft.py), [src/llm.py](src/llm.py), [src/retrieve.py](src/retrieve.py), [src/flag.py](src/flag.py) | Gemini drafting: retrieval, API calls with spend ledger, automatic flags |
 | [src/mt/](src/mt/) | Vashantor MT baselines (BanglaT5, TigerLLM LoRA, Gemini) and their report |
 | [src/curation/export_xlsx.py](src/curation/export_xlsx.py) | Round-1 correction workbooks |
-| [src/poc/mh_cls.py](src/poc/mh_cls.py) | **Core trainer and scorer.** All fine-tuned systems; `--extra` scores extra item sets (swap set); `_cdNN` = cue dropout |
+| [src/curation/import_gold.py](src/curation/import_gold.py) | Returned corrections → `data/gold/` and the text report (coverage, edit size, homogenisation) |
+| [src/poc/mh_cls.py](src/poc/mh_cls.py) | **Core trainer and scorer.** All fine-tuned systems; `--extra a,b` scores extra item sets (gold, swap); `_cdNN` = cue dropout; `--save-adapters` / `--rescore`; `--train-seed` / `--out-root` for replicate seeds |
 | [src/poc/mh_report.py](src/poc/mh_report.py), [src/poc/mh_fair.py](src/poc/mh_fair.py) | F1 / recall report; calibrated F1 and triplet ranking test |
-| [src/poc/run_queue.py](src/poc/run_queue.py), [src/poc/download_models.py](src/poc/download_models.py) | Run all models in order; download the model pool to `D:\models` |
+| [src/poc/run_queue.py](src/poc/run_queue.py), [src/poc/download_models.py](src/poc/download_models.py) | Run all models in order; download the model pool to `$DMH_MODELS` |
+| [src/mech/gold_eval.py](src/mech/gold_eval.py) | Gold check: Standard vs draft vs corrected text, same scenarios, every reader |
+| [src/mech/extra/](src/mech/extra/) | Exploratory scripts behind E6 and the pooled E7 numbers |
+| [run_all.sh](run_all.sh), [setup/](setup/) | The full rerun, stage by stage; DGX Spark setup and environment check |
 | [src/mech/probe.py](src/mech/probe.py), [probe_report.py](src/mech/probe_report.py), [probe_ci.py](src/mech/probe_ci.py) | Layer-wise ridge probes, report, bootstrap CIs vs fine-tuned systems |
 | [src/mech/align_curve.py](src/mech/align_curve.py), [compare.py](src/mech/compare.py) | Task-free dialect–Standard alignment per layer (exploratory) |
 | [src/mech/swap.py](src/mech/swap.py) | Cue × context swap set: build, probe scoring, report |
@@ -230,7 +247,8 @@ The 3 "Stage 0" models used for the expensive experiments are Qwen3-1.7B, gemma-
 - **Fair comparisons:**
   - M-dia sees each scenario 5 times (once per dialect), matching M's 5 epochs;
   - M-both sees each scenario 6 times.
-- **Seeds:** one training seed (2027) everywhere so far.
+- **Seeds:** one training seed (2027) everywhere so far. The rerun has a replicate stage (2028, 2029; same folds) for the 3 Stage-0 models.
+- **Run-to-run noise:** retraining M with the same seed on the same machine reproduced 89% of predictions (bf16 GPU training is not bit-reproducible). F1 and ranking moved about 1 point, high-risk recall 2–3 points. Treat 1–2 point differences from a single run as noise.
 
 ### 5.5 How a model is scored
 
@@ -260,10 +278,12 @@ The 3 "Stage 0" models used for the expensive experiments are Qwen3-1.7B, gemma-
 
 ### 5.7 Environment
 
-- **Hardware:** RTX 5070 Ti 16 GB, Windows, run with `--gpu-fraction 0.88`.
-- **Libraries:** `.pylibs` (transformers 4.57.1) by default; `POC_PYLIBS=.pylibs5` (transformers 5.x) for Qwen3.5.
-- **Model files:** models in `D:\models`, adapters in `D:\models\_adapters`, feature caches in `D:\models\_feats`.
+- **Windows run** (all results so far): RTX 5070 Ti 16 GB, `--gpu-fraction 0.88`; models in `D:\models`.
+- **Rerun:** BRAC DGX Spark (ARM64, NVIDIA GB10, 128 GB unified memory, Linux). Setup in [setup/setup_spark.sh](setup/setup_spark.sh): NGC PyTorch container or CUDA 13 wheels; no GPU memory cap; models in `$DMH_MODELS` (default `~/dmh_models`).
+- **Libraries:** transformers 4.57.1 for 12 models; transformers 5.22.2 in `.pylibs5` (`POC_PYLIBS=.pylibs5`) for Qwen3.5.
+- **Paths:** adapters in `$DMH_MODELS/_adapters`, feature caches in `$DMH_MODELS/_feats`.
 - **Spend:** Part 2 costs no API money.
+- **Comparing runs:** results from the two machines will not match to the decimal. Compare patterns, and only compare numbers within one run.
 
 ---
 
@@ -327,7 +347,9 @@ Each entry gives the question, the method, the finding, and how solid it is.
   - **The Standard probe's F1 loss is mostly calibration.** Label-free centring lifts its dialect F1 to 85–96.
   - **A real ranking residual remains:** 3–9 points between Standard and dialect for a Standard-trained reader.
 - **Probe vs fine-tuned M** (3 models, bootstrap): the probe already beats M on Standard (+2.5 to +7.0 F1). Its dialect-specific advantage (gap difference) is −0.2 / +0.4 / −3.4, significant only for Llama.
-- **Solid?** Yes, the information-is-present result holds in all 14 models.
+- **Solid?** Yes on the Gemini drafts, in all 14 models.
+  - **At risk on real dialect:** the drafts turned out to be close to Standard (§4.6). In the smoke test on one model, the draft-trained dialect probe fell from 95% to 74% accuracy on corrected Chittagonian.
+  - The rerun's gold check (`reports/gold_eval.md`) tests this for all 14 models. Until then, say "present in LLM-drafted dialect", not "present in dialect".
 
 ### E6. Dead ends and retracted claims (kept here so they are not re-proposed)
 
@@ -384,11 +406,14 @@ Each entry gives the question, the method, the finding, and how solid it is.
   - **We cannot yet say fine-tuning causes it:** the probe and M also read the model at different points.
 - **Solid?** The pre-registered test passed for 3 of 3 predicted readers, and the control was null. M's CI is wide. Repeat on gold text and with more training seeds.
 
-### E9. Mitigation: cue dropout (running) ([reports/cuedrop_prereg.md](reports/cuedrop_prereg.md))
+### E9. Mitigation: cue dropout (no verdict yet) ([reports/cuedrop_prereg.md](reports/cuedrop_prereg.md))
 
 - **Idea:** M learns the cue phrases as a shortcut (E7) and fails on hinted dialect risk (E8). So in training, delete all of a message's marked cue phrases with probability 0.5, re-drawn each epoch, and force the model to read the rest.
 - **Design:** everything else is identical to M (data, steps, order, initialisation), so each comparison is paired.
-- **Runs:** `mlora_cd50` vs `mlora` and `vthenm_cd50` vs `vthenm` on the 3 Stage 0 models. Restarted 2026-11-19 after the first attempt was killed overnight.
+- **Runs:** `mlora_cd50` vs `mlora` and `vthenm_cd50` vs `vthenm`.
+  - On Windows the run was killed twice from outside. Only M + cue dropout on Qwen3-1.7B finished, so no verdict exists yet.
+  - The DGX rerun trains both variants on all 14 models.
+  - **The pre-registered verdict stays on the 3 Stage-0 models** (`reports/mech_cuedrop.md`). The 14-model result is an extension (`reports/mech_cuedrop_all14.md`), reported as such.
 - **Success criteria (written before any result):**
   - **primary:** pooled dialect ranking gap shrinks, CI excluding 0, with no more than 2 F1 lost on Standard;
   - **secondary:** the hinted gap (E8) shrinks and hinted dialect recall rises.
@@ -407,20 +432,45 @@ Each entry gives the question, the method, the finding, and how solid it is.
    - on real seeds, the dialect gap is larger for hinted than for explicit risk in fine-tuned classifiers, and this survives calibration;
    - in dialect, M misses about 3 in 10 hinted high-risk messages.
 5. **Fine-tuned classifiers lean on cue phrases.** This motivates the cue-dropout fix (verdict pending).
+6. **LLM-drafted dialect is too Standard** (§4.6). Native correction moved 74 of 91 texts away from Standard (Δ chrF++ −5.5 [−7.0, −4.1]). So results on drafted dialect (points 1–5) likely *understate* the real gap. One-model smoke test: M accuracy 80% on drafts vs 67% on corrected text; the 14-model test runs on the DGX.
 
 **Claims we do not make:**
 - dialect is a "direction" in the model (retracted, E6);
 - layer-targeted LoRA helps (dead end);
-- Gemini flattens dialect (not shown on matched sentences, §4.4).
+- flattening on matched Vashantor sentences (not found there, §4.4). The flattening claim rests on the native corrections of the mental-health drafts, 91 versions so far.
 
-**Closest prior work to position against:**
-- "When Alignment Hurts" (arXiv 2508.12803; Arabic, generation);
-- LinguaMap (arXiv 2601.20009; languages);
-- language-vector work: Pires et al. 2019, Libovický et al. 2020;
-- batch calibration;
-- shortcut learning;
-- counterfactual and rationale-masking augmentation (closest to cue dropout; check novelty);
-- output standardisation: Fleisig et al. EMNLP 2024; AL-QASIDA, Findings ACL 2025.
+**Reading list for the team**, grouped by the claim each paper supports or challenges. Verify the two arXiv items marked † before citing; they came from searches, not from reading.
+
+- **Dialect robustness (Part 2 baseline):**
+  - VALUE (Ziems et al., ACL 2022) and Multi-VALUE (Ziems et al., ACL 2023);
+  - TADA (Held et al., Findings EMNLP 2023);
+  - DADA (Liu et al., EMNLP 2023);
+  - DialectBench (Faisal et al., ACL 2024);
+  - the dialect NLP survey by Joshi et al. (arXiv 2401.05632).
+- **Homogenisation and dialect bias (point 6, the theme):**
+  - Fleisig et al., "Linguistic Bias in ChatGPT" (EMNLP 2024);
+  - Hofmann et al., dialect prejudice in LLMs (Nature 2024);
+  - Padmakumar & He, writing with LMs reduces content diversity (ICLR 2024);
+  - AL-QASIDA (Findings ACL 2025);
+  - "When Alignment Hurts" † (arXiv 2508.12803; Arabic, generation);
+  - LinguaMap † (arXiv 2601.20009; languages).
+- **Bangla dialects:** Vashantor (Faria et al., arXiv 2311.11142); our EMNLP 2026 paper (arXiv 2603.21359).
+- **Mental-health risk NLP (the task):**
+  - C-SSRS (Posner et al., 2011);
+  - CLPsych 2019 shared task on suicide risk (Zirikly et al.);
+  - Shing et al. 2018, expert vs crowd suicide-risk assessment;
+  - MentaLLaMA (Yang et al., WWW 2024);
+  - Mental-LLM (Xu et al., IMWUT 2024).
+- **Probing (E5):** Hewitt & Liang 2019, probes with control tasks; Belinkov 2022, probing survey (Computational Linguistics).
+- **Multilingual representations (E6):** Pires et al. 2019; Libovický et al. 2020; Wendler et al. 2024, "Do Llamas Work in English?".
+- **Calibration (E4, E8):** Zhao et al. 2021, "Calibrate Before Use"; Zhou et al. 2024, "Batch Calibration" (ICLR).
+- **Shortcuts and the cue-dropout novelty check (E7, E9):**
+  - Geirhos et al. 2020, shortcut learning;
+  - McCoy et al. 2019 (HANS);
+  - Kaushik et al. 2020, counterfactually augmented data;
+  - Zaidan et al. 2007, annotator rationales;
+  - Iyyer et al. 2015, word dropout.
+- **Translate-then-classify (E2):** Artetxe et al. 2023, revisiting MT for cross-lingual classification.
 
 ---
 
@@ -428,18 +478,20 @@ Each entry gives the question, the method, the finding, and how solid it is.
 
 | item | why it matters |
 |---|---|
-| Native-corrected (gold) dialect text, at least a subset, and re-running E1, E7, E8 on it | Reviewers' first objection: all results are on Gemini drafts |
+| **Decide the headline** (§1, proposed) before the DGX results come in | Avoids choosing the story after seeing the numbers |
+| The DGX rerun (`bash run_all.sh`): gold check, E1–E9 on one machine | Several days; not started |
+| More native corrections, ideally **whole triplets**; Noakhali Person 1's status; round-2 risk-word marking | Gold covers about 10% and no triplet, so the ranking test and the swap test cannot run on gold yet. New corrections: `bash run_all.sh rescore`, no retraining |
 | Clinician sign-off on labels | Labels are drafts |
 | Cue-dropout verdict (E9) | The mitigation section; if null, a second fix or a reframing |
-| 2 more training seeds on the 3 Stage 0 models | One seed so far; M's hinted CI is wide |
-| One 7–8B model (Qwen3-8B with QLoRA) | Largest model is 3B |
+| 2 more training seeds on the 3 Stage 0 models (`SEEDS="2028 2029"`) | One seed so far; M's hinted CI is wide; run-to-run noise is 1–2 points |
+| One 8B model (Qwen3-8B, full bf16 LoRA on the DGX: `SCALE=1`) | Largest model is 3B |
 | Literature and novelty check (§7 list) | Cue dropout resembles known augmentation methods |
 | IRB approval before annotators see data; content warning for annotators | Ethics; required by the guideline |
 | Data-release decision (GitHub repo is public; data must not go there) | Owner's choice: private repo, separate repo, or code only |
 | The paper draft itself | Nothing written yet |
 
 **Threats to validity to state in the paper:**
-- silver text and draft labels;
+- silver text and draft labels; gold covers about 10% of items and was corrected by 1–2 people per dialect, who disagree strongly in Chittagong;
 - small n (67 triplets);
 - one training seed;
 - small models only;
@@ -451,26 +503,23 @@ Each entry gives the question, the method, the finding, and how solid it is.
 
 ## 9. Reproduce
 
-**On the BRAC DGX Spark: everything, in order, with one script.** See [RERUN.md](RERUN.md): `bash run_all.sh smoke`, then `bash run_all.sh`. The commands below are what it runs, stage by stage. Exploratory scripts are in [src/mech/extra/](src/mech/extra/).
+**On the BRAC DGX Spark: everything, in order, with one script.** See [RERUN.md](RERUN.md): `bash setup/setup_spark.sh`, then `bash run_all.sh smoke`, then `bash run_all.sh`. No paid API call is made. The Gemini drafts and Gemini MT outputs are reused.
 
-```
-# Part 1
-python -m src.seeds export && python -m src.seeds inspect          # seeds -> jsonl + report
-python -m src.draft --stage poc ... --confirm-spend                  # paid: dialect drafts (done, $1.83)
-python -m src.mt.report --dialect chittagong                         # Vashantor MT baselines
-python -m src.curation.export_xlsx                                   # round-1 correction files
+| `run_all.sh` stage | what it runs | experiments |
+|---|---|---|
+| `check`, `tests` | `setup/check_env.py`, `pytest tests` | |
+| `data` | `src.seeds export/inspect`, `src.curation.import_gold`, `src.mech.swap build` | Part 1, §4.6 |
+| `mt_report` | `src.mt.report`, `src.mt.summary` (saved MT outputs) | §4.4 |
+| `models` | `src.poc.download_models`, `src.poc.merge_adapter` (BanglaLLama) | |
+| `poc` | `src.poc.run_queue` with all systems + cue dropout, gold and swap sets, `--save-adapters`; then `mh_report`, `mh_fair` | E1–E4, E9 |
+| `deadends` | `mupper50` / `mlower50` on Stage-0, `src.mech.compare` | E6 |
+| `align` | `src.mech.align_curve` per model | E6 |
+| `probes` | `src.mech.probe` per model, `probe_report`, `probe_ci` | E5 |
+| `swap` | `src.mech.swap probe` on the swap set and the gold set | E7, gold |
+| `analysis` | `swap report`, `cuetype`, `cuedrop` (3 Stage-0 = pre-registered; all 14 = extension), `gold_eval`, `src/mech/extra/*` | E6–E9, gold |
+| optional | `scale` (Qwen3-8B), `seeds` (2028, 2029), `mt` (retrain MT baselines), `rescore` (new corrections, no retraining) | |
 
-# Part 2 (local GPU, no API cost)
-python -m src.poc.run_queue --systems zeroshot,mlora,vlora,vthenm,cthenm,mtrans,dlora,mix --first priority
-python -m src.poc.mh_report && python -m src.poc.mh_fair             # E1-E4
-bash data/poc/mech/run_probe_all.sh && python -m src.mech.probe_report   # E5
-python -m src.mech.swap build                                        # E7: swap set
-bash data/poc/mech/run_swap.sh && python -m src.mech.swap report --models <all> --readers probe_std,probe_dia,mlora,vthenm
-python -m src.mech.cuetype                                           # E8
-bash data/poc/mech/run_cuedrop.sh && python -m src.mech.cuedrop      # E9
-```
-
-Data, model outputs, adapters and feature caches are not in git. The pipeline README is [README.md](README.md).
+The original paid steps are still in the code: `python -m src.draft --stage poc ... --confirm-spend` (drafts, done, $1.83) and `src.mt.eval_gemini` (Gemini MT). Data, model outputs, adapters and feature caches are not in git. The pipeline README is [README.md](README.md).
 
 ## 10. Where things live
 
@@ -484,4 +533,8 @@ Data, model outputs, adapters and feature caches are not in git. The pipeline RE
 | [reports/mech_swap.md](reports/mech_swap.md) | E7 |
 | [reports/mech_cuetype.md](reports/mech_cuetype.md) | E8 |
 | [reports/cuedrop_prereg.md](reports/cuedrop_prereg.md) | pre-registrations for E8 and E9, with dated deviations |
-| reports/mech_cuedrop.md | E9 verdict (written when the run finishes) |
+| reports/mech_cuedrop.md, reports/mech_cuedrop_all14.md | E9 verdict: 3 Stage-0 models (pre-registered) and all 14 (extension); written by the rerun |
+| [reports/gold_text.md](reports/gold_text.md) | the corrections at text level: coverage, edit size, homogenisation (§4.6) |
+| [reports/gold_prereg.md](reports/gold_prereg.md) | pre-registration of the gold check |
+| reports/gold_eval.md | gold check: every reader on Standard vs draft vs corrected text (written by the rerun) |
+| reports/seeds/ | replicate-seed versions of E8, E9 and the gold check (rerun, `SEEDS=...`) |

@@ -44,9 +44,13 @@ if torch.cuda.is_available():
 import transformers  # noqa: E402
 
 say(transformers.__version__ == "4.57.1", f"main transformers = 4.57.1 (have {transformers.__version__})")
-t5 = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, '.pylibs5'); import transformers, peft; "
-                     "print(transformers.__version__, peft.__version__)"], cwd=ROOT, capture_output=True, text=True)
-say(t5.returncode == 0 and t5.stdout.startswith("5."), f".pylibs5 transformers for Qwen3.5: {t5.stdout.strip() or t5.stderr[-200:]}")
+if os.environ.get("MODELS") and "Qwen3.5" not in os.environ["MODELS"]:
+    print("SKIP .pylibs5 (transformers 5.x): no Qwen3.5 model in MODELS on this machine")
+else:
+    t5 = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, '.pylibs5'); import transformers, peft; "
+                         "print(transformers.__version__, peft.__version__)"], cwd=ROOT, capture_output=True, text=True)
+    say(t5.returncode == 0 and t5.stdout.startswith("5."),
+        f".pylibs5 transformers for Qwen3.5: {t5.stdout.strip() or t5.stderr[-200:]}")
 
 from src.common import adapters_dir, default_gpu_fraction, feats_dir, models_dir  # noqa: E402
 
@@ -57,8 +61,8 @@ for f in ["data/seeds/seeds.jsonl", "data/drafts/poc/v1/drafts.jsonl", "data/gol
           "data/curation/round1/row_order.json", "data/corpora/vashantor/raw"]:
     say((ROOT / f).exists(), f"data: {f}")
 env = ROOT / ".env"
-has_tok = env.exists() and any(ln.startswith("HF_TOKEN_POC=") and len(ln.strip()) > 14
+has_tok = bool(os.environ.get("HF_TOKEN_POC")) or env.exists() and any(ln.startswith("HF_TOKEN_POC=") and len(ln.strip()) > 14
                                for ln in env.read_text(encoding="utf-8").splitlines())
-print(("OK   " if has_tok else "WARN ") + "HF_TOKEN_POC in .env (needed for the gated Llama / Gemma downloads)")
+print(("OK   " if has_tok else "WARN ") + "HF_TOKEN_POC in the environment or .env (needed for the gated Llama / Gemma downloads)")
 print("ALL OK" if ok else "SOME CHECKS FAILED")
 sys.exit(0 if ok else 1)

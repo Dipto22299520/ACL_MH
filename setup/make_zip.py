@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP = ["README.md", "PAPER_README.md", "RERUN.md", "config.yaml", "requirements.txt", "run_all.sh", ".env.example",
+TOP = ["README.md", "PAPER_README.md", "RERUN.md", "COLAB.md", "config.yaml", "requirements.txt", "run_all.sh", ".env.example",
        ".gitignore"]
 DIRS = ["src", "prompts", "tests", "setup",
         "data/seeds", "data/gold", "data/drafts", "data/curation", "data/corpora", "data/anchors", "data/raw",
@@ -41,7 +41,7 @@ def files():
 
 
 def main():
-    out = ROOT.parent / f"dialect-mh-bracu-{date.today().isoformat()}.zip"
+    out = ROOT.parent / f"dialect-mh-{date.today().isoformat()}.zip"
     n, size, bad = 0, 0, []
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for p, arc in files():

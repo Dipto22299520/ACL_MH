@@ -97,3 +97,12 @@ Only cue-dropout training losses and file counts had been looked at when this wa
 The test uses the same triplet resamples, via `python -m src.mech.cuetype --systems mlora,vthenm,mlora_cd50,vthenm_cd50`.
 
 **Expectation.** If cue dropout works through the cue-shortcut route, it shrinks the hinted DiD (Δ < 0) and raises hinted dialect recall.
+
+---
+
+**Deviation note (2026-12-17, before any cue-dropout verdict).**
+- The Windows run was killed twice. Only `mlora_cd50` on Qwen3-1.7B finished, and no comparison was computed.
+- The rerun on the BRAC DGX Spark trains both cue-dropout variants on all 14 models.
+- **The pre-registered verdict stays as written:** pooled over the 3 Stage-0 models, in `reports/mech_cuedrop.md`.
+- The 14-model result is reported separately as an extension, in `reports/mech_cuedrop_all14.md`.
+- Results come from a different machine than the earlier silver results. bf16 training is not bit-reproducible: a same-seed rerun reproduced 89% of predictions.
