@@ -6,6 +6,7 @@ Ratio = mean dialect fertility / Standard fertility. 1.0 = dialect text costs no
 the vocabulary fits Standard Bangla better than the dialects. Uses transformers 5 (.pylibs5), which loads
 every tokenizer in the pool.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from transformers import AutoTokenizer  # noqa: E402
 from ..common import load_config, read_jsonl, write_json  # noqa: E402
 from ..seeds import load_seeds  # noqa: E402
 
-MODELS = Path(r"D:\models")
+MODELS = Path(os.environ.get("DMH_MODELS") or (r"D:\models" if os.name == "nt" else Path.home() / "dmh_models"))
 
 
 def main():

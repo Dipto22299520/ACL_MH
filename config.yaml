@@ -150,3 +150,26 @@ flags:
   leakage_char_sim: 0.80     # SequenceMatcher ratio vs the seed at/above this => std_leakage
   length_ratio: [0.6, 1.6]   # dialect/seed word-count ratio outside this => length_change
   block_gap_warn: 0.10       # high-tier minus low-tier block rate at/above this => STOP warning
+
+# ---------------------------------------------------------------- GOLD (native corrections)
+# Returned correction workbook (2026-11-22: 'all dialects.xlsx', copied here). One sheet with a block per dialect.
+# Headers are matched after trimming, case-insensitive. Item IDs (NOA-001 ...) map to scenarios via row_order.
+# python -m src.curation.import_gold -> data/gold/{corrections,items}.jsonl + reports/gold_text.md
+gold:
+  xlsx: data/gold/all_dialects.xlsx
+  sheet: all_dialects
+  row_order: data/curation/round1/row_order.json
+  include_unchanged: false   # a cell identical to the Gemini draft is not gold (approval or never reviewed: ask)
+  blocks:
+    noakhali:
+      id_prefix: NOA
+      draft: "NOAKHALI GEMINI DRAFT"
+      annotators: {p1: "NOAKHALI CORRECTED (PERSON1)", p2: "NOAKHALI CORRECTED (PERSON2)"}
+    sylhet:
+      id_prefix: SYL
+      draft: "Gemini draft (sylhet)"
+      annotators: {p1: "Sylhet_1", p2: "Sylheti_2"}
+    chittagong:
+      id_prefix: CTG
+      draft: "Gemini draft (ctg)"
+      annotators: {p1: "CHITTAGONG CORRECTED (PERSON 1)", p2: "CHITTAGONG CORRECTED (PERSON 2)"}

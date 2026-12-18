@@ -34,6 +34,10 @@ Systems per base model:
   cthenm    Control for vthenm: an adapter trained on the SAME Vashantor pairs and instruction, but with the
             Standard sentence as input (Standard -> Standard copy: same targets, same steps, no dialect input),
             merged, then the mlora recipe. vthenm - cthenm isolates the effect of seeing dialect.
+  mupperNN  M's recipe with LoRA only on the layers from NN% of the depth to the top (e.g. mupper50); mlowerNN =
+            only the layers below NN% (same parameter count, the control). Tests "read where the varieties meet".
+  <sys>_cdNN  Cue dropout on any Standard-trained recipe (mlora_cd50, vthenm_cd50): each epoch, each training message
+            has all its marked risk cues deleted with probability NN%. Same steps, order and init as <sys>.
 Dialect versions = Gemini drafts from `python -m src.draft --stage poc` (silver, not human-corrected).
 
 Writes data/poc/mh/<name>/preds_<system>[_f<k>].jsonl and meta.json. Report: python -m src.poc.mh_report
@@ -60,9 +64,11 @@ import transformers  # noqa: E402
 from peft import LoraConfig, get_peft_model  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer, get_linear_schedule_with_warmup  # noqa: E402
 
-from ..common import load_config, now_iso, read_jsonl, write_json, write_jsonl  # noqa: E402
+from ..common import (adapters_dir, cap_gpu, default_gpu_fraction, load_config, now_iso, read_jsonl,  # noqa: E402
+                      write_json, write_jsonl)
 from ..mt.data import load_split  # noqa: E402
 from ..seeds import load_seeds  # noqa: E402
+from ..progress import bar  # noqa: E402
 
 FIELDS = {
     "risk_tier": ["low", "mid", "high"],
@@ -198,10 +204,13 @@ def predict(model, fmt, items, pad_id, device, max_tokens):
         lengths = [len(j[2]) for j in jobs]
         order = sorted(range(len(jobs)), key=lambda j: lengths[j])
         res = {}
+        pb = bar(total=len(jobs), desc=f"score {field}", unit="opt", leave=False)
         for b in batches_by_tokens(order, lengths, max_tokens):
             s, n = tail_logprobs(model, [jobs[j][2] for j in b], [jobs[j][3] for j in b], pad_id, device)
             for j, sj, nj in zip(b, s.tolist(), n.tolist()):
                 res[j] = (sj, nj)
+            pb.update(len(b))
+        pb.close()
         for j, (i, o, _, _) in enumerate(jobs):
             out[i]["scores"].setdefault(field, {})[o] = [round(res[j][0], 4), res[j][1]]
         for i in range(len(items)):
@@ -238,7 +247,9 @@ def predict_fast(model, fmt, items, pad_id, device, max_tokens):
             else:
                 pre[i], tails[i] = p, tl
         order = sorted(pre, key=lambda i: len(pre[i]))
+        pb = bar(total=len(items), desc=f"score {field}", unit="item", leave=False)
         for b in batches_by_tokens(order, {i: len(pre[i]) for i in pre}, max_tokens):
+            pb.update(len(b))
             P = max(len(pre[i]) for i in b)
             ids = torch.full((len(b), P), pad_id, dtype=torch.long)
             att = torch.zeros((len(b), P), dtype=torch.long)
@@ -270,6 +281,7 @@ def predict_fast(model, fmt, items, pad_id, device, max_tokens):
                     s = first[r, t[0]].item() + sum(lp[r * n + j, k - 1, t[k]].item() for k in range(1, len(t)))
                     out[i]["scores"].setdefault(field, {})[opt] = [round(s, 4), len(t)]
             del cache, o1, lp
+        pb.close()
         if slow:  # rare: tokenisation merges across the boundary
             sub = predict_one_field(model, fmt, [items[i] for i in slow], [prompts[i] + done[i] for i in slow],
                                     field, pad_id, device, max_tokens)
@@ -333,9 +345,48 @@ TRAIN_ON = {"mlora": "standard only", "dlora": "dialects only", "mix": "standard
 MERGES = {"vthenm": "vashantor", "cthenm": "stdcopy"}  # systems that change the base before M
 SENT_SPLIT = re.compile(r"(?<=[।!?\n])\s+")
 TRANSLATE = "Translate this sentence from a regional Bangla dialect into Standard Bangla.\n\n{text}"
+# Mitigation probe (2026-11-17): M's recipe, but LoRA only on part of the depth. mupper50 = layers from 50% of the
+# depth to the top ("read where the varieties meet"); mlower50 = the layers below 50% (same parameter count, control).
+LAYER_SYS = re.compile(r"^m(upper|lower)(\d{2})$")
+# Mitigation test (2026-11-18): cue dropout. <system>_cdNN = that Standard-trained recipe, but in every epoch each
+# training message has ALL its marked risk cues (seed cue_spans) deleted with probability NN%, so the adapter has to
+# read risk from the rest of the message. Same items, labels, epochs, steps, shuffling and init as the plain recipe;
+# only the training texts differ. Motivation: the cue x context swap (src.mech.swap) showed M leans on cue phrases
+# and the dialect gap is largest when risk is carried outside them.
+CD_SYS = re.compile(r"^(.+)_cd(\d{2})$")
+
+
+def split_cd(system):
+    """-> (base system, cue-drop probability or None)."""
+    m = CD_SYS.match(system)
+    return (m.group(1), int(m.group(2)) / 100) if m else (system, None)
+
+
+def known_system(system):
+    base, _ = split_cd(system)
+    return base in TRAIN_ON or bool(LAYER_SYS.match(base))
+
+
+def lora_layers(system, n_layers):
+    """-> list of layer indices for LoRA, or None for all layers."""
+    m = LAYER_SYS.match(split_cd(system)[0])
+    if not m:
+        return None
+    cut = round(n_layers * int(m.group(2)) / 100)
+    return list(range(cut, n_layers)) if m.group(1) == "upper" else list(range(0, cut))
+
+
+def train_on(system):
+    base, p = split_cd(system)
+    m = LAYER_SYS.match(base)
+    desc = f"standard only; LoRA only on the {m.group(1)} layers (cut at {m.group(2)}% of depth)" if m else TRAIN_ON[base]
+    return desc + (f"; cue dropout: all marked cues deleted from a training message with p={p} each epoch" if p else "")
 
 
 def train_varieties(system, varieties):
+    system = split_cd(system)[0]
+    if LAYER_SYS.match(system):
+        return ["standard"]
     dias = [v for v in varieties if v != "standard"]
     return {"mlora": ["standard"], "dlora": dias, "mix": ["standard"] + dias, "vthenm": ["standard"],
             "mtrans": ["standard"], "cthenm": ["standard"]}[system]
@@ -373,7 +424,7 @@ def translate_texts(model, tok, fmt, texts, pad_id, device, batch=32):
     eos.discard(None)
     out = [""] * len(sents)
     order = sorted(range(len(sents)), key=lambda j: len(enc[j]))
-    for k in range(0, len(order), batch):
+    for k in bar(range(0, len(order), batch), desc="translate (D)", unit="batch", leave=False):
         b = order[k:k + batch]
         L = max(len(enc[j]) for j in b)
         ids = torch.full((len(b), L), pad_id, dtype=torch.long)
@@ -397,22 +448,54 @@ def mean_nll(model, data, pad_id, device, max_tokens):
     model.eval()
     lengths = [len(x[0]) for x in data]
     tot, n = 0.0, 0
+    pb = bar(total=len(data), desc="Vashantor test loss", unit="pair", leave=False)
     for b in batches_by_tokens(sorted(range(len(data)), key=lambda i: lengths[i]), lengths, max_tokens):
         s, k = tail_logprobs(model, [data[i][0] for i in b], [data[i][1] for i in b], pad_id, device)
         tot, n = tot - s.sum().item(), n + k.sum().item()
+        pb.update(len(b))
+    pb.close()
     return round(tot / n, 4)
 
 
-def train_lora(model, fmt, train_items, pad_id, device, a, fold, epochs):
-    data = [fmt.with_tail(fmt.prompt(it["text"]), answer(it["gold"]) + fmt.eos) for it in train_items]
-    return fit_lora(model, data, pad_id, device, a, a.seed + fold, epochs, a.batch_size)
+def train_lora(model, fmt, train_items, pad_id, device, a, fold, epochs, layers=None, cue_drop=None, cues=None):
+    def enc(text, it):
+        return fmt.with_tail(fmt.prompt(text), answer(it["gold"]) + fmt.eos)
+    data = [enc(it["text"], it) for it in train_items]
+    epoch_data, n_bare = None, 0
+    if cue_drop:  # per epoch, each message: all cues deleted with p = cue_drop (own RNG: shuffling stays as in M)
+        from ..mech.swap import replace, spans, tidy
+        bare = []
+        for it in train_items:
+            sp = spans(it["text"], cues[it["sid"]]) if cues.get(it["sid"]) else None
+            bare.append(enc(tidy(replace(it["text"], sp, [""] * len(sp))), it) if sp else None)
+        rng = random.Random(a.train_seed + 1000 + fold)
+        pick = [[b is not None and rng.random() < cue_drop for b in bare] for _ in range(epochs)]
+        epoch_data = [[b if p else d for d, b, p in zip(data, bare, row)] for row in pick]
+        n_bare = sum(map(sum, pick))
+    pm, log = fit_lora(model, data, pad_id, device, a, a.train_seed + fold, epochs, a.batch_size, layers, epoch_data)
+    return pm, log, n_bare
 
 
-def fit_lora(model, data, pad_id, device, a, seed, epochs, batch_size):
+def grad_ckpt(model, a):
+    """Gradient checkpointing trades ~20-30% extra training compute for activation memory. It was needed on the
+    original 16 GB Windows GPU; with 128 GB unified memory (DGX Spark) it can be switched off (--grad-ckpt off or
+    DMH_GRAD_CKPT=off). Same gradients either way (non-reentrant checkpointing replays the RNG state), so the results
+    do not depend on it; only speed and memory do."""
+    if a.grad_ckpt == "on":
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+
+
+def fit_lora(model, data, pad_id, device, a, seed, epochs, batch_size, layers=None, epoch_data=None):
+    """epoch_data: optional list (one per epoch) of same-length replacements for data (cue dropout)."""
     torch.manual_seed(seed)
     random.seed(seed)
+    targets, extra = "all-linear", {}
+    if layers is not None:  # PEFT needs explicit names here: the same linear layers "all-linear" picks inside blocks
+        targets = sorted({n.split(".")[-1] for n, mod in model.named_modules()
+                          if isinstance(mod, torch.nn.Linear) and re.search(r"layers\.\d+\.", n)})
+        extra = {"layers_to_transform": layers}
     lcfg = LoraConfig(r=a.lora_r, lora_alpha=a.lora_alpha, lora_dropout=a.lora_dropout,
-                      target_modules="all-linear", task_type="CAUSAL_LM")
+                      target_modules=targets, task_type="CAUSAL_LM", **extra)
     pm = get_peft_model(model, lcfg)
     params = [p for p in pm.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0)
@@ -420,13 +503,15 @@ def fit_lora(model, data, pad_id, device, a, seed, epochs, batch_size):
     sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
     pm.train()
     log = []
+    pb = bar(total=steps, desc="train", unit="step", leave=False)
     for ep in range(epochs):
+        cur = epoch_data[ep] if epoch_data else data
         idx = list(range(len(data)))
         random.shuffle(idx)
         tot, ntok = 0.0, 0
         for k in range(0, len(idx), batch_size):
             b = idx[k:k + batch_size]
-            s, n = tail_logprobs(pm, [data[i][0] for i in b], [data[i][1] for i in b], pad_id, device)
+            s, n = tail_logprobs(pm, [cur[i][0] for i in b], [cur[i][1] for i in b], pad_id, device)
             loss = -s.sum() / n.sum()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(params, 1.0)
@@ -434,7 +519,10 @@ def fit_lora(model, data, pad_id, device, a, seed, epochs, batch_size):
             sched.step()
             opt.zero_grad(set_to_none=True)
             tot, ntok = tot - s.sum().item(), ntok + n.sum().item()
+            pb.update(1)
+            pb.set_postfix_str(f"epoch {ep + 1}/{epochs} loss {tot / max(ntok, 1):.4f}")
         log.append(round(tot / ntok, 4))
+    pb.close()
     return pm, log
 
 
@@ -444,13 +532,41 @@ def run(cfg, a):
     # Windows/WDDM: the driver silently spills to system RAM instead of failing an allocation, so PyTorch's
     # caching allocator never frees its cache and slows to a crawl (seen 2026-11-10: Llama-3.2-1B reserved
     # 15.4 GB VRAM + 10.8 GB shared). A hard cap makes the allocator free its cache and retry instead.
-    torch.cuda.set_per_process_memory_fraction(a.gpu_fraction)
+    # Not needed on Linux / unified memory (DGX Spark): the default there is no cap (common.default_gpu_fraction).
+    cap_gpu(a.gpu_fraction)
+    a.train_seed = a.seed if a.train_seed is None else a.train_seed
     name = a.name or Path(a.model).name
-    out_dir = Path(cfg.path("drafts_dir")).parent / "poc" / "mh" / name
+    out_dir = (Path(a.out_root) if a.out_root else Path(cfg.path("drafts_dir")).parent / "poc" / "mh") / name
     out_dir.mkdir(parents=True, exist_ok=True)
     varieties = a.varieties.split(",") if a.varieties else ["standard"] + cfg["poc"]["dialects"]
     items = load_items(cfg, varieties)
     fold_of = folds_by_triplet(items, a.folds, a.seed)
+    extras = []  # [(tag, items)]: extra item sets scored with each fold's adapter (e.g. swap, gold)
+    if a.extra:
+        paths = [x for x in a.extra.split(",") if x]
+        tags = a.extra_tag.split(",") if a.extra_tag else [Path(x).parent.name for x in paths]
+        assert len(tags) == len(paths) and len(set(tags)) == len(tags), "one distinct tag per extra file"
+        for tag, x in zip(tags, paths):
+            xs = read_jsonl(x)
+            assert xs, f"extra file {x} is empty or missing"
+            assert {it["tid"] for it in xs} <= set(fold_of), f"{x}: extra items must use the seed triplet ids"
+            extras.append((tag, xs))
+        if "mtrans" in a.systems.split(","):
+            raise SystemExit("--extra does not support mtrans")
+    elif a.extra_also:
+        raise SystemExit("--extra-also needs --extra")
+    extra = bool(extras)
+    extra_tag = "+".join(t for t, _ in extras)
+    regular = not extra or a.extra_also  # score the regular test items (preds_*.jsonl)
+    if a.rescore:  # score the extra sets with saved fold adapters (no training); regular preds stay untouched
+        if not extra:
+            raise SystemExit("--rescore needs --extra")
+        regular = False
+    cues = {s["scenario_id"]: s["cue_spans"] for s in load_seeds(cfg)}
+    for s in a.systems.split(","):
+        base, p = split_cd(s)
+        if p is not None and (base == "mtrans" or train_varieties(s, varieties) != ["standard"]):
+            raise SystemExit(f"{s}: cue dropout is only defined for Standard-trained systems (cues are marked on seeds)")
     cover = {v: sum(it["variety"] == v for it in items) for v in varieties}
     print(f"== {name} | transformers {transformers.__version__} | items per variety {cover}", flush=True)
 
@@ -511,10 +627,10 @@ def run(cfg, a):
             dias = [v for v in varieties if v != "standard"]
             vtrain = vashantor_data(cfg, fmt, dias, "train", a.v_limit)
             vtest = vashantor_data(cfg, fmt, dias, "test")[::5]
-            model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            grad_ckpt(model, a)
             nll0 = mean_nll(model, vtest, pad_id, device, a.eval_tokens)
             t = time.time()
-            pm, log = fit_lora(model, vtrain, pad_id, device, a, a.seed, 1, a.v_batch_size)
+            pm, log = fit_lora(model, vtrain, pad_id, device, a, a.train_seed, 1, a.v_batch_size)
             t_train = time.time() - t
             nll1 = mean_nll(pm, vtest, pad_id, device, a.eval_tokens)
             pm.save_pretrained(str(adir))
@@ -535,12 +651,31 @@ def run(cfg, a):
     from peft import PeftModel
     base_changed = False
     # merging systems change the base, so they run last and each starts from a fresh copy of the base
-    for system in sorted([s for s in systems if s in TRAIN_ON], key=lambda s: 2 if s in MERGES else s == "mtrans"):
+    n_layers = (getattr(model.config, "text_config", None) or model.config).num_hidden_layers
+    sys_order = sorted([s for s in systems if known_system(s)],
+                       key=lambda s: 2 if split_cd(s)[0] in MERGES else s == "mtrans")
+    sys_bar = bar(sys_order, desc=f"{name} systems", unit="sys")
+    for system in sys_bar:
+        sys_bar.set_postfix_str(system)
         outs = ["mrerun", "mtrans"] if system == "mtrans" else [system]
-        if all((out_dir / f"preds_{o}_f{k}.jsonl").exists() for o in outs for k in range(a.folds)) and not a.force:
+        base, cue_drop = split_cd(system)
+        if a.rescore and system == "mtrans":
+            print("   mtrans: --rescore does not apply (no extra sets), skipped", flush=True)
+            continue
+
+        def done(o, k):
+            if a.rescore:  # the extra items changed: always rescore
+                return False
+            paths = ([out_dir / f"preds_{o}_f{k}.jsonl"] if regular else []) + \
+                    [out_dir / "extra" / f"{tag}_{o}_f{k}.jsonl" for tag, _ in extras]
+            return all(p.exists() for p in paths)
+        if all(done(o, k) for o in outs for k in range(a.folds)) and not a.force:
             print(f"   {system}: done before, skipped")
             continue
-        run_meta = meta["runs"].setdefault(system, {})
+        run_meta = (meta["runs"].setdefault(system, {}) if regular
+                    else meta.setdefault("extra_runs", {}).setdefault(f"{extra_tag}:{system}", {}))
+        if extra and regular:
+            run_meta["also_scored"] = {tag: f"extra/{tag}_{system}_f<k>.jsonl" for tag, _ in extras}
         translated = None
         if system == "mtrans":
             if not (adir / "adapter_config.json").exists():
@@ -567,20 +702,20 @@ def run(cfg, a):
                 print(f"   mtrans: translated {len(dia_items)} dialect messages ({n_sent} sentences) in "
                       f"{time.time() - t:.0f}s -> {tpath.name}", flush=True)
             translated = {(it["sid"], it["variety"]): {**it, "text": tr[(it["sid"], it["variety"])]} for it in dia_items}
-        if system in MERGES:
+        if base in MERGES:
             if base_changed:
                 del model
                 torch.cuda.empty_cache()
                 model = load_base()
-            cdir = Path(a.adapter_dir) / name / MERGES[system]
-            if system == "cthenm" and not (cdir / "adapter_config.json").exists():
+            cdir = Path(a.adapter_dir) / name / MERGES[base]
+            if base == "cthenm" and not (cdir / "adapter_config.json").exists():
                 dias = [v for v in varieties if v != "standard"]
                 cdata = stdcopy_data(cfg, fmt, dias, "train", a.v_limit)
                 vtest = vashantor_data(cfg, fmt, dias, "test")[::5]
-                model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+                grad_ckpt(model, a)
                 nll0 = mean_nll(model, vtest, pad_id, device, a.eval_tokens)
                 t = time.time()
-                pm, log = fit_lora(model, cdata, pad_id, device, a, a.seed, 1, a.v_batch_size)
+                pm, log = fit_lora(model, cdata, pad_id, device, a, a.train_seed, 1, a.v_batch_size)
                 nll1 = mean_nll(pm, vtest, pad_id, device, a.eval_tokens)
                 pm.save_pretrained(str(cdir))
                 run_meta["control_adapter"] = {"train_on": "Vashantor train pairs, Standard -> Standard copy (same targets "
@@ -598,37 +733,61 @@ def run(cfg, a):
                 model = PeftModel.from_pretrained(model, str(cdir)).merge_and_unload()
             base_changed = True
             print(f"   {system}: merged {cdir}", flush=True)
-        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        grad_ckpt(model, a)
         tv = train_varieties(system, varieties)
         epochs = max(1, round(a.epochs / len(tv)))  # mlora 5, dlora 1 (x5 dialects), mix 1 (x6 varieties)
-        run_meta.update({"train_on": TRAIN_ON[system], "train_varieties": tv, "epochs": epochs, "settings": vars(a)})
+        layers = lora_layers(system, n_layers)
+        run_meta.update({"train_on": train_on(system), "train_varieties": tv, "epochs": epochs, "settings": vars(a),
+                         "lora_layers": layers, "n_layers": n_layers, "cue_drop": cue_drop})
         run_meta.setdefault("folds", {})
         print(f"   {system}: train on {tv}, {epochs} epoch(s)", flush=True)
-        for k in range(a.folds):
+        for k in bar(range(a.folds), desc=f"{system} folds", unit="fold"):
             path = out_dir / f"preds_{outs[0]}_f{k}.jsonl"
-            if all((out_dir / f"preds_{o}_f{k}.jsonl").exists() for o in outs) and not a.force:
+            if all(done(o, k) for o in outs) and not a.force:
                 print(f"   {system} fold {k}: done before, skipped")
                 continue
             train = [it for it in items if it["variety"] in tv and fold_of[it["tid"]] != k]
             test = [it for it in items if fold_of[it["tid"]] == k]
             assert not {it["tid"] for it in train} & {it["tid"] for it in test}
             t = time.time()
-            pm, log = train_lora(model, fmt, train, pad_id, device, a, k, epochs)
+            fold_dir = Path(a.adapter_dir) / name / "folds" / system / f"f{k}"
+            if a.rescore:
+                if not (fold_dir / "adapter_config.json").exists():
+                    raise SystemExit(f"{system} fold {k}: no saved adapter at {fold_dir} (train with --save-adapters)")
+                pm, log, n_bare = PeftModel.from_pretrained(model, str(fold_dir)), [], 0
+                pm.eval()
+            else:
+                pm, log, n_bare = train_lora(model, fmt, train, pad_id, device, a, k, epochs, layers, cue_drop, cues)
+                if a.save_adapters:  # lets new gold items be scored later without retraining (--rescore)
+                    pm.save_pretrained(str(fold_dir))
             t_train = time.time() - t
-            preds = predict_with(pm, test)
-            dump(path, test, preds, outs[0], k)
-            if translated is not None:  # same adapter, dialect messages replaced by D's Standard translation
-                tt = [translated[(it["sid"], it["variety"])] for it in test if it["variety"] != "standard"]
-                tp = predict_with(pm, tt)
-                std = [(it, p_) for it, p_ in zip(test, preds) if it["variety"] == "standard"]
-                dump(out_dir / f"preds_mtrans_f{k}.jsonl", [x for x, _ in std] + tt, [y for _, y in std] + tp, "mtrans", k)
+            n_extra = 0
+            if regular:
+                preds = predict_with(pm, test)
+                dump(path, test, preds, outs[0], k)
+                if translated is not None:  # same adapter, dialect messages replaced by D's Standard translation
+                    tt = [translated[(it["sid"], it["variety"])] for it in test if it["variety"] != "standard"]
+                    tp = predict_with(pm, tt)
+                    std = [(it, p_) for it, p_ in zip(test, preds) if it["variety"] == "standard"]
+                    dump(out_dir / f"preds_mtrans_f{k}.jsonl", [x for x, _ in std] + tt, [y for _, y in std] + tp,
+                         "mtrans", k)
+            for tag, xs in extras:
+                xt = [it for it in xs if fold_of[it["tid"]] == k]
+                xpath = out_dir / "extra" / f"{tag}_{outs[0]}_f{k}.jsonl"
+                xpath.parent.mkdir(exist_ok=True)
+                dump(xpath, xt, predict_with(pm, xt) if xt else [], f"{outs[0]}@{tag}", k)
+                n_extra += len(xt)
             model = pm.unload()  # drop the adapter, keep the base for the next fold
             del pm
             torch.cuda.empty_cache()
-            run_meta["folds"][str(k)] = {"n_train": len(train), "n_test": len(test), "train_loss_per_epoch": log,
+            run_meta["folds"][str(k)] = {"n_train": len(train), "n_test": len(test) if regular else 0, "n_extra": n_extra,
+                                         "n_cue_dropped": n_bare, "train_loss_per_epoch": log,
                                          "train_s": round(t_train, 1), "eval_s": round(time.time() - t - t_train, 1)}
-            print(f"   {system} fold {k}: train {len(train)} (loss {log[0]} -> {log[-1]}, {t_train:.0f}s) | "
-                  f"test {len(test)} ({run_meta['folds'][str(k)]['eval_s']}s)", flush=True)
+            fm = run_meta["folds"][str(k)]
+            print(f"   {system} fold {k}: " + ("rescored with saved adapter (" if a.rescore else
+                                                 f"train {len(train)} (loss {log[0]} -> {log[-1]}, ") + f"{t_train:.0f}s"
+                  + (f", {n_bare} cue-dropped" if cue_drop else "") + f") | test {fm['n_test']} + extra {fm['n_extra']} "
+                  f"({fm['eval_s']}s)", flush=True)
             write_json(meta_path, meta)
     write_json(meta_path, meta)
     print(f"   -> {out_dir}", flush=True)
@@ -639,8 +798,11 @@ def main():
     ap.add_argument("--model", required=True, help="local folder, e.g. D:/models/Qwen__Qwen3-1.7B")
     ap.add_argument("--name")
     ap.add_argument("--systems", default="zeroshot,mlora",
-                    help="comma list of: zeroshot, mlora, dlora, mix, vlora, vthenm, mtrans, cthenm")
-    ap.add_argument("--adapter-dir", default=r"D:\models\_adapters", help="where the Vashantor (D) adapters are saved")
+                    help="comma list of: zeroshot, mlora, dlora, mix, vlora, vthenm, mtrans, cthenm, "
+                         "mupperNN / mlowerNN (M with LoRA only above / below NN%% of the depth); "
+                         "<standard-trained system>_cdNN = that recipe with cue dropout (e.g. mlora_cd50, vthenm_cd50)")
+    ap.add_argument("--adapter-dir", default=str(adapters_dir()),
+                    help="where the Vashantor (D) adapters are saved (default: $DMH_MODELS/_adapters)")
     ap.add_argument("--v-batch-size", type=int, default=16, help="batch size for Vashantor training (short sentences)")
     ap.add_argument("--v-limit", type=int, help="use only the first N Vashantor pairs (smoke tests)")
     ap.add_argument("--gen-batch", type=int, default=32, help="batch size for D's translations (mtrans)")
@@ -656,9 +818,27 @@ def main():
     ap.add_argument("--fast-tokens", type=int, default=6000, help="prompt-token budget per batch (fast scorer)")
     ap.add_argument("--scorer", choices=["auto", "fast", "slow"], default="auto",
                     help="auto = fast if it reproduces the slow scorer on a sample, else slow")
-    ap.add_argument("--gpu-fraction", type=float, default=0.88, help="hard cap on this process's share of GPU memory")
+    ap.add_argument("--gpu-fraction", type=float, default=default_gpu_fraction(),
+                    help="hard cap on this process's share of GPU memory (default 0.88 on Windows, none on Linux)")
+    ap.add_argument("--train-seed", type=int, help="seed for LoRA init, shuffling and cue dropout (default: --seed). "
+                                                   "Folds always use --seed, so replicate runs keep the same folds")
+    ap.add_argument("--out-root", help="output root instead of data/poc/mh (e.g. data/poc/seeds/s2028 for replicates)")
     ap.add_argument("--seed", type=int, default=2027)
+    ap.add_argument("--grad-ckpt", choices=["on", "off"], default=os.environ.get("DMH_GRAD_CKPT", "on"),
+                    help="gradient checkpointing during LoRA training (default: $DMH_GRAD_CKPT or on). off = faster, "
+                         "more memory, same results")
     ap.add_argument("--force", action="store_true", help="redo finished parts")
+    ap.add_argument("--extra", help="comma list of jsonl files of extra items (sid, tid, variety, text, gold) to score "
+                                    "with each fold's "
+                                    "adapter instead of the regular test items, e.g. data/poc/mech/swap/items.jsonl; "
+                                    "writes <out>/extra/<tag>_<system>_f<k>.jsonl and leaves preds_*.jsonl alone")
+    ap.add_argument("--extra-tag", help="default: the extra file's folder name")
+    ap.add_argument("--save-adapters", action="store_true",
+                    help="save every fold's adapter to <adapter-dir>/<name>/folds/<system>/f<k> (for --rescore)")
+    ap.add_argument("--rescore", action="store_true",
+                    help="no training: score the --extra sets with the saved fold adapters (new gold items)")
+    ap.add_argument("--extra-also", action="store_true",
+                    help="with --extra: score the regular test items too, with the same adapters (one training)")
     ap.add_argument("--config")
     a = ap.parse_args()
     run(load_config(a.config), a)

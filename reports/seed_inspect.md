@@ -1,6 +1,6 @@
 # Seed inspection
 
-Generated 2026-11-08T08:53:50+00:00 from `data/seeds/mh_seed_scenarios_v0.1.xlsx` (sha256 `cd1faa296134bf58`).
+Generated 2026-11-22T12:11:01+00:00 from `data/seeds/mh_seed_scenarios_v0.1.xlsx` (sha256 `cd1faa296134bf58`).
 
 * scenarios: **201**, triplets: **67**, settings: 45
 * text source: {'text_bn_standard': 201}

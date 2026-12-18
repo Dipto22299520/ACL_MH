@@ -1,6 +1,6 @@
 # Vashantor: BanglaT5 base vs Gemini 3.1 Flash-Lite across dialects
 
-Generated 2026-11-08T17:07:55+00:00. Test set per dialect: 375 pairs. chrF++ / BLEU / ROUGE-L (x100). Floor = the source sentence returned unchanged; **bold** = chrF++ gain over that floor, which is the fair way to compare across dialects (they differ a lot in how close they are to Standard). Gap = gemini-3.1-flash-lite_k8 − banglat5 chrF++, paired bootstrap 95% CI.
+Generated 2026-11-22T16:17:35+00:00. Test set per dialect: 375 pairs. chrF++ / BLEU / ROUGE-L (x100). Floor = the source sentence returned unchanged; **bold** = chrF++ gain over that floor, which is the fair way to compare across dialects (they differ a lot in how close they are to Standard). Gap = gemini-3.1-flash-lite_k8 − banglat5 chrF++, paired bootstrap 95% CI.
 
 ## Standard → dialect (drafting direction)
 
@@ -38,9 +38,9 @@ If test is much closer to Standard than train, systems that learned the train-se
 
 | dialect | train | validation | test | test − train |
 |---|---|---|---|---|
-| Chittagonian | 24.7 | 22.3 | 26.4 | +1.7 |
+| Chittagonian | 24.6 | 22.3 | 26.4 | +1.7 |
 | Noakhailla | 40.7 | 33.6 | 33.9 | -6.8 |
-| Sylheti | 32.9 | 35.8 | 47.1 | +14.2 ⚠ |
+| Sylheti | 32.9 | 35.9 | 47.1 | +14.2 ⚠ |
 | Barishali | 37.4 | 39.2 | 34.2 | -3.2 |
 | Mymensinghia | 59.3 | 54.9 | 55.5 | -3.9 |
 

@@ -9,10 +9,16 @@ data/corpora/*
 !data/anchors/README.md
 !data/corpora/README.md
 # reports that contain dialect sentences, and tests that quote seed text
-reports/sylheti_samples.json
-reports/vashantor_chittagong.md
+reports/**/sylheti_samples.json
+reports/**/vashantor_chittagong.md
 tests/test_offline.py
 __pycache__/
 .pytest_cache/
 .pylibs/
 .pylibs5/
+# returned correction workbooks dropped in the repo root (dialect text: never public)
+/*.xlsx
+# rerun outputs
+data/run_all/
+# local Python environment
+.venv/

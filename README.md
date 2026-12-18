@@ -1,5 +1,8 @@
 # dialect-mh — Phase 2: dialect drafts of the mental-health seed scenarios
 
+> **What the paper is, how it is built and what we found so far: [PAPER_README.md](PAPER_README.md).**
+> This file is the engineering guide to the pipeline.
+
 Turns the Standard Bangla seed scenarios (`mh_seed_scenarios_v0.1.xlsx`) into dialect drafts
 with Gemini 3.1 Flash-Lite (via OpenRouter). Native speakers then correct every draft.
 Spec: `../guideline (2).md`.

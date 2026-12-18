@@ -9,6 +9,40 @@ from pathlib import Path
 import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+WINDOWS = os.name == "nt"
+
+
+# ---------------------------------------------------------------- machine paths (models, adapters, feature caches)
+def models_dir():
+    """Where the model pool lives. DMH_MODELS overrides; default D:\\models on Windows (the original machine),
+    else ~/dmh_models. Adapters and feature caches live inside it (_adapters, _feats)."""
+    env = os.environ.get("DMH_MODELS") or os.environ.get("POC_MODELS_DIR")
+    if env:
+        return Path(env).expanduser()
+    return Path(r"D:\models") if WINDOWS else Path.home() / "dmh_models"
+
+
+def adapters_dir():
+    return Path(os.environ.get("DMH_ADAPTERS") or models_dir() / "_adapters").expanduser()
+
+
+def feats_dir():
+    return Path(os.environ.get("DMH_FEATS") or models_dir() / "_feats").expanduser()
+
+
+def default_gpu_fraction():
+    """Windows/WDDM spills GPU memory to system RAM instead of failing, so the original runs capped PyTorch at 0.88.
+    Linux (and unified-memory machines such as DGX Spark) need no cap: None = leave the allocator alone."""
+    env = os.environ.get("DMH_GPU_FRACTION")
+    if env:
+        return float(env) if env.lower() not in ("none", "0") else None
+    return 0.88 if WINDOWS else None
+
+
+def cap_gpu(fraction):
+    if fraction:
+        import torch
+        torch.cuda.set_per_process_memory_fraction(fraction)
 
 # Windows consoles default to cp1252, which cannot print Bangla.
 for _stream in (sys.stdout, sys.stderr):
