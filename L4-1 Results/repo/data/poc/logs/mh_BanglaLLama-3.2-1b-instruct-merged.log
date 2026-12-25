@@ -1,0 +1,95 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797624391.877214   59465 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797624391.946572   59465 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797624395.242515   59465 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797624395.243024   59465 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+== BanglaLLama-3.2-1b-instruct-merged | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+   params 1.24B | chat template False | attn sdpa | example prompt tokens 519
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2299}
+   zeroshot: 1206 items in 150.2s
+   vlora: Vashantor 9375 pairs, loss 0.3084, 562s | Vashantor test loss 0.8386 -> 0.2166 | MH items 1206 (218.0s)
+   dlora: train on ['chittagong', 'noakhali', 'sylhet', 'barishal', 'mymensingh'], 1 epoch(s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   dlora fold 0: train 795 (loss 0.1639 -> 0.1639, 160s) | test 252 + extra 53 (70.5s)
+   dlora fold 1: train 795 (loss 0.1578 -> 0.1578, 158s) | test 252 + extra 29 (64.0s)
+   dlora fold 2: train 810 (loss 0.1608 -> 0.1608, 163s) | test 234 + extra 21 (59.5s)
+   dlora fold 3: train 810 (loss 0.1573 -> 0.1573, 163s) | test 234 + extra 42 (64.5s)
+   dlora fold 4: train 810 (loss 0.1524 -> 0.1524, 164s) | test 234 + extra 34 (59.4s)
+   mix: train on ['standard', 'chittagong', 'noakhali', 'sylhet', 'barishal', 'mymensingh'], 1 epoch(s)
+   mix fold 0: train 954 (loss 0.138 -> 0.138, 192s) | test 252 + extra 53 (70.3s)
+   mix fold 1: train 954 (loss 0.1314 -> 0.1314, 191s) | test 252 + extra 29 (64.4s)
+   mix fold 2: train 972 (loss 0.1357 -> 0.1357, 195s) | test 234 + extra 21 (59.6s)
+   mix fold 3: train 972 (loss 0.1332 -> 0.1332, 196s) | test 234 + extra 42 (64.0s)
+   mix fold 4: train 972 (loss 0.1325 -> 0.1325, 196s) | test 234 + extra 34 (59.5s)
+   cthenm: control adapter 9375 pairs, loss 0.0052 | dialect->Standard test loss 0.8386 -> 1.9564
+   cthenm: merged /content/models/_adapters/BanglaLLama-3.2-1b-instruct-merged/stdcopy
+   cthenm: train on ['standard'], 5 epoch(s)
+   cthenm fold 0: train 159 (loss 0.7892 -> 0.0626, 158s) | test 252 + extra 53 (69.6s)
+   cthenm fold 1: train 159 (loss 0.7592 -> 0.0409, 157s) | test 252 + extra 29 (64.5s)
+   cthenm fold 2: train 162 (loss 0.7635 -> 0.0417, 161s) | test 234 + extra 21 (60.0s)
+   cthenm fold 3: train 162 (loss 0.7532 -> 0.0636, 162s) | test 234 + extra 42 (65.2s)
+   cthenm fold 4: train 162 (loss 0.7401 -> 0.0444, 162s) | test 234 + extra 34 (60.0s)
+   -> /content/dialect-mh/data/poc/mh/BanglaLLama-3.2-1b-instruct-merged
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797629463.993022   81625 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797629464.068342   81625 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797629467.421004   81625 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797629467.421592   81625 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+== BanglaLLama-3.2-1b-instruct-merged | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+   params 1.24B | chat template False | attn sdpa | example prompt tokens 519
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2299}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+   mtrans: translated 1005 dialect messages (3576 sentences) in 270s -> translations_vlora.jsonl
+   mtrans: train on ['standard'], 5 epoch(s)
+   mtrans fold 0: train 159 (loss 0.4486 -> 0.0184, 159s) | test 252 + extra 0 (99.6s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mtrans fold 1: train 159 (loss 0.4176 -> 0.0105, 156s) | test 252 + extra 0 (102.4s)
+   mtrans fold 2: train 162 (loss 0.4087 -> 0.0113, 161s) | test 234 + extra 0 (97.6s)
+   mtrans fold 3: train 162 (loss 0.4225 -> 0.0192, 162s) | test 234 + extra 0 (95.6s)
+   mtrans fold 4: train 162 (loss 0.3986 -> 0.0113, 162s) | test 234 + extra 0 (91.7s)
+   -> /content/dialect-mh/data/poc/mh/BanglaLLama-3.2-1b-instruct-merged
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797666870.197100  245290 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797666870.271489  245290 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797666873.597271  245290 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797666873.597830  245290 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+== BanglaLLama-3.2-1b-instruct-merged | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+   params 1.24B | chat template False | attn sdpa | example prompt tokens 519
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2299}
+   mlora: train on ['standard'], 5 epoch(s)
+   mlora fold 0: train 159 (loss 0.4498 -> 0.0185, 159s) | test 252 + extra 941 (237.6s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mlora fold 1: train 159 (loss 0.4182 -> 0.0105, 157s) | test 252 + extra 953 (242.0s)
+   mlora fold 2: train 162 (loss 0.4093 -> 0.0126, 161s) | test 234 + extra 855 (219.5s)
+   mlora fold 3: train 162 (loss 0.4212 -> 0.018, 162s) | test 234 + extra 888 (228.3s)
+   mlora fold 4: train 162 (loss 0.3975 -> 0.0104, 162s) | test 234 + extra 880 (220.3s)
+   mlora_cd50: train on ['standard'], 5 epoch(s)
+   mlora_cd50 fold 0: train 159 (loss 0.4607 -> 0.0388, 152s, 391 cue-dropped) | test 252 + extra 941 (239.5s)
+   mlora_cd50 fold 1: train 159 (loss 0.4362 -> 0.0291, 150s, 399 cue-dropped) | test 252 + extra 953 (239.7s)
+   mlora_cd50 fold 2: train 162 (loss 0.4179 -> 0.0281, 153s, 421 cue-dropped) | test 234 + extra 855 (218.1s)
+   mlora_cd50 fold 3: train 162 (loss 0.4335 -> 0.0332, 154s, 420 cue-dropped) | test 234 + extra 888 (227.5s)
+   mlora_cd50 fold 4: train 162 (loss 0.4142 -> 0.0297, 154s, 428 cue-dropped) | test 234 + extra 880 (216.6s)
+   vthenm: merged /content/models/_adapters/BanglaLLama-3.2-1b-instruct-merged/vashantor
+   vthenm: train on ['standard'], 5 epoch(s)
+   vthenm fold 0: train 159 (loss 0.4646 -> 0.018, 159s) | test 252 + extra 941 (240.3s)
+   vthenm fold 1: train 159 (loss 0.4438 -> 0.0122, 157s) | test 252 + extra 953 (239.8s)
+   vthenm fold 2: train 162 (loss 0.4317 -> 0.0128, 161s) | test 234 + extra 855 (216.8s)
+   vthenm fold 3: train 162 (loss 0.4425 -> 0.023, 162s) | test 234 + extra 888 (224.7s)
+   vthenm fold 4: train 162 (loss 0.4309 -> 0.0093, 162s) | test 234 + extra 880 (217.6s)
+   vthenm_cd50: merged /content/models/_adapters/BanglaLLama-3.2-1b-instruct-merged/vashantor
+   vthenm_cd50: train on ['standard'], 5 epoch(s)
+   vthenm_cd50 fold 0: train 159 (loss 0.4806 -> 0.0329, 152s, 391 cue-dropped) | test 252 + extra 941 (239.6s)
+   vthenm_cd50 fold 1: train 159 (loss 0.4623 -> 0.0309, 150s, 399 cue-dropped) | test 252 + extra 953 (242.8s)
+   vthenm_cd50 fold 2: train 162 (loss 0.4394 -> 0.0284, 153s, 421 cue-dropped) | test 234 + extra 855 (219.2s)
+   vthenm_cd50 fold 3: train 162 (loss 0.4517 -> 0.0342, 154s, 420 cue-dropped) | test 234 + extra 888 (225.3s)
+   vthenm_cd50 fold 4: train 162 (loss 0.4494 -> 0.0253, 154s, 428 cue-dropped) | test 234 + extra 880 (217.1s)
+   -> /content/dialect-mh/data/poc/mh/BanglaLLama-3.2-1b-instruct-merged

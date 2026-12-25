@@ -1,0 +1,13 @@
+HAVE Qwen/Qwen3-0.6B: finished earlier, skipped
+HAVE md-nishat-008/TigerLLM-1B-it: finished earlier, skipped
+HAVE local:BanglaLLM__BanglaLLama-3.2-1b-instruct-merged: finished earlier, skipped
+HAVE Qwen/Qwen3-1.7B: finished earlier, skipped
+HAVE hishab/titulm-llama-3.2-3b-v2.0-Instruct-v1.0: finished earlier, skipped
+ALL DONE
+HAVE Qwen/Qwen3-0.6B: finished earlier, skipped
+HAVE md-nishat-008/TigerLLM-1B-it: finished earlier, skipped
+HAVE local:BanglaLLM__BanglaLLama-3.2-1b-instruct-merged: finished earlier, skipped
+HAVE Qwen/Qwen3-1.7B: finished earlier, skipped
+RUN  hishab/titulm-llama-3.2-3b-v2.0-Instruct-v1.0 -> mh_titulm-llama-3.2-3b-v2.0-Instruct-v1.0.log
+DONE hishab/titulm-llama-3.2-3b-v2.0-Instruct-v1.0 exit=0 3288s
+ALL DONE

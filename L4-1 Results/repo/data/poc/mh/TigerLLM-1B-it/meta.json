@@ -1,0 +1,1045 @@
+{
+  "name": "TigerLLM-1B-it",
+  "model_path": "/content/models/md-nishat-008__TigerLLM-1B-it",
+  "params": 999885952,
+  "updated": "2026-12-19T06:06:15+00:00",
+  "chat_template": true,
+  "attn": "eager",
+  "items_per_variety": {
+    "standard": 201,
+    "chittagong": 201,
+    "noakhali": 201,
+    "sylhet": 201,
+    "barishal": 201,
+    "mymensingh": 201
+  },
+  "transformers": "4.57.1",
+  "torch": "2.14.1+cu130",
+  "created": "2026-12-18T18:42:54+00:00",
+  "timing_s": {
+    "zeroshot": 119.6
+  },
+  "runs": {
+    "vlora": {
+      "train_on": "Vashantor train split, dialect -> Standard translation, no mental health",
+      "dialects": [
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "n_train": 9375,
+      "epochs": 1,
+      "batch_size": 16,
+      "train_loss": [
+        1.5113
+      ],
+      "vashantor_test_nll_before": 5.2046,
+      "vashantor_test_nll_after": 1.1462,
+      "n_vashantor_test": 375,
+      "train_s": 346.7,
+      "eval_s": 181.3,
+      "adapter": "/content/models/_adapters/TigerLLM-1B-it/vashantor",
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      }
+    },
+    "dlora": {
+      "also_scored": {
+        "gold": "extra/gold_dlora_f<k>.jsonl"
+      },
+      "train_on": "dialects only",
+      "train_varieties": [
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "epochs": 1,
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 26,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 795,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.113
+          ],
+          "train_s": 110.3,
+          "eval_s": 78.7
+        },
+        "1": {
+          "n_train": 795,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1177
+          ],
+          "train_s": 109.6,
+          "eval_s": 72.0
+        },
+        "2": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1129
+          ],
+          "train_s": 111.6,
+          "eval_s": 64.3
+        },
+        "3": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1099
+          ],
+          "train_s": 112.7,
+          "eval_s": 70.3
+        },
+        "4": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1063
+          ],
+          "train_s": 113.6,
+          "eval_s": 64.2
+        }
+      }
+    },
+    "mix": {
+      "also_scored": {
+        "gold": "extra/gold_mix_f<k>.jsonl"
+      },
+      "train_on": "standard + dialects",
+      "train_varieties": [
+        "standard",
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "epochs": 1,
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 26,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 954,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1005
+          ],
+          "train_s": 132.2,
+          "eval_s": 79.4
+        },
+        "1": {
+          "n_train": 954,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.0985
+          ],
+          "train_s": 131.4,
+          "eval_s": 71.3
+        },
+        "2": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.0966
+          ],
+          "train_s": 133.6,
+          "eval_s": 64.2
+        },
+        "3": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.0989
+          ],
+          "train_s": 134.0,
+          "eval_s": 68.7
+        },
+        "4": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1017
+          ],
+          "train_s": 133.8,
+          "eval_s": 64.5
+        }
+      }
+    },
+    "cthenm": {
+      "also_scored": {
+        "gold": "extra/gold_cthenm_f<k>.jsonl"
+      },
+      "control_adapter": {
+        "train_on": "Vashantor train pairs, Standard -> Standard copy (same targets and instruction as D, no dialect input)",
+        "n_train": 9375,
+        "train_loss": [
+          0.0374
+        ],
+        "vashantor_test_nll_before": 5.2046,
+        "vashantor_test_nll_after": 8.5497,
+        "train_s": 351.5
+      },
+      "train_on": "control adapter (Vashantor Standard -> Standard copy) merged, then standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 26,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.8305,
+            0.132,
+            0.0593,
+            0.0293,
+            0.0147
+          ],
+          "train_s": 102.1,
+          "eval_s": 79.7
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.8243,
+            0.1007,
+            0.0441,
+            0.0195,
+            0.0072
+          ],
+          "train_s": 101.7,
+          "eval_s": 72.1
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.8247,
+            0.1034,
+            0.0448,
+            0.0207,
+            0.0075
+          ],
+          "train_s": 105.7,
+          "eval_s": 64.2
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.8241,
+            0.1035,
+            0.05,
+            0.0206,
+            0.0119
+          ],
+          "train_s": 105.5,
+          "eval_s": 70.2
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.8144,
+            0.0896,
+            0.0449,
+            0.0252,
+            0.0149
+          ],
+          "train_s": 105.7,
+          "eval_s": 64.3
+        }
+      }
+    },
+    "mtrans": {
+      "translation": {
+        "n_messages": 1005,
+        "n_sentences": 3576,
+        "seconds": 162.5,
+        "file": "/content/dialect-mh/data/poc/mh/TigerLLM-1B-it/translations_vlora.jsonl"
+      },
+      "train_on": "standard only; scored on raw dialect (mrerun) and on D's Standard translation (mtrans)",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "mtrans",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": null,
+        "extra_tag": null,
+        "save_adapters": false,
+        "rescore": false,
+        "extra_also": false,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 26,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2892,
+            0.0884,
+            0.039,
+            0.0196,
+            0.0095
+          ],
+          "train_s": 101.5,
+          "eval_s": 90.8
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2949,
+            0.072,
+            0.0326,
+            0.0179,
+            0.0061
+          ],
+          "train_s": 100.9,
+          "eval_s": 98.8
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2727,
+            0.0866,
+            0.0381,
+            0.0192,
+            0.0098
+          ],
+          "train_s": 104.5,
+          "eval_s": 89.6
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2832,
+            0.0697,
+            0.0378,
+            0.0188,
+            0.0095
+          ],
+          "train_s": 105.4,
+          "eval_s": 85.2
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2626,
+            0.0671,
+            0.0322,
+            0.0123,
+            0.0067
+          ],
+          "train_s": 105.3,
+          "eval_s": 84.6
+        }
+      }
+    },
+    "mlora": {
+      "also_scored": {
+        "gold": "extra/gold_mlora_f<k>.jsonl",
+        "swap": "extra/swap_mlora_f<k>.jsonl"
+      },
+      "train_on": "standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 26,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2892,
+            0.0884,
+            0.039,
+            0.0196,
+            0.0095
+          ],
+          "train_s": 103.0,
+          "eval_s": 231.6
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2949,
+            0.072,
+            0.0326,
+            0.0179,
+            0.0061
+          ],
+          "train_s": 102.4,
+          "eval_s": 226.7
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2727,
+            0.0866,
+            0.0381,
+            0.0192,
+            0.0098
+          ],
+          "train_s": 106.8,
+          "eval_s": 207.6
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2832,
+            0.0697,
+            0.0378,
+            0.0188,
+            0.0095
+          ],
+          "train_s": 106.5,
+          "eval_s": 210.3
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2626,
+            0.0671,
+            0.0322,
+            0.0123,
+            0.0067
+          ],
+          "train_s": 106.6,
+          "eval_s": 202.7
+        }
+      }
+    },
+    "mlora_cd50": {
+      "also_scored": {
+        "gold": "extra/gold_mlora_cd50_f<k>.jsonl",
+        "swap": "extra/swap_mlora_cd50_f<k>.jsonl"
+      },
+      "train_on": "standard only; cue dropout: all marked cues deleted from a training message with p=0.5 each epoch",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 26,
+      "cue_drop": 0.5,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 391,
+          "train_loss_per_epoch": [
+            0.2935,
+            0.1021,
+            0.0585,
+            0.0313,
+            0.0229
+          ],
+          "train_s": 101.7,
+          "eval_s": 232.4
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 399,
+          "train_loss_per_epoch": [
+            0.2972,
+            0.1006,
+            0.0474,
+            0.0315,
+            0.017
+          ],
+          "train_s": 101.3,
+          "eval_s": 227.1
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 421,
+          "train_loss_per_epoch": [
+            0.2794,
+            0.0969,
+            0.0611,
+            0.0278,
+            0.0216
+          ],
+          "train_s": 105.2,
+          "eval_s": 208.7
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 420,
+          "train_loss_per_epoch": [
+            0.3029,
+            0.092,
+            0.0486,
+            0.0403,
+            0.0256
+          ],
+          "train_s": 105.2,
+          "eval_s": 212.8
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 428,
+          "train_loss_per_epoch": [
+            0.2703,
+            0.0833,
+            0.0439,
+            0.0244,
+            0.0179
+          ],
+          "train_s": 105.4,
+          "eval_s": 203.4
+        }
+      }
+    },
+    "vthenm": {
+      "also_scored": {
+        "gold": "extra/gold_vthenm_f<k>.jsonl",
+        "swap": "extra/swap_vthenm_f<k>.jsonl"
+      },
+      "train_on": "Vashantor D adapter merged, then standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 26,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.4304,
+            0.0854,
+            0.0375,
+            0.0164,
+            0.0064
+          ],
+          "train_s": 102.8,
+          "eval_s": 233.9
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.4095,
+            0.0767,
+            0.0359,
+            0.0151,
+            0.0086
+          ],
+          "train_s": 102.0,
+          "eval_s": 228.2
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3955,
+            0.0733,
+            0.0394,
+            0.0153,
+            0.008
+          ],
+          "train_s": 105.9,
+          "eval_s": 207.8
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.4118,
+            0.0943,
+            0.0432,
+            0.0183,
+            0.0114
+          ],
+          "train_s": 106.2,
+          "eval_s": 212.6
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3948,
+            0.0757,
+            0.034,
+            0.0148,
+            0.0071
+          ],
+          "train_s": 106.7,
+          "eval_s": 204.5
+        }
+      }
+    },
+    "vthenm_cd50": {
+      "also_scored": {
+        "gold": "extra/gold_vthenm_cd50_f<k>.jsonl",
+        "swap": "extra/swap_vthenm_cd50_f<k>.jsonl"
+      },
+      "train_on": "Vashantor D adapter merged, then standard only; cue dropout: all marked cues deleted from a training message with p=0.5 each epoch",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/md-nishat-008__TigerLLM-1B-it",
+        "name": "TigerLLM-1B-it",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 26,
+      "cue_drop": 0.5,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 391,
+          "train_loss_per_epoch": [
+            0.4315,
+            0.106,
+            0.0731,
+            0.0384,
+            0.027
+          ],
+          "train_s": 101.6,
+          "eval_s": 230.0
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 399,
+          "train_loss_per_epoch": [
+            0.4237,
+            0.0986,
+            0.0539,
+            0.0323,
+            0.0252
+          ],
+          "train_s": 101.3,
+          "eval_s": 225.7
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 421,
+          "train_loss_per_epoch": [
+            0.4025,
+            0.0888,
+            0.0634,
+            0.0331,
+            0.0262
+          ],
+          "train_s": 105.5,
+          "eval_s": 208.1
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 420,
+          "train_loss_per_epoch": [
+            0.4247,
+            0.1111,
+            0.0601,
+            0.0447,
+            0.0289
+          ],
+          "train_s": 105.2,
+          "eval_s": 212.0
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 428,
+          "train_loss_per_epoch": [
+            0.4023,
+            0.095,
+            0.0451,
+            0.0306,
+            0.0203
+          ],
+          "train_s": 105.3,
+          "eval_s": 203.3
+        }
+      }
+    }
+  },
+  "scorer": {
+    "scorer": "fast",
+    "check_tier_same": "11/12",
+    "check_tier_max_abs_diff": 0.3758
+  }
+}

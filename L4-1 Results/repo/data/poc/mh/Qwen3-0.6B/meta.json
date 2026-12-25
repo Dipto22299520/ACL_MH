@@ -1,0 +1,1045 @@
+{
+  "name": "Qwen3-0.6B",
+  "model_path": "/content/models/Qwen__Qwen3-0.6B",
+  "params": 596049920,
+  "updated": "2026-12-19T03:49:39+00:00",
+  "chat_template": true,
+  "attn": "sdpa",
+  "items_per_variety": {
+    "standard": 201,
+    "chittagong": 201,
+    "noakhali": 201,
+    "sylhet": 201,
+    "barishal": 201,
+    "mymensingh": 201
+  },
+  "transformers": "4.57.1",
+  "torch": "2.14.1+cu130",
+  "created": "2026-12-18T16:51:27+00:00",
+  "timing_s": {
+    "zeroshot": 151.8
+  },
+  "runs": {
+    "vlora": {
+      "train_on": "Vashantor train split, dialect -> Standard translation, no mental health",
+      "dialects": [
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "n_train": 9375,
+      "epochs": 1,
+      "batch_size": 16,
+      "train_loss": [
+        0.4422
+      ],
+      "vashantor_test_nll_before": 1.1562,
+      "vashantor_test_nll_after": 0.3138,
+      "n_vashantor_test": 375,
+      "train_s": 410.8,
+      "eval_s": 215.7,
+      "adapter": "/content/models/_adapters/Qwen3-0.6B/vashantor",
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      }
+    },
+    "dlora": {
+      "also_scored": {
+        "gold": "extra/gold_dlora_f<k>.jsonl"
+      },
+      "train_on": "dialects only",
+      "train_varieties": [
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "epochs": 1,
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 28,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 795,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2109
+          ],
+          "train_s": 140.5,
+          "eval_s": 100.4
+        },
+        "1": {
+          "n_train": 795,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2119
+          ],
+          "train_s": 138.0,
+          "eval_s": 88.5
+        },
+        "2": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2072
+          ],
+          "train_s": 142.7,
+          "eval_s": 84.8
+        },
+        "3": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.2106
+          ],
+          "train_s": 142.6,
+          "eval_s": 92.6
+        },
+        "4": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1956
+          ],
+          "train_s": 142.8,
+          "eval_s": 80.2
+        }
+      }
+    },
+    "mix": {
+      "also_scored": {
+        "gold": "extra/gold_mix_f<k>.jsonl"
+      },
+      "train_on": "standard + dialects",
+      "train_varieties": [
+        "standard",
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "epochs": 1,
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 28,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 954,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1857
+          ],
+          "train_s": 167.0,
+          "eval_s": 100.3
+        },
+        "1": {
+          "n_train": 954,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1785
+          ],
+          "train_s": 165.1,
+          "eval_s": 88.2
+        },
+        "2": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1847
+          ],
+          "train_s": 171.4,
+          "eval_s": 84.4
+        },
+        "3": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1854
+          ],
+          "train_s": 172.6,
+          "eval_s": 92.1
+        },
+        "4": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1854
+          ],
+          "train_s": 172.8,
+          "eval_s": 80.1
+        }
+      }
+    },
+    "cthenm": {
+      "also_scored": {
+        "gold": "extra/gold_cthenm_f<k>.jsonl"
+      },
+      "control_adapter": {
+        "train_on": "Vashantor train pairs, Standard -> Standard copy (same targets and instruction as D, no dialect input)",
+        "n_train": 9375,
+        "train_loss": [
+          0.0005
+        ],
+        "vashantor_test_nll_before": 1.1562,
+        "vashantor_test_nll_after": 2.1651,
+        "train_s": 416.7
+      },
+      "train_on": "control adapter (Vashantor Standard -> Standard copy) merged, then standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 28,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.7992,
+            0.1449,
+            0.0889,
+            0.0632,
+            0.0425
+          ],
+          "train_s": 135.8,
+          "eval_s": 99.6
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.8197,
+            0.145,
+            0.0807,
+            0.048,
+            0.0238
+          ],
+          "train_s": 132.9,
+          "eval_s": 88.7
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.8076,
+            0.1311,
+            0.0776,
+            0.0421,
+            0.0256
+          ],
+          "train_s": 138.7,
+          "eval_s": 83.2
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.7881,
+            0.1428,
+            0.0956,
+            0.0634,
+            0.0364
+          ],
+          "train_s": 139.5,
+          "eval_s": 90.6
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.812,
+            0.13,
+            0.0738,
+            0.0422,
+            0.0249
+          ],
+          "train_s": 140.4,
+          "eval_s": 80.3
+        }
+      }
+    },
+    "mtrans": {
+      "translation": {
+        "n_messages": 1005,
+        "n_sentences": 3576,
+        "seconds": 459.3,
+        "file": "/content/dialect-mh/data/poc/mh/Qwen3-0.6B/translations_vlora.jsonl"
+      },
+      "train_on": "standard only; scored on raw dialect (mrerun) and on D's Standard translation (mtrans)",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "mtrans",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": null,
+        "extra_tag": null,
+        "save_adapters": false,
+        "rescore": false,
+        "extra_also": false,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 28,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.6127,
+            0.1384,
+            0.0802,
+            0.0519,
+            0.025
+          ],
+          "train_s": 135.3,
+          "eval_s": 141.8
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5983,
+            0.1349,
+            0.0808,
+            0.041,
+            0.016
+          ],
+          "train_s": 132.6,
+          "eval_s": 134.6
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5921,
+            0.1307,
+            0.0729,
+            0.0369,
+            0.0175
+          ],
+          "train_s": 138.3,
+          "eval_s": 135.5
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5844,
+            0.1542,
+            0.0911,
+            0.0598,
+            0.0329
+          ],
+          "train_s": 139.2,
+          "eval_s": 136.0
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5882,
+            0.1346,
+            0.0779,
+            0.0389,
+            0.0154
+          ],
+          "train_s": 139.0,
+          "eval_s": 121.4
+        }
+      }
+    },
+    "mlora": {
+      "also_scored": {
+        "gold": "extra/gold_mlora_f<k>.jsonl",
+        "swap": "extra/swap_mlora_f<k>.jsonl"
+      },
+      "train_on": "standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 28,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.6127,
+            0.1384,
+            0.0802,
+            0.0519,
+            0.025
+          ],
+          "train_s": 134.9,
+          "eval_s": 281.1
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5983,
+            0.1349,
+            0.0808,
+            0.041,
+            0.016
+          ],
+          "train_s": 133.2,
+          "eval_s": 281.6
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5921,
+            0.1315,
+            0.0746,
+            0.0365,
+            0.0168
+          ],
+          "train_s": 138.8,
+          "eval_s": 260.4
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5844,
+            0.1572,
+            0.1003,
+            0.062,
+            0.0377
+          ],
+          "train_s": 139.8,
+          "eval_s": 269.3
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5882,
+            0.1373,
+            0.0803,
+            0.0394,
+            0.0174
+          ],
+          "train_s": 139.3,
+          "eval_s": 254.3
+        }
+      }
+    },
+    "mlora_cd50": {
+      "also_scored": {
+        "gold": "extra/gold_mlora_cd50_f<k>.jsonl",
+        "swap": "extra/swap_mlora_cd50_f<k>.jsonl"
+      },
+      "train_on": "standard only; cue dropout: all marked cues deleted from a training message with p=0.5 each epoch",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 28,
+      "cue_drop": 0.5,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 391,
+          "train_loss_per_epoch": [
+            0.6147,
+            0.1592,
+            0.1121,
+            0.0775,
+            0.0556
+          ],
+          "train_s": 129.5,
+          "eval_s": 286.1
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 399,
+          "train_loss_per_epoch": [
+            0.6131,
+            0.1472,
+            0.1093,
+            0.0789,
+            0.055
+          ],
+          "train_s": 128.4,
+          "eval_s": 280.2
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 421,
+          "train_loss_per_epoch": [
+            0.5967,
+            0.1479,
+            0.0973,
+            0.059,
+            0.0488
+          ],
+          "train_s": 132.3,
+          "eval_s": 261.9
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 420,
+          "train_loss_per_epoch": [
+            0.5872,
+            0.1678,
+            0.1197,
+            0.0773,
+            0.0552
+          ],
+          "train_s": 133.6,
+          "eval_s": 273.8
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 428,
+          "train_loss_per_epoch": [
+            0.5947,
+            0.1577,
+            0.107,
+            0.075,
+            0.0502
+          ],
+          "train_s": 134.0,
+          "eval_s": 259.3
+        }
+      }
+    },
+    "vthenm": {
+      "also_scored": {
+        "gold": "extra/gold_vthenm_f<k>.jsonl",
+        "swap": "extra/swap_vthenm_f<k>.jsonl"
+      },
+      "train_on": "Vashantor D adapter merged, then standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 28,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.7034,
+            0.1539,
+            0.0846,
+            0.0427,
+            0.0238
+          ],
+          "train_s": 136.3,
+          "eval_s": 283.3
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.6577,
+            0.1285,
+            0.0694,
+            0.0302,
+            0.0131
+          ],
+          "train_s": 134.1,
+          "eval_s": 283.4
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.669,
+            0.1315,
+            0.0762,
+            0.0417,
+            0.0177
+          ],
+          "train_s": 139.8,
+          "eval_s": 260.4
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.6665,
+            0.1447,
+            0.0856,
+            0.0456,
+            0.0253
+          ],
+          "train_s": 140.2,
+          "eval_s": 270.8
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.6509,
+            0.1237,
+            0.0606,
+            0.0208,
+            0.0101
+          ],
+          "train_s": 140.2,
+          "eval_s": 258.1
+        }
+      }
+    },
+    "vthenm_cd50": {
+      "also_scored": {
+        "gold": "extra/gold_vthenm_cd50_f<k>.jsonl",
+        "swap": "extra/swap_vthenm_cd50_f<k>.jsonl"
+      },
+      "train_on": "Vashantor D adapter merged, then standard only; cue dropout: all marked cues deleted from a training message with p=0.5 each epoch",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/Qwen__Qwen3-0.6B",
+        "name": "Qwen3-0.6B",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 28,
+      "cue_drop": 0.5,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 391,
+          "train_loss_per_epoch": [
+            0.7052,
+            0.1719,
+            0.1156,
+            0.0694,
+            0.0424
+          ],
+          "train_s": 130.6,
+          "eval_s": 289.2
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 399,
+          "train_loss_per_epoch": [
+            0.6617,
+            0.1369,
+            0.0873,
+            0.0512,
+            0.0271
+          ],
+          "train_s": 129.2,
+          "eval_s": 284.5
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 421,
+          "train_loss_per_epoch": [
+            0.6743,
+            0.1514,
+            0.0979,
+            0.0575,
+            0.0385
+          ],
+          "train_s": 132.3,
+          "eval_s": 260.7
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 420,
+          "train_loss_per_epoch": [
+            0.6708,
+            0.1732,
+            0.1114,
+            0.0689,
+            0.0477
+          ],
+          "train_s": 134.0,
+          "eval_s": 271.2
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 428,
+          "train_loss_per_epoch": [
+            0.6597,
+            0.1428,
+            0.099,
+            0.0592,
+            0.04
+          ],
+          "train_s": 133.7,
+          "eval_s": 256.3
+        }
+      }
+    }
+  },
+  "scorer": {
+    "scorer": "fast",
+    "check_tier_same": "12/12",
+    "check_tier_max_abs_diff": 0.4911
+  }
+}

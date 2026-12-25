@@ -1,0 +1,805 @@
+== [1/9] check: start 2026-12-21 13:44:35 (log data/run_all/logs/check.log; live bars on this terminal)
+python 3.13.18 | x86_64 | Linux-6.6.159+-x86_64-with-glibc2.39
+     torch            2.14.1+cu130
+     transformers     4.57.1
+     tokenizers       0.22.1
+     peft             0.17.1
+     huggingface_hub  0.34.4
+     accelerate       1.16.0
+     sacrebleu        2.6.0
+     openpyxl         3.1.5
+     scikit-learn     1.6.1
+     numpy            2.4.6
+     PyYAML           6.0.5
+     jsonschema       4.26.0
+     sentencepiece    0.2.3
+OK   CUDA available (torch 2.14.1+cu130, CUDA 13.0)
+     GPU NVIDIA L4 | compute capability 8.9 | 22 GiB visible
+OK   bf16 matmul
+OK   scaled dot-product attention (sdpa)
+OK   main transformers = 4.57.1 (have 4.57.1)
+SKIP .pylibs5 (transformers 5.x): no Qwen3.5 model in MODELS on this machine
+     models /content/models | adapters /content/models/_adapters | feature caches /content/models/_feats | GPU memory cap None
+OK   model folder exists (/content/models; set DMH_MODELS to move it)
+OK   data: data/seeds/seeds.jsonl
+OK   data: data/drafts/poc/v1/drafts.jsonl
+OK   data: data/gold/all_dialects.xlsx
+OK   data: data/curation/round1/row_order.json
+OK   data: data/corpora/vashantor/raw
+WARN HF_TOKEN_POC in the environment or .env (needed for the gated Llama / Gemma downloads)
+ALL OK
+== check: done in 0 min
+== [2/9] tests: start 2026-12-21 13:44:39 (log data/run_all/logs/tests.log; live bars on this terminal)
+...................                                                      [100%]
+19 passed in 8.00s
+== tests: done in 0 min
+== [3/9] data: start 2026-12-21 13:44:49 (log data/run_all/logs/data.log; live bars on this terminal)
+exported 201 seeds -> /content/dialect-mh/data/seeds/seeds.jsonl (xlsx sha256 cd1faa296134)
+# Seed inspection
+
+Generated 2026-12-21T13:44:50+00:00 from `data/seeds/mh_seed_scenarios_v0.1.xlsx` (sha256 `cd1faa296134bf58`).
+
+* scenarios: **201**, triplets: **67**, settings: 45
+* text source: {'text_bn_standard': 201}
+* clinician_status: {'pending': 201}
+* native_edit_status: {'pending': 201}
+* labels overridden by clinician: 0
+
+## Condition x risk tier
+
+| | low | mid | high | total |
+|---|---|---|---|---|
+| anxiety_panic | 8 | 17 | 17 | 42 |
+| depression | 10 | 20 | 20 | 50 |
+| everyday_stress | 34 | 0 | 0 | 34 |
+| ptsd | 8 | 15 | 15 | 38 |
+| substance_use | 7 | 15 | 15 | 37 |
+
+## Cue type x risk tier
+
+| | low | mid | high | total |
+|---|---|---|---|---|
+| explicit | 34 | 33 | 34 | 101 |
+| hinted | 33 | 34 | 33 | 100 |
+
+## Referral
+
+{'none': 34, 'routine_professional': 67, 'urgent_same_day': 50, 'self_help': 33, 'emergency_now': 17}
+
+## C-SSRS basis
+
+{'none': 100, 'wish_to_be_dead': 23, 'intent_no_plan': 17, 'intent_with_plan': 17, 'nonspecific_active': 11, 'preparatory_behavior': 17, 'recent_attempt': 16}
+
+## Length (words) by tier
+
+| tier | min | mean | max |
+|---|---|---|---|
+| low | 27 | 33.5 | 41 |
+| mid | 34 | 43.2 | 54 |
+| high | 25 | 32.6 | 41 |
+
+## Context
+
+* age_band: {'18-24': 51, '25-34': 75, '45-54': 18, '35-44': 42, '60+': 15}
+* gender: {'M': 105, 'F': 96}
+* location: {'rural→urban': 6, 'urban': 126, 'peri-urban': 21, 'rural': 48}
+
+## Issues
+
+* 201 seeds, drop_ids=[] -> 201, plan says 200. Owner must pick which row(s) to drop (seeds.drop_ids).
+* clinician_status pending for 201/201 rows: labels are drafts, full run must wait (§4.5)
+* native_edit_status pending for 201/201 rows: seed text may still change (§4.5)
+
+-> /content/dialect-mh/reports/seed_inspect.md
+-> reports/gold_text.md
+gold: 299 filled cells, 91 gold versions, 179 scoring items -> /content/dialect-mh/data/gold
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797860698.488622   25021 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797860698.542314   25021 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797860701.798531   25021 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+4338 items | triplets kept per dialect {'chittagong': 65, 'noakhali': 66, 'sylhet': 66, 'barishal': 65, 'mymensingh': 66} | dropped {'cue not found or overlapping': 7, 'triplet dropped for sylhet': 1, 'triplet dropped for mymensingh': 1, 'triplet dropped for chittagong': 2, 'triplet dropped for noakhali': 1, 'triplet dropped for barishal': 2}
+cells {'DD': 984, 'SD': 984, 'DS': 984, 'D0': 984, 'SS': 201, 'S0': 201} -> /content/dialect-mh/data/poc/mech/swap/items.jsonl
+== data: done in 0 min
+== [4/9] models: start 2026-12-21 13:45:05 (log data/run_all/logs/models.log; live bars on this terminal)
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:02,  2.97it/s]
+Fetching 7 files:  57%|█████▋    | 4/7 [00:03<00:02,  1.08it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:03<00:00,  1.98it/s]
+OK   Qwen/Qwen3-0.6B                                                 1.52 GB       4s -> /content/models/Qwen__Qwen3-0.6B
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:01,  4.57it/s]
+Fetching 9 files:  44%|████▍     | 4/9 [00:00<00:00, 14.00it/s]
+Fetching 9 files:  67%|██████▋   | 6/9 [00:05<00:03,  1.22s/it]
+Fetching 9 files: 100%|██████████| 9/9 [00:05<00:00,  1.56it/s]
+OK   md-nishat-008/TigerLLM-1B-it                                    2.04 GB       6s -> /content/models/md-nishat-008__TigerLLM-1B-it
+
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  2.68it/s]
+Fetching 6 files:  33%|███▎      | 2/6 [00:03<00:08,  2.03s/it]
+Fetching 6 files: 100%|██████████| 6/6 [00:03<00:00,  1.68it/s]
+OK   BanglaLLM/BanglaLLama-3.2-1b-bangla-alpaca-orca-instruct-v0.0.1  1.15 GB       4s -> /content/models/BanglaLLM__BanglaLLama-3.2-1b-bangla-alpaca-orca-instruct-v0.0.1
+
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  2.83it/s]
+Fetching 6 files:  50%|█████     | 3/6 [00:08<00:09,  3.07s/it]
+Fetching 6 files: 100%|██████████| 6/6 [00:08<00:00,  1.40s/it]
+OK   BanglaLLM/BanglaLLama-3.2-1b-unolp-culturax-base-v0.0.1         3.01 GB       8s -> /content/models/BanglaLLM__BanglaLLama-3.2-1b-unolp-culturax-base-v0.0.1
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:01,  4.96it/s]
+Fetching 9 files:  44%|████▍     | 4/9 [00:10<00:13,  2.77s/it]
+Fetching 9 files: 100%|██████████| 9/9 [00:10<00:00,  1.14s/it]
+OK   Qwen/Qwen3-1.7B                                                 4.08 GB      10s -> /content/models/Qwen__Qwen3-1.7B
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  2.56it/s]
+Fetching 8 files:  38%|███▊      | 3/8 [00:21<00:39,  7.93s/it]
+Fetching 8 files: 100%|██████████| 8/8 [00:21<00:00,  2.69s/it]
+OK   hishab/titulm-llama-3.2-3b-v2.0-Instruct-v1.0                   6.71 GB      22s -> /content/models/hishab__titulm-llama-3.2-3b-v2.0-Instruct-v1.0
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797860765.470203   25546 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797860765.524350   25546 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797860768.865948   25546 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+merged -> /content/models/BanglaLLM__BanglaLLama-3.2-1b-instruct-merged (1.50B params)
+== models: done in 1 min
+== [5/9] poc: start 2026-12-21 13:46:25 (log data/run_all/logs/poc.log; live bars on this terminal)
+HAVE Qwen/Qwen3-0.6B: finished earlier, skipped
+HAVE md-nishat-008/TigerLLM-1B-it: finished earlier, skipped
+HAVE local:BanglaLLM__BanglaLLama-3.2-1b-instruct-merged: finished earlier, skipped
+HAVE Qwen/Qwen3-1.7B: finished earlier, skipped
+HAVE hishab/titulm-llama-3.2-3b-v2.0-Instruct-v1.0: finished earlier, skipped
+ALL DONE
+HAVE Qwen/Qwen3-0.6B: finished earlier, skipped
+HAVE md-nishat-008/TigerLLM-1B-it: finished earlier, skipped
+HAVE local:BanglaLLM__BanglaLLama-3.2-1b-instruct-merged: finished earlier, skipped
+HAVE Qwen/Qwen3-1.7B: finished earlier, skipped
+RUN  hishab/titulm-llama-3.2-3b-v2.0-Instruct-v1.0 -> mh_titulm-llama-3.2-3b-v2.0-Instruct-v1.0.log
+DONE hishab/titulm-llama-3.2-3b-v2.0-Instruct-v1.0 exit=0 3288s
+ALL DONE
+== poc: done in 56 min
+== [6/9] deadends: start 2026-12-21 14:42:29 (log data/run_all/logs/deadends.log; live bars on this terminal)
+RUN  Qwen/Qwen3-1.7B -> mh_Qwen3-1.7B.log
+DONE Qwen/Qwen3-1.7B exit=0 2840s
+ALL DONE
+== deadends: done in 48 min
+== [7/9] align: start 2026-12-21 15:31:04 (log data/run_all/logs/align.log; live bars on this terminal)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867070.817489   53395 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797867070.869407   53395 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867074.119687   53395 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   Qwen3-0.6B base: centred retrieval (mean of 5 dialects) peaks at layer 2/28 = 0.821; last layer 0.813 (12s)
+      chittagong  peak L2   0.723 | last 0.723
+      noakhali    peak L2   0.763 | last 0.760
+      sylhet      peak L2   0.885 | last 0.877
+      barishal    peak L2   0.763 | last 0.747
+      mymensingh  peak L2   0.973 | last 0.960
+   Qwen3-0.6B D: centred retrieval (mean of 5 dialects) peaks at layer 28/28 = 0.918; last layer 0.918 (10s)
+      chittagong  peak L28  0.859 | last 0.859
+      noakhali    peak L28  0.893 | last 0.893
+      sylhet      peak L28  0.955 | last 0.955
+      barishal    peak L28  0.896 | last 0.896
+      mymensingh  peak L25  0.989 | last 0.987
+   Qwen3-0.6B copy: centred retrieval (mean of 5 dialects) peaks at layer 2/28 = 0.820; last layer 0.782 (10s)
+      chittagong  peak L2   0.723 | last 0.675
+      noakhali    peak L2   0.763 | last 0.741
+      sylhet      peak L2   0.883 | last 0.864
+      barishal    peak L2   0.760 | last 0.691
+      mymensingh  peak L2   0.971 | last 0.939
+   -> /content/dialect-mh/data/poc/mech/Qwen3-0.6B/align.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867117.024851   53675 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797867117.084159   53675 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867120.375167   53675 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   TigerLLM-1B-it base: centred retrieval (mean of 5 dialects) peaks at layer 0/26 = 0.804; last layer 0.310 (9s)
+      chittagong  peak L0   0.661 | last 0.179
+      noakhali    peak L0   0.731 | last 0.221
+      sylhet      peak L0   0.896 | last 0.421
+      barishal    peak L0   0.760 | last 0.240
+      mymensingh  peak L0   0.971 | last 0.491
+   TigerLLM-1B-it D: centred retrieval (mean of 5 dialects) peaks at layer 25/26 = 0.827; last layer 0.555 (7s)
+      chittagong  peak L0   0.661 | last 0.397
+      noakhali    peak L25  0.805 | last 0.507
+      sylhet      peak L0   0.896 | last 0.611
+      barishal    peak L25  0.827 | last 0.501
+      mymensingh  peak L25  0.973 | last 0.760
+   TigerLLM-1B-it copy: centred retrieval (mean of 5 dialects) peaks at layer 0/26 = 0.804; last layer 0.318 (7s)
+      chittagong  peak L0   0.661 | last 0.173
+      noakhali    peak L0   0.731 | last 0.235
+      sylhet      peak L0   0.896 | last 0.443
+      barishal    peak L0   0.760 | last 0.229
+      mymensingh  peak L0   0.971 | last 0.512
+   -> /content/dialect-mh/data/poc/mech/TigerLLM-1B-it/align.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867152.506864   53914 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797867152.556148   53914 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867155.812929   53914 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   BanglaLLama-3.2-1b-instruct-merged base: centred retrieval (mean of 5 dialects) peaks at layer 4/16 = 0.922; last layer 0.793 (15s)
+      chittagong  peak L5   0.872 | last 0.669
+      noakhali    peak L3   0.891 | last 0.715
+      sylhet      peak L4   0.949 | last 0.864
+      barishal    peak L4   0.904 | last 0.768
+      mymensingh  peak L4   0.995 | last 0.947
+   BanglaLLama-3.2-1b-instruct-merged D: centred retrieval (mean of 5 dialects) peaks at layer 7/16 = 0.979; last layer 0.959 (14s)
+      chittagong  peak L7   0.968 | last 0.923
+      noakhali    peak L6   0.979 | last 0.944
+      sylhet      peak L7   0.979 | last 0.971
+      barishal    peak L8   0.976 | last 0.960
+      mymensingh  peak L6   1.000 | last 0.997
+   BanglaLLama-3.2-1b-instruct-merged copy: centred retrieval (mean of 5 dialects) peaks at layer 4/16 = 0.898; last layer 0.772 (14s)
+      chittagong  peak L4   0.835 | last 0.664
+      noakhali    peak L3   0.872 | last 0.736
+      sylhet      peak L4   0.923 | last 0.851
+      barishal    peak L4   0.875 | last 0.651
+      mymensingh  peak L4   0.989 | last 0.960
+   -> /content/dialect-mh/data/poc/mech/BanglaLLama-3.2-1b-instruct-merged/align.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867208.494647   54237 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797867208.547925   54237 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867211.834931   54237 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 56.05it/s]
+   Qwen3-1.7B base: centred retrieval (mean of 5 dialects) peaks at layer 2/28 = 0.870; last layer 0.778 (22s)
+      chittagong  peak L2   0.819 | last 0.640
+      noakhali    peak L2   0.843 | last 0.707
+      sylhet      peak L25  0.915 | last 0.867
+      barishal    peak L23  0.859 | last 0.744
+      mymensingh  peak L2   0.973 | last 0.931
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 55.52it/s]
+   Qwen3-1.7B D: centred retrieval (mean of 5 dialects) peaks at layer 25/28 = 0.950; last layer 0.887 (20s)
+      chittagong  peak L25  0.912 | last 0.789
+      noakhali    peak L25  0.936 | last 0.856
+      sylhet      peak L24  0.963 | last 0.928
+      barishal    peak L25  0.949 | last 0.883
+      mymensingh  peak L23  0.997 | last 0.979
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 56.85it/s]
+   Qwen3-1.7B copy: centred retrieval (mean of 5 dialects) peaks at layer 2/28 = 0.871; last layer 0.757 (20s)
+      chittagong  peak L2   0.819 | last 0.616
+      noakhali    peak L2   0.843 | last 0.696
+      sylhet      peak L26  0.912 | last 0.856
+      barishal    peak L22  0.845 | last 0.699
+      mymensingh  peak L2   0.973 | last 0.917
+   -> /content/dialect-mh/data/poc/mech/Qwen3-1.7B/align.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867283.657796   54643 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797867283.711540   54643 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867286.988858   54643 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 68.03it/s]
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 base: centred retrieval (mean of 5 dialects) peaks at layer 12/28 = 0.874; last layer 0.670 (15s)
+      chittagong  peak L12  0.723 | last 0.405
+      noakhali    peak L12  0.832 | last 0.629
+      sylhet      peak L12  0.931 | last 0.768
+      barishal    peak L14  0.904 | last 0.651
+      mymensingh  peak L15  0.989 | last 0.899
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.24it/s]
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 D: centred retrieval (mean of 5 dialects) peaks at layer 14/28 = 0.951; last layer 0.852 (14s)
+      chittagong  peak L13  0.899 | last 0.704
+      noakhali    peak L13  0.928 | last 0.821
+      sylhet      peak L14  0.976 | last 0.880
+      barishal    peak L15  0.965 | last 0.877
+      mymensingh  peak L15  1.000 | last 0.976
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 67.79it/s]
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 copy: centred retrieval (mean of 5 dialects) peaks at layer 12/28 = 0.864; last layer 0.669 (14s)
+      chittagong  peak L14  0.717 | last 0.403
+      noakhali    peak L15  0.824 | last 0.629
+      sylhet      peak L12  0.920 | last 0.773
+      barishal    peak L12  0.888 | last 0.637
+      mymensingh  peak L11  0.987 | last 0.904
+   -> /content/dialect-mh/data/poc/mech/titulm-llama-3.2-3b-v2.0-Instruct-v1.0/align.json
+== align: done in 4 min
+== [8/9] probes: start 2026-12-21 15:35:32 (log data/run_all/logs/probes.log; live bars on this terminal)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867338.318193   54970 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797867338.372213   54970 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797867341.664949   54970 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Qwen3-0.6B | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+   base: MH features 52s
+   base: Vashantor offsets 79s
+   Qwen3-0.6B base free: layer picked on Standard only = L10/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          96.5    83.3     98.0     90.0     69.0 |      60.7        75.3           87.3 (L19)
+      std_vs       96.5    84.4     98.0     90.0     90.1 |      66.9        83.5           85.1 (L15)
+      std_self     96.5    87.9     98.0     90.0     87.5 |      69.2        83.2           90.3 (L19)
+      dia                  93.5              96.1     94.9 |      83.7        90.3           95.4 (L18)
+      lodo                 93.4              95.7     95.2 |      82.4        90.5           94.9 (L18)
+   Qwen3-0.6B base pmean: layer picked on Standard only = L15/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    86.0     98.5     92.4     72.5 |      60.7        66.0           90.1 (L18)
+      std_vs       99.0    86.0     98.5     92.4     86.6 |      66.9        80.0           88.2 (L6)
+      std_self     99.0    91.0     98.5     92.4     91.3 |      69.2        85.0           92.9 (L18)
+      dia                  96.1              95.8     97.3 |      83.7        90.7           96.8 (L16)
+      lodo                 95.0              95.5     96.1 |      82.4        90.1           96.4 (L13)
+   Qwen3-0.6B base plast: layer picked on Standard only = L11/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          89.5    78.3     93.0     85.9     71.3 |      16.7        70.6           80.9 (L16)
+      std_vs       89.5    80.1     93.0     85.9     81.2 |      16.7        74.0           82.4 (L16)
+      std_self     89.5    81.8     93.0     85.9     86.0 |      16.7        76.5           82.6 (L16)
+      dia                  89.2              92.3     92.8 |      26.5        80.2           89.2 (L11)
+      lodo                 87.9              90.9     91.0 |      16.7        79.3           87.9 (L11)
+   D: MH features 50s
+   D: Vashantor offsets 79s
+   Qwen3-0.6B D free: layer picked on Standard only = L18/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          96.5    91.0     99.0     94.4     87.5 |      60.7        84.9           92.6 (L16)
+      std_vs       96.5    91.4     99.0     94.4     96.7 |      66.9        88.9           91.9 (L19)
+      std_self     96.5    94.8     99.0     94.4     95.8 |      69.2        89.2           94.8 (L18)
+      dia                  97.0              96.8     97.0 |      83.7        93.6           97.2 (L15)
+      lodo                 96.4              96.3     97.0 |      82.4        91.4           96.6 (L15)
+   Qwen3-0.6B D pmean: layer picked on Standard only = L12/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    92.0     98.0     93.2     89.8 |      60.7        87.4           93.0 (L18)
+      std_vs       99.5    90.3     98.0     93.2     90.7 |      66.9        88.2           92.7 (L18)
+      std_self     99.5    94.6     98.0     93.2     94.9 |      69.2        90.3           95.0 (L18)
+      dia                  97.1              97.0     98.2 |      83.7        92.9           97.4 (L18)
+      lodo                 96.7              96.8     98.2 |      82.4        91.8           97.2 (L18)
+   Qwen3-0.6B D plast: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          89.9    83.8     92.5     88.2     81.2 |      16.7        72.6           83.8 (L16)
+      std_vs       89.9    83.7     92.5     88.2     80.3 |      16.7        73.9           83.7 (L16)
+      std_self     89.9    84.7     92.5     88.2     86.6 |      16.7        73.8           85.1 (L15)
+      dia                  89.3              92.0     94.6 |      26.5        80.3           89.3 (L16)
+      lodo                 88.7              92.2     94.9 |      16.7        79.1           88.7 (L16)
+   copy: MH features 50s
+   copy: Vashantor offsets 79s
+   Qwen3-0.6B copy free: layer picked on Standard only = L15/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.0    74.1     98.5     88.5     49.9 |      60.7        59.9           83.2 (L13)
+      std_vs       97.0    83.0     98.5     88.5     91.6 |      66.9        77.3           84.8 (L7)
+      std_self     97.0    87.6     98.5     88.5     86.3 |      69.2        80.2           89.8 (L18)
+      dia                  94.4              93.1     95.8 |      83.7        88.5           95.4 (L18)
+      lodo                 94.0              92.8     96.4 |      82.4        87.0           94.7 (L12)
+   Qwen3-0.6B copy pmean: layer picked on Standard only = L12/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          98.0    84.1     98.0     91.1     73.1 |      60.7        61.1           89.1 (L18)
+      std_vs       98.0    82.4     98.0     91.1     90.7 |      66.9        75.2           86.4 (L9)
+      std_self     98.0    90.0     98.0     91.1     90.4 |      69.2        79.9           91.4 (L18)
+      dia                  94.6              96.2     96.4 |      83.7        89.6           96.4 (L18)
+      lodo                 94.2              95.5     96.1 |      82.4        88.8           95.8 (L18)
+   Qwen3-0.6B copy plast: layer picked on Standard only = L11/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          88.4    79.9     92.5     87.1     79.7 |      16.7        66.2           79.9 (L11)
+      std_vs       88.4    80.6     92.5     87.1     87.5 |      16.7        66.0           80.6 (L11)
+      std_self     88.4    80.7     92.5     87.1     88.4 |      16.7        66.2           80.7 (L11)
+      dia                  86.9              91.8     93.1 |      26.5        78.5           86.9 (L11)
+      lodo                 85.5              91.3     91.3 |      16.7        75.8           85.5 (L11)
+   -> /content/dialect-mh/data/poc/mech/Qwen3-0.6B/probe.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797868031.600735   58078 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797868031.655606   58078 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797868034.942351   58078 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== TigerLLM-1B-it | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+   base: MH features 39s
+   base: Vashantor offsets 83s
+   TigerLLM-1B-it base free: layer picked on Standard only = L16/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    71.6    100.0     93.6     51.9 |      67.4        45.9           88.6 (L12)
+      std_vs       99.5    81.4    100.0     93.6     97.0 |      83.6        51.2           84.9 (L1)
+      std_self     99.5    92.1    100.0     93.6     94.3 |      84.6        80.6           93.6 (L13)
+      dia                  96.9              96.8     96.1 |      93.7        92.8           97.5 (L10)
+      lodo                 96.1              96.1     94.3 |      93.6        91.3           97.0 (L13)
+   TigerLLM-1B-it base pmean: layer picked on Standard only = L10/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    83.7     99.5     96.6     86.0 |      67.4        43.1           90.7 (L11)
+      std_vs      100.0    85.2     99.5     96.6     94.6 |      83.6        57.3           89.2 (L11)
+      std_self    100.0    94.7     99.5     96.6     96.1 |      84.6        84.5           94.7 (L10)
+      dia                  97.3              97.7     97.6 |      93.7        93.8           97.4 (L11)
+      lodo                 96.3              97.6     96.1 |      93.6        92.8           97.2 (L17)
+   TigerLLM-1B-it base plast: layer picked on Standard only = L15/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.0    82.8     99.0     88.0     71.0 |      26.5        68.1           85.5 (L11)
+      std_vs       97.0    82.7     99.0     88.0     86.0 |      26.5        71.5           83.6 (L14)
+      std_self     97.0    87.8     99.0     88.0     82.4 |      26.5        78.0           88.8 (L14)
+      dia                  93.6              95.8     94.3 |      26.5        85.1           94.5 (L11)
+      lodo                 93.4              96.0     94.3 |      26.5        83.3           93.9 (L11)
+   D: MH features 36s
+   D: Vashantor offsets 82s
+   TigerLLM-1B-it D free: layer picked on Standard only = L14/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    91.6     99.5     97.7     93.1 |      67.4        74.2           93.5 (L12)
+      std_vs       99.5    90.3     99.5     97.7     99.4 |      83.6        75.0           91.2 (L8)
+      std_self     99.5    96.1     99.5     97.7     97.0 |      84.6        87.3           96.8 (L8)
+      dia                  98.1              97.6     97.6 |      93.7        93.7           98.8 (L8)
+      lodo                 97.4              97.9     96.4 |      93.6        93.5           98.6 (L8)
+   TigerLLM-1B-it D pmean: layer picked on Standard only = L12/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    94.6    100.0     97.4     93.7 |      67.4        68.9           95.0 (L11)
+      std_vs      100.0    92.2    100.0     97.4     97.9 |      83.6        78.0           95.6 (L11)
+      std_self    100.0    97.2    100.0     97.4     97.9 |      84.6        90.4           97.2 (L12)
+      dia                  98.3              98.3     97.0 |      93.7        94.4           98.7 (L10)
+      lodo                 98.1              97.8     96.7 |      93.6        94.4           98.5 (L11)
+   TigerLLM-1B-it D plast: layer picked on Standard only = L10/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    90.2    100.0     97.2     80.3 |      26.5        73.2           90.2 (L10)
+      std_vs       99.5    88.1    100.0     97.2     70.7 |      26.5        72.1           93.5 (L13)
+      std_self     99.5    95.7    100.0     97.2     95.8 |      26.5        75.9           95.7 (L10)
+      dia                  98.8              98.8     99.1 |      26.5        82.8           98.8 (L10)
+      lodo                 98.4              98.6     98.5 |      26.5        82.3           98.4 (L10)
+   copy: MH features 36s
+   copy: Vashantor offsets 82s
+   TigerLLM-1B-it copy free: layer picked on Standard only = L14/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    73.3     99.5     93.7     62.4 |      67.4        47.5           84.0 (L11)
+      std_vs       99.5    72.5     99.5     93.7     97.6 |      83.6        50.2           85.1 (L1)
+      std_self     99.5    92.2     99.5     93.7     93.1 |      84.6        79.2           93.7 (L15)
+      dia                  96.4              96.0     96.1 |      93.7        92.0           97.4 (L8)
+      lodo                 96.1              96.1     95.2 |      93.6        90.4           97.3 (L13)
+   TigerLLM-1B-it copy pmean: layer picked on Standard only = L10/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    83.0    100.0     96.6     75.5 |      67.4        46.2           89.5 (L11)
+      std_vs      100.0    81.3    100.0     96.6     94.9 |      83.6        52.9           85.5 (L11)
+      std_self    100.0    95.0    100.0     96.6     95.5 |      84.6        78.4           95.0 (L10)
+      dia                  97.1              98.0     97.0 |      93.7        91.8           97.5 (L17)
+      lodo                 97.3              97.8     96.1 |      93.6        92.0           97.3 (L10)
+   TigerLLM-1B-it copy plast: layer picked on Standard only = L4/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          96.0    75.5     96.0     88.1     55.8 |      26.5        42.4           82.6 (L5)
+      std_vs       96.0    75.1     96.0     88.1     62.7 |      26.5        44.0           84.4 (L10)
+      std_self     96.0    82.3     96.0     88.1     77.3 |      26.5        44.3           88.5 (L11)
+      dia                  90.9              96.7     93.4 |      26.5        67.8           95.9 (L10)
+      lodo                 89.6              94.6     90.7 |      26.5        62.3           94.0 (L10)
+   -> /content/dialect-mh/data/poc/mech/TigerLLM-1B-it/probe.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797868680.815551   60991 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797868680.869061   60991 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797868684.154716   60991 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== BanglaLLama-3.2-1b-instruct-merged | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+   base: MH features 61s
+   base: Vashantor offsets 90s
+   BanglaLLama-3.2-1b-instruct-merged base free: layer picked on Standard only = L11/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          98.5    67.8     98.5     90.5     56.1 |      60.4        63.8           86.5 (L4)
+      std_vs       98.5    85.9     98.5     90.5     86.9 |      65.4        76.3           91.6 (L6)
+      std_self     98.5    88.7     98.5     90.5     91.0 |      70.5        85.1           91.4 (L6)
+      dia                  95.6              95.0     95.2 |      82.3        94.2           96.7 (L6)
+      lodo                 94.8              96.1     94.0 |      81.5        93.3           96.3 (L7)
+   BanglaLLama-3.2-1b-instruct-merged base pmean: layer picked on Standard only = L13/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    54.0     98.0     89.8     39.1 |      62.0        57.8           87.6 (L4)
+      std_vs       99.0    81.2     98.0     89.8     78.5 |      65.9        73.6           90.3 (L6)
+      std_self     99.0    86.8     98.0     89.8     86.0 |      70.5        83.5           92.7 (L7)
+      dia                  94.6              95.5     93.7 |      84.2        94.0           98.0 (L8)
+      lodo                 93.7              94.8     93.4 |      84.0        93.5           97.0 (L8)
+   BanglaLLama-3.2-1b-instruct-merged base plast: layer picked on Standard only = L8/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.0    90.0     98.5     93.5     95.5 |      16.7        82.2           90.1 (L9)
+      std_vs       97.0    87.8     98.5     93.5     88.1 |      16.7        82.8           90.3 (L7)
+      std_self     97.0    90.0     98.5     93.5     95.5 |      16.7        85.6           90.7 (L9)
+      dia                  93.6              96.4     97.6 |      16.7        89.8           93.6 (L8)
+      lodo                 93.2              95.6     97.3 |      16.7        88.9           93.2 (L8)
+   D: MH features 59s
+   D: Vashantor offsets 90s
+   BanglaLLama-3.2-1b-instruct-merged D free: layer picked on Standard only = L9/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    95.2     97.5     94.7     97.3 |      60.4        93.6           96.9 (L10)
+      std_vs       99.0    95.9     97.5     94.7     96.7 |      65.4        93.5           96.7 (L10)
+      std_self     99.0    96.0     97.5     94.7     97.6 |      70.5        94.4           96.6 (L10)
+      dia                  96.7              95.8     97.6 |      82.3        95.9           97.7 (L4)
+      lodo                 96.7              96.1     97.3 |      81.5        94.8           97.3 (L4)
+   BanglaLLama-3.2-1b-instruct-merged D pmean: layer picked on Standard only = L9/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    94.6     99.0     96.1     96.1 |      62.0        93.7           96.4 (L8)
+      std_vs       99.5    95.3     99.0     96.1     96.4 |      65.9        94.1           96.2 (L8)
+      std_self     99.5    95.8     99.0     96.1     97.6 |      70.5        93.5           96.7 (L8)
+      dia                  97.5              96.6     96.7 |      84.2        94.7           98.0 (L8)
+      lodo                 97.3              96.9     97.3 |      84.0        94.7           97.6 (L10)
+   BanglaLLama-3.2-1b-instruct-merged D plast: layer picked on Standard only = L10/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.0    92.8     97.5     95.5     99.4 |      16.7        82.0           93.3 (L9)
+      std_vs       97.0    93.7     97.5     95.5     96.7 |      16.7        82.3           95.0 (L9)
+      std_self     97.0    93.9     97.5     95.5     97.9 |      16.7        82.7           95.2 (L9)
+      dia                  95.9              96.9     97.0 |      16.7        86.9           96.5 (L9)
+      lodo                 95.4              97.1     97.0 |      16.7        85.9           96.3 (L9)
+   copy: MH features 59s
+   copy: Vashantor offsets 90s
+   BanglaLLama-3.2-1b-instruct-merged copy free: layer picked on Standard only = L5/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          96.0    83.4     97.5     90.8     77.6 |      60.4        71.5           84.5 (L4)
+      std_vs       96.0    86.0     97.5     90.8     92.2 |      65.4        76.8           86.2 (L6)
+      std_self     96.0    87.8     97.5     90.8     91.6 |      70.5        80.6           88.3 (L4)
+      dia                  93.4              95.0     94.9 |      82.3        90.2           94.9 (L2)
+      lodo                 91.1              94.0     92.5 |      81.5        89.5           93.7 (L2)
+   BanglaLLama-3.2-1b-instruct-merged copy pmean: layer picked on Standard only = L5/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          98.0    85.5     96.5     90.0     82.4 |      62.0        73.2           85.5 (L5)
+      std_vs       98.0    83.8     96.5     90.0     93.7 |      65.9        74.2           84.4 (L6)
+      std_self     98.0    87.6     96.5     90.0     90.1 |      70.5        80.9           88.5 (L4)
+      dia                  94.5              95.7     96.1 |      84.2        87.8           95.2 (L2)
+      lodo                 93.5              94.6     94.6 |      84.0        88.1           93.6 (L7)
+   BanglaLLama-3.2-1b-instruct-merged copy plast: layer picked on Standard only = L10/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          91.0    81.8     95.0     87.3     83.9 |      16.7        75.3           82.4 (L5)
+      std_vs       91.0    80.8     95.0     87.3     85.7 |      16.7        74.1           82.8 (L7)
+      std_self     91.0    81.5     95.0     87.3     84.8 |      16.7        75.0           83.6 (L7)
+      dia                  87.2              92.4     91.0 |      16.7        82.4           89.5 (L6)
+      lodo                 86.8              91.3     89.8 |      16.7        81.6           89.0 (L7)
+   -> /content/dialect-mh/data/poc/mech/BanglaLLama-3.2-1b-instruct-merged/probe.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797869317.123054   63857 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797869317.178633   63857 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797869320.486886   63857 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Qwen3-1.7B | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 55.64it/s]
+   base: MH features 95s
+   base: Vashantor offsets 149s
+   Qwen3-1.7B base free: layer picked on Standard only = L12/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    93.6     99.5     95.9     91.6 |      58.7        78.2           95.5 (L14)
+      std_vs       99.5    93.0     99.5     95.9     93.1 |      65.2        86.4           94.4 (L14)
+      std_self     99.5    93.4     99.5     95.9     91.3 |      67.8        90.3           94.5 (L17)
+      dia                  95.9              97.9     95.2 |      83.3        91.9           96.6 (L9)
+      lodo                 95.5              97.5     94.9 |      81.7        91.0           96.3 (L9)
+   Qwen3-1.7B base pmean: layer picked on Standard only = L13/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    91.8     99.5     96.1     91.9 |      58.7        68.4           93.7 (L14)
+      std_vs      100.0    94.3     99.5     96.1     93.1 |      65.2        87.6           95.4 (L14)
+      std_self    100.0    95.5     99.5     96.1     94.6 |      67.8        90.5           96.3 (L15)
+      dia                  96.5              97.9     95.2 |      83.3        92.5           97.7 (L16)
+      lodo                 97.0              96.6     94.9 |      81.9        92.4           98.0 (L15)
+   Qwen3-1.7B base plast: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.0    82.5     97.5     89.8     70.4 |      26.5        82.6           84.0 (L25)
+      std_vs       97.0    81.4     97.5     89.8     66.9 |      26.5        83.1           83.4 (L24)
+      std_self     97.0    83.7     97.5     89.8     84.5 |      26.5        83.8           85.8 (L24)
+      dia                  92.5              94.1     96.1 |      16.7        88.0           92.5 (L16)
+      lodo                 91.4              94.2     96.4 |      16.7        87.2           91.4 (L16)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 54.70it/s]
+   D: MH features 93s
+   D: Vashantor offsets 149s
+   Qwen3-1.7B D free: layer picked on Standard only = L19/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    97.9     99.5     97.0     98.2 |      58.7        94.0           98.1 (L13)
+      std_vs       99.5    97.3     99.5     97.0     96.7 |      65.2        93.9           97.8 (L14)
+      std_self     99.5    98.1     99.5     97.0     97.3 |      67.8        94.8           98.4 (L15)
+      dia                  97.9              98.1     97.0 |      83.3        93.8           98.3 (L15)
+      lodo                 97.9              97.7     97.3 |      81.7        94.2           98.4 (L15)
+   Qwen3-1.7B D pmean: layer picked on Standard only = L15/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    97.1    100.0     97.9     97.6 |      58.7        92.5           97.8 (L17)
+      std_vs       99.5    97.5    100.0     97.9     97.6 |      65.2        94.7           98.3 (L17)
+      std_self     99.5    98.0    100.0     97.9     98.5 |      67.8        95.8           98.2 (L16)
+      dia                  98.8              98.0     98.2 |      83.3        95.2           98.8 (L15)
+      lodo                 98.5              97.9     97.6 |      81.9        96.1           98.6 (L14)
+   Qwen3-1.7B D plast: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.5    93.4     99.5     95.2     91.9 |      26.5        87.9           93.4 (L16)
+      std_vs       97.5    92.5     99.5     95.2     90.4 |      26.5        87.4           92.5 (L16)
+      std_self     97.5    93.7     99.5     95.2     94.3 |      26.5        88.5           93.7 (L16)
+      dia                  96.4              97.5     98.8 |      16.7        91.1           96.4 (L16)
+      lodo                 96.0              97.0     98.2 |      16.7        91.4           96.0 (L15)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 54.19it/s]
+   copy: MH features 93s
+   copy: Vashantor offsets 149s
+   Qwen3-1.7B copy free: layer picked on Standard only = L15/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    93.1     99.5     95.7     94.3 |      58.7        77.0           94.3 (L14)
+      std_vs       99.5    93.5     99.5     95.7     94.0 |      65.2        84.2           93.9 (L14)
+      std_self     99.5    93.8     99.5     95.7     93.1 |      67.8        89.3           94.2 (L13)
+      dia                  95.4              97.3     94.3 |      83.3        91.3           96.3 (L9)
+      lodo                 94.2              96.8     92.5 |      81.7        90.4           95.2 (L12)
+   Qwen3-1.7B copy pmean: layer picked on Standard only = L13/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    90.8     99.5     96.5     91.3 |      58.7        63.3           93.3 (L14)
+      std_vs      100.0    94.1     99.5     96.5     92.8 |      65.2        87.6           95.8 (L15)
+      std_self    100.0    95.0     99.5     96.5     94.6 |      67.8        90.3           95.9 (L15)
+      dia                  96.8              97.9     95.5 |      83.3        92.3           98.0 (L15)
+      lodo                 96.5              97.9     95.5 |      81.9        91.7           97.7 (L15)
+   Qwen3-1.7B copy plast: layer picked on Standard only = L15/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          91.0    77.7     97.0     88.4     60.9 |      26.5        76.0           83.2 (L12)
+      std_vs       91.0    79.5     97.0     88.4     68.1 |      26.5        77.4           84.6 (L12)
+      std_self     91.0    83.4     97.0     88.4     88.4 |      26.5        78.4           85.0 (L12)
+      dia                  88.5              93.3     94.9 |      16.7        86.0           90.4 (L11)
+      lodo                 87.5              92.6     93.4 |      16.7        84.7           89.6 (L11)
+   -> /content/dialect-mh/data/poc/mech/Qwen3-1.7B/probe.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797870358.412715   68477 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797870358.467772   68477 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797870361.789218   68477 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== titulm-llama-3.2-3b-v2.0-Instruct-v1.0 | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 67.49it/s]
+   base: MH features 94s
+   base: Vashantor offsets 217s
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 base free: layer picked on Standard only = L11/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    86.5    100.0     96.6     95.2 |      69.4        63.2           88.3 (L14)
+      std_vs      100.0    88.6    100.0     96.6     97.6 |      86.2        74.7           89.5 (L14)
+      std_self    100.0    96.5    100.0     96.6     97.0 |      90.4        89.3           97.4 (L13)
+      dia                  98.8              98.5     98.5 |      97.6        95.2           99.2 (L13)
+      lodo                 98.0              98.2     97.6 |      97.0        94.1           98.9 (L13)
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 base pmean: layer picked on Standard only = L12/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    78.1    100.0     96.6     87.2 |      69.4        24.0           80.6 (L3)
+      std_vs      100.0    79.1    100.0     96.6    100.0 |      86.2        52.1           89.6 (L9)
+      std_self    100.0    95.0    100.0     96.6     97.3 |      90.4        76.7           95.8 (L11)
+      dia                  96.8              98.8     99.4 |      97.6        94.2           98.6 (L13)
+      lodo                 97.4              98.8     98.8 |      97.0        93.3           98.1 (L13)
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 base plast: layer picked on Standard only = L15/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          98.5    85.2     98.0     91.8     94.6 |      16.7        74.0           88.0 (L11)
+      std_vs       98.5    81.9     98.0     91.8     93.7 |      16.7        70.9           86.0 (L11)
+      std_self     98.5    88.6     98.0     91.8     93.1 |      16.7        76.8           91.0 (L11)
+      dia                  96.1              97.1     98.8 |      26.5        90.0           96.5 (L12)
+      lodo                 95.8              96.3     98.2 |      26.5        89.8           96.2 (L13)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.05it/s]
+   D: MH features 91s
+   D: Vashantor offsets 217s
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 D free: layer picked on Standard only = L12/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    93.2    100.0     99.3     99.7 |      69.4        86.0           96.9 (L14)
+      std_vs      100.0    95.7    100.0     99.3     99.7 |      86.2        87.4           97.1 (L14)
+      std_self    100.0    98.5    100.0     99.3     98.8 |      90.4        95.0           99.3 (L13)
+      dia                  99.8              99.3     99.7 |      97.6        98.0          100.0 (L13)
+      lodo                 99.0              99.0     98.8 |      97.0        97.4           99.5 (L13)
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 D pmean: layer picked on Standard only = L13/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    98.3    100.0     99.3     99.4 |      69.4        88.9           98.3 (L13)
+      std_vs      100.0    97.7    100.0     99.3     99.7 |      86.2        91.7           97.7 (L13)
+      std_self    100.0    99.3    100.0     99.3     99.4 |      90.4        95.5           99.3 (L13)
+      dia                  99.5              99.4    100.0 |      97.6        98.2           99.8 (L12)
+      lodo                 99.3              99.3     99.4 |      97.0        97.9           99.3 (L13)
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 D plast: layer picked on Standard only = L13/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    87.1     99.0     96.9     87.5 |      16.7        73.3           91.5 (L14)
+      std_vs       99.5    90.5     99.0     96.9     85.4 |      16.7        77.8           94.0 (L14)
+      std_self     99.5    95.7     99.0     96.9     98.5 |      16.7        78.7           95.9 (L14)
+      dia                  97.2              98.9     98.8 |      26.5        88.5           97.6 (L14)
+      lodo                 97.0              98.4     98.2 |      26.5        87.1           97.3 (L14)
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 67.08it/s]
+   copy: MH features 91s
+   copy: Vashantor offsets 217s
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 copy free: layer picked on Standard only = L12/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    87.2    100.0     97.4     98.8 |      69.4        66.0           90.4 (L11)
+      std_vs      100.0    89.5    100.0     97.4     99.4 |      86.2        77.1           91.3 (L11)
+      std_self    100.0    97.2    100.0     97.4     98.2 |      90.4        90.5           97.6 (L13)
+      dia                  98.3              99.1     99.4 |      97.6        96.4           99.1 (L13)
+      lodo                 98.0              98.4     97.9 |      97.0        94.5           99.1 (L13)
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 copy pmean: layer picked on Standard only = L12/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    75.3     99.5     94.5     71.9 |      69.4        48.8           80.2 (L9)
+      std_vs       99.5    77.9     99.5     94.5     97.6 |      86.2        66.7           88.0 (L10)
+      std_self     99.5    95.5     99.5     94.5     97.3 |      90.4        84.9           95.6 (L11)
+      dia                  98.2              98.2     99.4 |      97.6        93.2           98.3 (L16)
+      lodo                 98.6              97.8     98.8 |      97.0        92.1           98.6 (L12)
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0 copy plast: layer picked on Standard only = L12/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          98.0    79.4     98.0     91.2     82.1 |      16.7        66.8           88.3 (L11)
+      std_vs       98.0    79.8     98.0     91.2     71.0 |      16.7        57.0           85.5 (L13)
+      std_self     98.0    88.4     98.0     91.2     91.3 |      16.7        67.1           88.5 (L11)
+      dia                  96.2              97.4     98.8 |      26.5        82.4           96.2 (L12)
+      lodo                 95.9              97.3     98.2 |      26.5        80.5           95.9 (L12)
+   -> /content/dialect-mh/data/poc/mech/titulm-llama-3.2-3b-v2.0-Instruct-v1.0/probe.json
+== probes: done in 71 min
+== [9/9] swap: start 2026-12-21 16:46:40 (log data/run_all/logs/swap.log; live bars on this terminal)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871605.763944   73999 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797871605.818809   73999 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871609.192089   73999 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   Qwen3-0.6B: probes at L15 scored 4338 swap items -> /content/dialect-mh/data/poc/mech/Qwen3-0.6B/swap_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871737.736502   74654 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797871737.790050   74654 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871741.129195   74654 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   Qwen3-0.6B: probes at L15 scored 179 gold items -> /content/dialect-mh/data/poc/mech/Qwen3-0.6B/gold_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871759.045986   74825 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797871759.099642   74825 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871762.398400   74825 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   TigerLLM-1B-it: probes at L10 scored 4338 swap items -> /content/dialect-mh/data/poc/mech/TigerLLM-1B-it/swap_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871882.360579   75438 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797871882.414123   75438 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871885.740356   75438 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   TigerLLM-1B-it: probes at L10 scored 179 gold items -> /content/dialect-mh/data/poc/mech/TigerLLM-1B-it/gold_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871904.370780   75613 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797871904.427835   75613 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797871907.740000   75613 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   BanglaLLama-3.2-1b-instruct-merged: probes at L13 scored 4338 swap items -> /content/dialect-mh/data/poc/mech/BanglaLLama-3.2-1b-instruct-merged/swap_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872055.201372   76343 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797872055.255373   76343 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872058.575874   76343 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   BanglaLLama-3.2-1b-instruct-merged: probes at L13 scored 179 gold items -> /content/dialect-mh/data/poc/mech/BanglaLLama-3.2-1b-instruct-merged/gold_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872077.777808   76522 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797872077.832003   76522 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872081.123850   76522 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 52.48it/s]
+   Qwen3-1.7B: probes at L13 scored 4338 swap items -> /content/dialect-mh/data/poc/mech/Qwen3-1.7B/swap_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872314.297881   77628 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797872314.350965   77628 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872317.651416   77628 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 53.90it/s]
+   Qwen3-1.7B: probes at L13 scored 179 gold items -> /content/dialect-mh/data/poc/mech/Qwen3-1.7B/gold_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872341.053962   77824 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797872341.108992   77824 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872344.407344   77824 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.99it/s]
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0: probes at L12 scored 4338 swap items -> /content/dialect-mh/data/poc/mech/titulm-llama-3.2-3b-v2.0-Instruct-v1.0/swap_probe_pmean.jsonl
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872624.811143   79151 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797872624.867573   79151 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797872628.171815   79151 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.57it/s]
+   titulm-llama-3.2-3b-v2.0-Instruct-v1.0: probes at L12 scored 179 gold items -> /content/dialect-mh/data/poc/mech/titulm-llama-3.2-3b-v2.0-Instruct-v1.0/gold_probe_pmean.jsonl
+== swap: done in 17 min
+== finished 2026-12-21 17:04:09

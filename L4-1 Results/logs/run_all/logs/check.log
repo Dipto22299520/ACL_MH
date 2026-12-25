@@ -1,0 +1,29 @@
+python 3.13.18 | x86_64 | Linux-6.6.159+-x86_64-with-glibc2.39
+     torch            2.14.1+cu130
+     transformers     4.57.1
+     tokenizers       0.22.1
+     peft             0.17.1
+     huggingface_hub  0.34.4
+     accelerate       1.16.0
+     sacrebleu        2.6.0
+     openpyxl         3.1.5
+     scikit-learn     1.6.1
+     numpy            2.4.6
+     PyYAML           6.0.5
+     jsonschema       4.26.0
+     sentencepiece    0.2.3
+OK   CUDA available (torch 2.14.1+cu130, CUDA 13.0)
+     GPU NVIDIA L4 | compute capability 8.9 | 22 GiB visible
+OK   bf16 matmul
+OK   scaled dot-product attention (sdpa)
+OK   main transformers = 4.57.1 (have 4.57.1)
+SKIP .pylibs5 (transformers 5.x): no Qwen3.5 model in MODELS on this machine
+     models /content/models | adapters /content/models/_adapters | feature caches /content/models/_feats | GPU memory cap None
+OK   model folder exists (/content/models; set DMH_MODELS to move it)
+OK   data: data/seeds/seeds.jsonl
+OK   data: data/drafts/poc/v1/drafts.jsonl
+OK   data: data/gold/all_dialects.xlsx
+OK   data: data/curation/round1/row_order.json
+OK   data: data/corpora/vashantor/raw
+WARN HF_TOKEN_POC in the environment or .env (needed for the gated Llama / Gemma downloads)
+ALL OK
