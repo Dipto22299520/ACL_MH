@@ -1,0 +1,304 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030310.900874    8837 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798030310.956169    8837 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030314.312161    8837 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== gemma-3-1b-it | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+   gemma-3-1b-it base free: layer picked on Standard only = L6/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    74.0     99.0     90.1     55.8 |      67.4        42.7           74.0 (L13)
+      std_vs      100.0    71.2     99.0     90.1     95.2 |      83.6        57.1           84.4 (L1)
+      std_self    100.0    89.8     99.0     90.1     90.2 |      84.6        76.8           89.8 (L6)
+      dia                  95.7              96.0     95.8 |      93.7        91.3           96.1 (L4)
+      lodo                 94.3              95.2     93.1 |      93.6        89.0           94.6 (L4)
+   gemma-3-1b-it base pmean: layer picked on Standard only = L10/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    79.3    100.0     94.1     74.9 |      67.4        40.7           84.0 (L11)
+      std_vs      100.0    84.9    100.0     94.1     89.8 |      83.6        55.6           87.9 (L11)
+      std_self    100.0    92.4    100.0     94.1     92.2 |      84.6        77.3           92.4 (L10)
+      dia                  95.7              96.6     94.9 |      93.7        90.5           96.2 (L16)
+      lodo                 94.6              96.6     91.6 |      93.6        88.7           95.3 (L16)
+   gemma-3-1b-it base plast: layer picked on Standard only = L18/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          96.5    72.6     98.5     84.8     48.1 |      26.5        76.1           80.5 (L5)
+      std_vs       96.5    59.8     98.5     84.8     24.8 |      26.5        74.3           79.6 (L2)
+      std_self     96.5    82.6     98.5     84.8     75.8 |      26.5        84.2           86.0 (L21)
+      dia                  90.9              93.7     93.4 |      26.5        90.6           93.6 (L10)
+      lodo                 91.0              94.4     92.8 |      26.5        89.3           92.9 (L5)
+   D: MH features 38s
+   D: Vashantor offsets 82s
+   gemma-3-1b-it D free: layer picked on Standard only = L6/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    91.0     99.5     94.0     93.7 |      67.4        78.4           92.9 (L19)
+      std_vs       99.0    84.4     99.5     94.0     98.8 |      83.6        77.9           90.3 (L11)
+      std_self     99.0    94.8     99.5     94.0     97.0 |      84.6        89.5           96.5 (L12)
+      dia                  96.9              97.5     97.0 |      93.7        94.3           98.8 (L8)
+      lodo                 96.5              97.2     95.8 |      93.6        94.1           98.2 (L8)
+   gemma-3-1b-it D pmean: layer picked on Standard only = L10/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    92.6    100.0     97.7     95.5 |      67.4        78.2           95.6 (L13)
+      std_vs      100.0    92.9    100.0     97.7     97.6 |      83.6        81.6           95.3 (L11)
+      std_self    100.0    95.8    100.0     97.7     96.7 |      84.6        91.1           97.4 (L12)
+      dia                  98.7              98.2     98.2 |      93.7        96.0           98.8 (L13)
+      lodo                 98.3              98.1     97.6 |      93.6        95.4           98.6 (L11)
+   gemma-3-1b-it D plast: layer picked on Standard only = L11/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.5    84.2     99.0     94.7     74.9 |      26.5        75.4           86.1 (L14)
+      std_vs       97.5    84.2     99.0     94.7     67.2 |      26.5        76.0           85.1 (L9)
+      std_self     97.5    91.8     99.0     94.7     92.2 |      26.5        77.4           93.1 (L13)
+      dia                  95.6              97.7     96.7 |      26.5        85.0           96.6 (L13)
+      lodo                 95.1              97.6     96.1 |      26.5        83.8           96.5 (L14)
+   copy: MH features 36s
+   copy: Vashantor offsets 82s
+   gemma-3-1b-it copy free: layer picked on Standard only = L8/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    64.4     99.5     91.7     44.8 |      67.4        50.7           80.8 (L13)
+      std_vs       99.5    79.3     99.5     91.7     81.2 |      83.6        56.8           84.9 (L1)
+      std_self     99.5    89.5     99.5     91.7     87.8 |      84.6        77.0           90.7 (L10)
+      dia                  96.4              97.2     95.2 |      93.7        88.0           96.6 (L10)
+      lodo                 96.0              96.6     93.1 |      93.6        86.1           96.0 (L8)
+   gemma-3-1b-it copy pmean: layer picked on Standard only = L13/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    71.8     99.5     94.1     82.1 |      67.4        41.9           76.1 (L11)
+      std_vs      100.0    74.6     99.5     94.1     96.1 |      83.6        43.6           83.8 (L1)
+      std_self    100.0    90.7     99.5     94.1     91.0 |      84.6        76.5           91.1 (L10)
+      dia                  95.4              96.4     95.2 |      93.7        89.8           97.0 (L4)
+      lodo                 94.7              95.7     94.6 |      93.6        88.5           95.5 (L10)
+   gemma-3-1b-it copy plast: layer picked on Standard only = L3/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          95.0    66.1     97.0     90.4     37.6 |      26.5        43.0           79.4 (L10)
+      std_vs       95.0    79.5     97.0     90.4     80.9 |      26.5        41.4           80.7 (L10)
+      std_self     95.0    87.4     97.0     90.4     88.1 |      26.5        43.8           87.4 (L3)
+      dia                  92.5              96.0     94.0 |      26.5        70.2           93.2 (L5)
+      lodo                 92.0              95.8     93.1 |      26.5        68.5           92.4 (L5)
+   -> /content/dialect-mh/data/poc/mech/gemma-3-1b-it/probe.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030839.622691   11228 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798030839.679684   11228 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030843.081408   11228 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Llama-3.2-1B-Instruct | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+   Llama-3.2-1B-Instruct base free: layer picked on Standard only = L8/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          98.5    81.1     99.5     89.6     81.5 |      59.4        68.3           90.0 (L6)
+      std_vs       98.5    85.4     99.5     89.6     86.0 |      63.9        81.1           89.8 (L6)
+      std_self     98.5    89.3     99.5     89.6     91.0 |      69.0        82.6           91.6 (L4)
+      dia                  94.9              95.2     94.6 |      82.8        93.9           96.8 (L5)
+      lodo                 94.2              94.9     93.7 |      81.5        93.7           96.4 (L5)
+   Llama-3.2-1B-Instruct base pmean: layer picked on Standard only = L16/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    66.6     98.5     89.8     61.8 |      59.4        66.6           89.7 (L6)
+      std_vs       99.5    83.2     98.5     89.8     82.1 |      63.9        83.2           90.0 (L6)
+      std_self     99.5    87.9     98.5     89.8     90.7 |      69.0        87.9           92.4 (L8)
+      dia                  96.0              95.5     96.7 |      82.8        96.0           96.9 (L9)
+      lodo                 94.6              94.6     95.5 |      81.5        94.6           96.8 (L9)
+   Llama-3.2-1B-Instruct base plast: layer picked on Standard only = L12/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          93.5    81.9     95.0     87.4     86.6 |      16.7        82.4           83.5 (L11)
+      std_vs       93.5    79.2     95.0     87.4     82.4 |      16.7        81.9           83.3 (L11)
+      std_self     93.5    84.3     95.0     87.4     86.6 |      16.7        83.7           85.9 (L11)
+      dia                  89.6              93.7     92.5 |      16.7        87.4           93.2 (L6)
+      lodo                 89.0              94.3     91.0 |      16.7        86.4           92.3 (L6)
+   D: MH features 62s
+   D: Vashantor offsets 97s
+   Llama-3.2-1B-Instruct D free: layer picked on Standard only = L6/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    94.7     99.0     95.5     98.2 |      59.4        87.9           95.9 (L8)
+      std_vs       99.0    95.0     99.0     95.5     97.6 |      63.9        92.6           95.9 (L8)
+      std_self     99.0    95.7     99.0     95.5     98.2 |      69.0        92.8           96.8 (L8)
+      dia                  97.3              96.6     99.1 |      82.8        96.0           97.8 (L5)
+      lodo                 96.7              96.3     97.9 |      81.5        94.7           97.5 (L7)
+   Llama-3.2-1B-Instruct D pmean: layer picked on Standard only = L4/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          98.5    91.3     99.0     92.5     89.3 |      59.4        85.9           96.1 (L7)
+      std_vs       98.5    91.1     99.0     92.5     96.1 |      63.9        93.4           95.5 (L6)
+      std_self     98.5    93.2     99.0     92.5     94.9 |      69.0        95.1           96.6 (L8)
+      dia                  96.4              97.0     96.7 |      82.8        96.9           98.2 (L8)
+      lodo                 96.0              96.6     97.0 |      81.5        96.8           97.5 (L8)
+   Llama-3.2-1B-Instruct D plast: layer picked on Standard only = L9/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          94.0    89.2     96.0     91.9     91.3 |      16.7        78.5           89.2 (L9)
+      std_vs       94.0    87.9     96.0     91.9     89.5 |      16.7        77.8           87.9 (L9)
+      std_self     94.0    89.0     96.0     91.9     93.1 |      16.7        79.5           89.0 (L9)
+      dia                  96.1              96.6     99.1 |      16.7        83.4           96.1 (L9)
+      lodo                 94.8              95.8     97.0 |      16.7        82.4           94.8 (L9)
+   copy: MH features 61s
+   copy: Vashantor offsets 97s
+   Llama-3.2-1B-Instruct copy free: layer picked on Standard only = L7/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    84.3     99.5     91.3     90.7 |      59.4        71.3           88.3 (L6)
+      std_vs       99.5    86.1     99.5     91.3     97.0 |      63.9        81.0           89.5 (L6)
+      std_self     99.5    90.3     99.5     91.3     91.9 |      69.0        82.6           91.7 (L5)
+      dia                  97.3              95.9     97.9 |      82.8        93.2           97.3 (L7)
+      lodo                 96.4              95.3     95.5 |      81.5        92.9           96.4 (L6)
+   Llama-3.2-1B-Instruct copy pmean: layer picked on Standard only = L9/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.5    85.8     98.0     92.6     83.3 |      59.4        74.3           90.4 (L6)
+      std_vs       97.5    89.1     98.0     92.6     92.2 |      63.9        82.8           89.3 (L5)
+      std_self     97.5    92.0     98.0     92.6     91.0 |      69.0        86.9           92.0 (L9)
+      dia                  97.0              95.3     98.2 |      82.8        94.2           97.0 (L9)
+      lodo                 96.4              94.6     97.3 |      81.5        93.1           96.4 (L9)
+   Llama-3.2-1B-Instruct copy plast: layer picked on Standard only = L6/16
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          93.0    81.1     95.5     88.1     87.8 |      16.7        70.7           86.5 (L9)
+      std_vs       93.0    82.1     95.5     88.1     86.0 |      16.7        68.6           84.4 (L9)
+      std_self     93.0    83.7     95.5     88.1     89.9 |      16.7        73.2           87.8 (L9)
+      dia                  92.0              96.6     94.6 |      16.7        80.1           92.4 (L5)
+      lodo                 91.5              96.0     94.3 |      16.7        79.4           91.9 (L5)
+   -> /content/dialect-mh/data/poc/mech/Llama-3.2-1B-Instruct/probe.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798031344.450906   13517 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798031344.506009   13517 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798031347.854904   13517 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== sarvam-1 | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+   sarvam-1 base free: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    71.3    100.0     95.8     63.3 |      56.2        63.8           83.4 (L21)
+      std_vs       99.0    90.1    100.0     95.8     89.0 |      67.2        85.0           90.1 (L16)
+      std_self     99.0    94.6    100.0     95.8     94.6 |      82.6        90.4           95.0 (L18)
+      dia                  97.3              98.2     97.3 |      92.9        92.5           97.5 (L13)
+      lodo                 97.4              97.0     96.1 |      91.8        91.7           97.4 (L16)
+   sarvam-1 base pmean: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    72.5    100.0     96.8     63.6 |      57.1        41.3           74.4 (L17)
+      std_vs      100.0    87.9    100.0     96.8     84.5 |      67.9        67.1           91.5 (L18)
+      std_self    100.0    96.1    100.0     96.8     96.4 |      84.1        88.6           96.3 (L20)
+      dia                  97.8              98.1     98.5 |      93.1        95.0           98.5 (L17)
+      lodo                 97.9              97.8     97.9 |      92.4        94.8           97.9 (L17)
+   sarvam-1 base plast: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    84.9    100.0     91.1     97.9 |      16.7        74.6           84.9 (L16)
+      std_vs       99.5    83.1    100.0     91.1     93.7 |      16.7        75.3           84.0 (L20)
+      std_self     99.5    90.3    100.0     91.1     93.1 |      16.7        82.5           90.3 (L16)
+      dia                  95.8              96.9     96.4 |      26.5        94.7           97.0 (L20)
+      lodo                 96.6              96.7     97.6 |      26.5        94.1           96.6 (L22)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.74it/s]
+   D: MH features 85s
+   D: Vashantor offsets 189s
+   sarvam-1 D free: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    84.0    100.0     98.1     72.8 |      56.2        86.7           93.6 (L21)
+      std_vs       99.5    95.0    100.0     98.1     93.1 |      67.2        92.9           96.2 (L20)
+      std_self     99.5    97.1    100.0     98.1     95.2 |      82.6        94.4           97.7 (L20)
+      dia                  98.3              97.9     98.5 |      92.9        96.9           98.3 (L16)
+      lodo                 97.8              97.4     97.0 |      91.8        96.2           97.8 (L16)
+   sarvam-1 D pmean: layer picked on Standard only = L17/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    87.5    100.0     97.9     78.5 |      57.1        91.5           94.6 (L21)
+      std_vs      100.0    94.2    100.0     97.9     91.3 |      67.9        94.0           96.8 (L20)
+      std_self    100.0    96.5    100.0     97.9     95.8 |      84.1        95.3           98.5 (L22)
+      dia                  97.4              97.5     98.5 |      93.1        96.6           98.2 (L21)
+      lodo                 97.0              97.8     98.2 |      92.4        96.3           98.4 (L27)
+   sarvam-1 D plast: layer picked on Standard only = L18/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    89.1    100.0     95.2     95.8 |      16.7        68.8           90.3 (L19)
+      std_vs       99.0    89.2    100.0     95.2     90.7 |      16.7        65.4           91.7 (L19)
+      std_self     99.0    91.5    100.0     95.2     91.3 |      16.7        69.1           93.0 (L19)
+      dia                  95.9              97.8     97.9 |      26.5        80.3           97.3 (L14)
+      lodo                 96.1              97.9     98.5 |      26.5        79.2           96.9 (L17)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 64.95it/s]
+   copy: MH features 83s
+   copy: Vashantor offsets 189s
+   sarvam-1 copy free: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    65.0    100.0     94.0     49.3 |      56.2        58.1           68.7 (L18)
+      std_vs       99.5    84.1    100.0     94.0     79.1 |      67.2        84.1           84.1 (L16)
+      std_self     99.5    93.6    100.0     94.0     93.7 |      82.6        88.2           94.0 (L20)
+      dia                  96.6              97.3     97.3 |      92.9        93.5           97.2 (L20)
+      lodo                 95.9              97.3     95.8 |      91.8        92.5           97.4 (L20)
+   sarvam-1 copy pmean: layer picked on Standard only = L16/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std         100.0    68.8    100.0     96.6     57.9 |      57.1        56.3           71.5 (L18)
+      std_vs      100.0    83.2    100.0     96.6     78.2 |      67.9        73.7           85.0 (L18)
+      std_self    100.0    94.7    100.0     96.6     95.2 |      84.1        89.1           95.6 (L18)
+      dia                  97.2              97.8     97.9 |      93.1        94.3           97.9 (L19)
+      lodo                 97.0              97.4     97.9 |      92.4        94.0           97.7 (L19)
+   sarvam-1 copy plast: layer picked on Standard only = L18/28
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    82.2    100.0     90.8     90.2 |      16.7        59.9           85.0 (L10)
+      std_vs       99.0    87.3    100.0     90.8     80.6 |      16.7        52.1           87.3 (L18)
+      std_self     99.0    90.5    100.0     90.8     92.2 |      16.7        65.2           90.5 (L18)
+      dia                  95.1              96.1     96.7 |      26.5        84.7           96.2 (L19)
+      lodo                 94.6              96.1     97.0 |      26.5        83.2           95.3 (L16)
+   -> /content/dialect-mh/data/poc/mech/sarvam-1/probe.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798032202.812581   17346 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798032202.870540   17346 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798032206.265713   17346 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== gemma-2-2b-it | transformers 4.57.1 | 1206 items | sha ac99dc423726425c
+   gemma-2-2b-it base free: layer picked on Standard only = L8/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    88.0     99.5     96.6     92.8 |      68.3        80.5           92.1 (L14)
+      std_vs       99.5    90.3     99.5     96.6     94.6 |      72.0        88.7           94.8 (L14)
+      std_self     99.5    94.4     99.5     96.6     96.4 |      75.0        91.3           95.0 (L17)
+      dia                  95.6              98.1     97.0 |      88.8        94.9           97.3 (L18)
+      lodo                 95.7              97.8     95.8 |      88.2        94.6           96.4 (L7)
+   gemma-2-2b-it base pmean: layer picked on Standard only = L26/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    80.0     99.5     95.0     73.4 |      68.3        80.0           94.6 (L15)
+      std_vs       99.5    85.1     99.5     95.0     85.7 |      72.0        85.1           95.3 (L12)
+      std_self     99.5    91.7     99.5     95.0     92.5 |      75.0        91.7           95.2 (L14)
+      dia                  94.4              96.1     96.4 |      88.8        94.4           97.4 (L13)
+      lodo                 94.5              95.8     95.8 |      88.2        94.5           97.2 (L14)
+   gemma-2-2b-it base plast: layer picked on Standard only = L11/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          97.5    86.7     99.0     93.7     79.7 |      26.5        81.6           90.0 (L15)
+      std_vs       97.5    88.9     99.0     93.7     89.6 |      26.5        81.7           89.0 (L16)
+      std_self     97.5    89.1     99.0     93.7     91.3 |      26.5        84.3           90.8 (L18)
+      dia                  94.6              97.7     98.2 |      16.7        89.5           95.9 (L13)
+      lodo                 95.1              97.2     98.2 |      16.7        89.2           95.7 (L13)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 61.36it/s]
+   D: MH features 104s
+   D: Vashantor offsets 201s
+   gemma-2-2b-it D free: layer picked on Standard only = L8/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    96.5    100.0     98.5     97.6 |      68.3        88.1           97.6 (L16)
+      std_vs       99.5    97.1    100.0     98.5     97.6 |      72.0        91.6           98.2 (L15)
+      std_self     99.5    97.1    100.0     98.5     98.5 |      75.0        93.6           98.1 (L15)
+      dia                  97.4              98.3     97.6 |      88.8        95.1           97.9 (L16)
+      lodo                 96.9              98.6     97.9 |      88.2        95.4           97.9 (L15)
+   gemma-2-2b-it D pmean: layer picked on Standard only = L8/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    96.9    100.0     98.5     97.9 |      68.3        89.8           98.9 (L18)
+      std_vs       99.5    97.6    100.0     98.5     97.6 |      72.0        92.3           98.6 (L14)
+      std_self     99.5    97.4    100.0     98.5     98.2 |      75.0        95.3           98.7 (L16)
+      dia                  97.5              98.3     98.5 |      88.8        96.2           98.4 (L16)
+      lodo                 97.8              98.7     98.5 |      88.2        96.0           98.5 (L16)
+   gemma-2-2b-it D plast: layer picked on Standard only = L11/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    92.8     99.5     97.5     91.6 |      26.5        85.9           95.0 (L14)
+      std_vs       99.0    92.7     99.5     97.5     92.5 |      26.5        87.3           94.1 (L14)
+      std_self     99.0    94.7     99.5     97.5     97.3 |      26.5        88.5           97.2 (L14)
+      dia                  97.6              98.3     99.7 |      16.7        90.3           97.8 (L14)
+      lodo                 96.8              98.1     99.7 |      16.7        90.5           97.4 (L10)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 58.97it/s]
+   copy: MH features 102s
+   copy: Vashantor offsets 201s
+   gemma-2-2b-it copy free: layer picked on Standard only = L11/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.5    88.5     99.0     94.6     98.2 |      68.3        81.6           91.6 (L12)
+      std_vs       99.5    88.6     99.0     94.6     95.8 |      72.0        83.8           92.9 (L15)
+      std_self     99.5    93.2     99.0     94.6     95.8 |      75.0        87.8           94.7 (L17)
+      dia                  96.6              97.3     97.0 |      88.8        93.7           97.2 (L9)
+      lodo                 95.7              96.9     96.4 |      88.2        93.3           97.1 (L13)
+   gemma-2-2b-it copy pmean: layer picked on Standard only = L11/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          99.0    90.9     99.0     96.2     98.2 |      68.3        83.2           93.8 (L9)
+      std_vs       99.0    93.9     99.0     96.2     93.7 |      72.0        84.7           94.0 (L8)
+      std_self     99.0    93.7     99.0     96.2     95.5 |      75.0        86.8           93.7 (L11)
+      dia                  96.1              98.1     97.0 |      88.8        94.0           97.4 (L10)
+      lodo                 96.0              98.3     97.3 |      88.2        93.8           96.8 (L14)
+   gemma-2-2b-it copy plast: layer picked on Standard only = L14/26
+      probe      Std F1  dia F1  Std tri  dia tri  dia rec | L0 dia F1 last dia F1  best dia F1 (layer)
+      std          96.5    86.2     99.0     94.6     75.5 |      26.5        74.3           86.2 (L14)
+      std_vs       96.5    87.9     99.0     94.6     82.7 |      26.5        76.1           89.6 (L13)
+      std_self     96.5    88.4     99.0     94.6     86.9 |      26.5        77.8           89.9 (L15)
+      dia                  94.3              98.6     97.0 |      16.7        88.3           95.3 (L16)
+      lodo                 94.7              97.4     96.7 |      16.7        87.6           94.7 (L16)
+   -> /content/dialect-mh/data/poc/mech/gemma-2-2b-it/probe.json

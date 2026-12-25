@@ -1,0 +1,1045 @@
+{
+  "name": "Llama-3.2-1B-Instruct",
+  "model_path": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+  "params": 1235814400,
+  "updated": "2026-12-22T11:13:20+00:00",
+  "chat_template": true,
+  "attn": "sdpa",
+  "items_per_variety": {
+    "standard": 201,
+    "chittagong": 201,
+    "noakhali": 201,
+    "sylhet": 201,
+    "barishal": 201,
+    "mymensingh": 201
+  },
+  "transformers": "4.57.1",
+  "torch": "2.14.1+cu130",
+  "created": "2026-12-21T19:07:57+00:00",
+  "timing_s": {
+    "zeroshot": 158.9
+  },
+  "runs": {
+    "vlora": {
+      "train_on": "Vashantor train split, dialect -> Standard translation, no mental health",
+      "dialects": [
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "n_train": 9375,
+      "epochs": 1,
+      "batch_size": 16,
+      "train_loss": [
+        0.3341
+      ],
+      "vashantor_test_nll_before": 0.8643,
+      "vashantor_test_nll_after": 0.2358,
+      "n_vashantor_test": 375,
+      "train_s": 642.8,
+      "eval_s": 231.7,
+      "adapter": "/content/models/_adapters/Llama-3.2-1B-Instruct/vashantor",
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      }
+    },
+    "dlora": {
+      "also_scored": {
+        "gold": "extra/gold_dlora_f<k>.jsonl"
+      },
+      "train_on": "dialects only",
+      "train_varieties": [
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "epochs": 1,
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 16,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 795,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1424
+          ],
+          "train_s": 168.7,
+          "eval_s": 74.6
+        },
+        "1": {
+          "n_train": 795,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1457
+          ],
+          "train_s": 167.3,
+          "eval_s": 68.2
+        },
+        "2": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1411
+          ],
+          "train_s": 172.3,
+          "eval_s": 63.1
+        },
+        "3": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1346
+          ],
+          "train_s": 172.1,
+          "eval_s": 67.8
+        },
+        "4": {
+          "n_train": 810,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1406
+          ],
+          "train_s": 173.1,
+          "eval_s": 62.4
+        }
+      }
+    },
+    "mix": {
+      "also_scored": {
+        "gold": "extra/gold_mix_f<k>.jsonl"
+      },
+      "train_on": "standard + dialects",
+      "train_varieties": [
+        "standard",
+        "chittagong",
+        "noakhali",
+        "sylhet",
+        "barishal",
+        "mymensingh"
+      ],
+      "epochs": 1,
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 16,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 954,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1297
+          ],
+          "train_s": 201.7,
+          "eval_s": 74.3
+        },
+        "1": {
+          "n_train": 954,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1187
+          ],
+          "train_s": 201.2,
+          "eval_s": 67.2
+        },
+        "2": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1176
+          ],
+          "train_s": 205.6,
+          "eval_s": 63.6
+        },
+        "3": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1189
+          ],
+          "train_s": 207.8,
+          "eval_s": 67.1
+        },
+        "4": {
+          "n_train": 972,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.1203
+          ],
+          "train_s": 207.3,
+          "eval_s": 62.2
+        }
+      }
+    },
+    "cthenm": {
+      "also_scored": {
+        "gold": "extra/gold_cthenm_f<k>.jsonl"
+      },
+      "control_adapter": {
+        "train_on": "Vashantor train pairs, Standard -> Standard copy (same targets and instruction as D, no dialect input)",
+        "n_train": 9375,
+        "train_loss": [
+          0.004
+        ],
+        "vashantor_test_nll_before": 0.8643,
+        "vashantor_test_nll_after": 1.2889,
+        "train_s": 645.4
+      },
+      "train_on": "control adapter (Vashantor Standard -> Standard copy) merged, then standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "zeroshot,vlora,cthenm,dlora,mix",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 16,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 53,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5265,
+            0.1201,
+            0.0678,
+            0.0337,
+            0.018
+          ],
+          "train_s": 166.5,
+          "eval_s": 76.2
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 29,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5226,
+            0.1139,
+            0.0648,
+            0.0333,
+            0.0134
+          ],
+          "train_s": 164.6,
+          "eval_s": 68.7
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 21,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5094,
+            0.1113,
+            0.0637,
+            0.0275,
+            0.0118
+          ],
+          "train_s": 169.5,
+          "eval_s": 63.4
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 42,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.523,
+            0.1177,
+            0.0654,
+            0.036,
+            0.0198
+          ],
+          "train_s": 170.4,
+          "eval_s": 68.4
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 34,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.5076,
+            0.105,
+            0.0582,
+            0.0276,
+            0.0171
+          ],
+          "train_s": 170.1,
+          "eval_s": 62.2
+        }
+      }
+    },
+    "mtrans": {
+      "translation": {
+        "n_messages": 1005,
+        "n_sentences": 3576,
+        "seconds": 274.7,
+        "file": "/content/dialect-mh/data/poc/mh/Llama-3.2-1B-Instruct/translations_vlora.jsonl"
+      },
+      "train_on": "standard only; scored on raw dialect (mrerun) and on D's Standard translation (mtrans)",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "mtrans",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": null,
+        "extra_tag": null,
+        "save_adapters": false,
+        "rescore": false,
+        "extra_also": false,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 16,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.341,
+            0.1226,
+            0.055,
+            0.0246,
+            0.0132
+          ],
+          "train_s": 168.8,
+          "eval_s": 103.3
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3257,
+            0.1069,
+            0.0497,
+            0.0197,
+            0.0065
+          ],
+          "train_s": 166.2,
+          "eval_s": 104.3
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3252,
+            0.1013,
+            0.0549,
+            0.0289,
+            0.0118
+          ],
+          "train_s": 171.2,
+          "eval_s": 100.9
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.338,
+            0.0988,
+            0.0578,
+            0.0262,
+            0.0108
+          ],
+          "train_s": 171.8,
+          "eval_s": 99.7
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 0,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3303,
+            0.1003,
+            0.0497,
+            0.021,
+            0.0079
+          ],
+          "train_s": 172.1,
+          "eval_s": 93.2
+        }
+      }
+    },
+    "mlora": {
+      "also_scored": {
+        "gold": "extra/gold_mlora_f<k>.jsonl",
+        "swap": "extra/swap_mlora_f<k>.jsonl"
+      },
+      "train_on": "standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 16,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3405,
+            0.1236,
+            0.055,
+            0.0244,
+            0.0131
+          ],
+          "train_s": 166.6,
+          "eval_s": 246.6
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3258,
+            0.1069,
+            0.0504,
+            0.0219,
+            0.0072
+          ],
+          "train_s": 165.6,
+          "eval_s": 247.4
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3248,
+            0.1005,
+            0.0549,
+            0.0274,
+            0.012
+          ],
+          "train_s": 170.5,
+          "eval_s": 224.6
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3379,
+            0.0983,
+            0.0585,
+            0.0265,
+            0.011
+          ],
+          "train_s": 171.2,
+          "eval_s": 231.7
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.3304,
+            0.1015,
+            0.0492,
+            0.0195,
+            0.0077
+          ],
+          "train_s": 172.2,
+          "eval_s": 225.1
+        }
+      }
+    },
+    "mlora_cd50": {
+      "also_scored": {
+        "gold": "extra/gold_mlora_cd50_f<k>.jsonl",
+        "swap": "extra/swap_mlora_cd50_f<k>.jsonl"
+      },
+      "train_on": "standard only; cue dropout: all marked cues deleted from a training message with p=0.5 each epoch",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 16,
+      "cue_drop": 0.5,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 391,
+          "train_loss_per_epoch": [
+            0.3407,
+            0.129,
+            0.0766,
+            0.0427,
+            0.0263
+          ],
+          "train_s": 161.4,
+          "eval_s": 248.3
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 399,
+          "train_loss_per_epoch": [
+            0.3263,
+            0.1161,
+            0.0746,
+            0.0428,
+            0.0318
+          ],
+          "train_s": 160.2,
+          "eval_s": 248.9
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 421,
+          "train_loss_per_epoch": [
+            0.3227,
+            0.1121,
+            0.0594,
+            0.0341,
+            0.0196
+          ],
+          "train_s": 163.1,
+          "eval_s": 227.3
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 420,
+          "train_loss_per_epoch": [
+            0.3407,
+            0.1132,
+            0.0688,
+            0.0453,
+            0.0259
+          ],
+          "train_s": 163.8,
+          "eval_s": 233.6
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 428,
+          "train_loss_per_epoch": [
+            0.3294,
+            0.1067,
+            0.0523,
+            0.0263,
+            0.0148
+          ],
+          "train_s": 163.9,
+          "eval_s": 225.4
+        }
+      }
+    },
+    "vthenm": {
+      "also_scored": {
+        "gold": "extra/gold_vthenm_f<k>.jsonl",
+        "swap": "extra/swap_vthenm_f<k>.jsonl"
+      },
+      "train_on": "Vashantor D adapter merged, then standard only",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 16,
+      "cue_drop": null,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.4217,
+            0.1138,
+            0.0555,
+            0.0242,
+            0.0126
+          ],
+          "train_s": 168.7,
+          "eval_s": 247.9
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.41,
+            0.1058,
+            0.0526,
+            0.0213,
+            0.0093
+          ],
+          "train_s": 166.4,
+          "eval_s": 249.6
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.411,
+            0.1021,
+            0.047,
+            0.0224,
+            0.0115
+          ],
+          "train_s": 171.2,
+          "eval_s": 225.0
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.4247,
+            0.1036,
+            0.0663,
+            0.0346,
+            0.0172
+          ],
+          "train_s": 172.3,
+          "eval_s": 231.9
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 0,
+          "train_loss_per_epoch": [
+            0.4122,
+            0.0933,
+            0.0439,
+            0.0192,
+            0.0112
+          ],
+          "train_s": 171.9,
+          "eval_s": 224.5
+        }
+      }
+    },
+    "vthenm_cd50": {
+      "also_scored": {
+        "gold": "extra/gold_vthenm_cd50_f<k>.jsonl",
+        "swap": "extra/swap_vthenm_cd50_f<k>.jsonl"
+      },
+      "train_on": "Vashantor D adapter merged, then standard only; cue dropout: all marked cues deleted from a training message with p=0.5 each epoch",
+      "train_varieties": [
+        "standard"
+      ],
+      "epochs": 5,
+      "settings": {
+        "model": "/content/models/meta-llama__Llama-3.2-1B-Instruct",
+        "name": "Llama-3.2-1B-Instruct",
+        "systems": "mlora,vthenm,mlora_cd50,vthenm_cd50",
+        "adapter_dir": "/content/models/_adapters",
+        "v_batch_size": 16,
+        "v_limit": null,
+        "gen_batch": 32,
+        "varieties": null,
+        "folds": 5,
+        "epochs": 5,
+        "batch_size": 8,
+        "lr": 0.0002,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "eval_tokens": 12000,
+        "fast_tokens": 6000,
+        "scorer": "auto",
+        "gpu_fraction": null,
+        "train_seed": 2027,
+        "out_root": null,
+        "seed": 2027,
+        "grad_ckpt": "on",
+        "force": false,
+        "extra": "data/gold/items.jsonl,data/poc/mech/swap/items.jsonl",
+        "extra_tag": null,
+        "save_adapters": true,
+        "rescore": false,
+        "extra_also": true,
+        "config": null
+      },
+      "lora_layers": null,
+      "n_layers": 16,
+      "cue_drop": 0.5,
+      "folds": {
+        "0": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 941,
+          "n_cue_dropped": 391,
+          "train_loss_per_epoch": [
+            0.4189,
+            0.1221,
+            0.0631,
+            0.0377,
+            0.0221
+          ],
+          "train_s": 161.5,
+          "eval_s": 248.1
+        },
+        "1": {
+          "n_train": 159,
+          "n_test": 252,
+          "n_extra": 953,
+          "n_cue_dropped": 399,
+          "train_loss_per_epoch": [
+            0.405,
+            0.1188,
+            0.0665,
+            0.0344,
+            0.0254
+          ],
+          "train_s": 160.2,
+          "eval_s": 249.8
+        },
+        "2": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 855,
+          "n_cue_dropped": 421,
+          "train_loss_per_epoch": [
+            0.4051,
+            0.112,
+            0.0559,
+            0.0399,
+            0.0248
+          ],
+          "train_s": 162.6,
+          "eval_s": 225.8
+        },
+        "3": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 888,
+          "n_cue_dropped": 420,
+          "train_loss_per_epoch": [
+            0.4214,
+            0.111,
+            0.0667,
+            0.0521,
+            0.0291
+          ],
+          "train_s": 160.5,
+          "eval_s": 229.4
+        },
+        "4": {
+          "n_train": 162,
+          "n_test": 234,
+          "n_extra": 880,
+          "n_cue_dropped": 428,
+          "train_loss_per_epoch": [
+            0.4112,
+            0.1049,
+            0.0501,
+            0.039,
+            0.0187
+          ],
+          "train_s": 161.5,
+          "eval_s": 221.9
+        }
+      }
+    }
+  },
+  "scorer": {
+    "scorer": "fast",
+    "check_tier_same": "12/12",
+    "check_tier_max_abs_diff": 0.1922
+  }
+}

@@ -1,0 +1,345 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797910998.763570   11407 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797910998.819319   11407 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797911002.156018   11407 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== sarvam-1 | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 848, in <module>
+    main()
+    ~~~~^^
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 844, in main
+    run(load_config(a.config), a)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 573, in run
+    tok = AutoTokenizer.from_pretrained(a.model)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/tokenization_auto.py", line 1140, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 2097, in from_pretrained
+    return cls._from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~^
+        resolved_vocab_files,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 2343, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama_fast.py", line 154, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        vocab_file=vocab_file,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_fast.py", line 133, in __init__
+    slow_tokenizer = self.slow_tokenizer_class(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama.py", line 171, in __init__
+    self.sp_model = self.get_spm_processor(kwargs.pop("from_slow", False))
+                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama.py", line 203, in get_spm_processor
+    model_pb2 = import_protobuf(f"The new behaviour of {self.__class__.__name__} (with `self.legacy = False`)")
+  File "/usr/local/lib/python3.13/dist-packages/transformers/convert_slow_tokenizer.py", line 37, in import_protobuf
+    from sentencepiece import sentencepiece_model_pb2
+  File "/usr/local/lib/python3.13/dist-packages/sentencepiece/sentencepiece_model_pb2.py", line 12, in <module>
+    _runtime_version.ValidateProtobufRuntimeVersion(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        _runtime_version.Domain.PUBLIC,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        'sentencepiece_model.proto'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/google/protobuf/runtime_version.py", line 100, in ValidateProtobufRuntimeVersion
+    _ReportVersionError(
+    ~~~~~~~~~~~~~~~~~~~^
+        'Detected incompatible Protobuf Gencode/Runtime versions when loading'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f' {location}: gencode {gen_version} runtime {version}. Runtime version'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f' cannot be older than the linked gencode version. {error_prompt}'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/google/protobuf/runtime_version.py", line 50, in _ReportVersionError
+    raise VersionError(msg)
+google.protobuf.runtime_version.VersionError: Detected incompatible Protobuf Gencode/Runtime versions when loading sentencepiece_model.proto: gencode 7.36.1 runtime 6.33.6. Runtime version cannot be older than the linked gencode version. See Protobuf version guarantees at https://protobuf.dev/support/cross-version-runtime-guarantee.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797937935.014962    5126 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797937935.071132    5126 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797937938.574499    5126 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== sarvam-1 | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 848, in <module>
+    main()
+    ~~~~^^
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 844, in main
+    run(load_config(a.config), a)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 573, in run
+    tok = AutoTokenizer.from_pretrained(a.model)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/tokenization_auto.py", line 1140, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 2097, in from_pretrained
+    return cls._from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~^
+        resolved_vocab_files,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 2343, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama_fast.py", line 154, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        vocab_file=vocab_file,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_fast.py", line 133, in __init__
+    slow_tokenizer = self.slow_tokenizer_class(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama.py", line 171, in __init__
+    self.sp_model = self.get_spm_processor(kwargs.pop("from_slow", False))
+                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama.py", line 203, in get_spm_processor
+    model_pb2 = import_protobuf(f"The new behaviour of {self.__class__.__name__} (with `self.legacy = False`)")
+  File "/usr/local/lib/python3.13/dist-packages/transformers/convert_slow_tokenizer.py", line 37, in import_protobuf
+    from sentencepiece import sentencepiece_model_pb2
+  File "/usr/local/lib/python3.13/dist-packages/sentencepiece/sentencepiece_model_pb2.py", line 12, in <module>
+    _runtime_version.ValidateProtobufRuntimeVersion(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        _runtime_version.Domain.PUBLIC,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        'sentencepiece_model.proto'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/google/protobuf/runtime_version.py", line 100, in ValidateProtobufRuntimeVersion
+    _ReportVersionError(
+    ~~~~~~~~~~~~~~~~~~~^
+        'Detected incompatible Protobuf Gencode/Runtime versions when loading'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f' {location}: gencode {gen_version} runtime {version}. Runtime version'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f' cannot be older than the linked gencode version. {error_prompt}'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/google/protobuf/runtime_version.py", line 50, in _ReportVersionError
+    raise VersionError(msg)
+google.protobuf.runtime_version.VersionError: Detected incompatible Protobuf Gencode/Runtime versions when loading sentencepiece_model.proto: gencode 7.36.1 runtime 6.33.6. Runtime version cannot be older than the linked gencode version. See Protobuf version guarantees at https://protobuf.dev/support/cross-version-runtime-guarantee.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797938840.818367    9319 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797938840.874722    9319 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797938844.388018    9319 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== sarvam-1 | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 848, in <module>
+    main()
+    ~~~~^^
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 844, in main
+    run(load_config(a.config), a)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/dialect-mh/src/poc/mh_cls.py", line 573, in run
+    tok = AutoTokenizer.from_pretrained(a.model)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/tokenization_auto.py", line 1140, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 2097, in from_pretrained
+    return cls._from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~^
+        resolved_vocab_files,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 2343, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama_fast.py", line 154, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        vocab_file=vocab_file,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_fast.py", line 133, in __init__
+    slow_tokenizer = self.slow_tokenizer_class(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama.py", line 171, in __init__
+    self.sp_model = self.get_spm_processor(kwargs.pop("from_slow", False))
+                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/tokenization_llama.py", line 203, in get_spm_processor
+    model_pb2 = import_protobuf(f"The new behaviour of {self.__class__.__name__} (with `self.legacy = False`)")
+  File "/usr/local/lib/python3.13/dist-packages/transformers/convert_slow_tokenizer.py", line 37, in import_protobuf
+    from sentencepiece import sentencepiece_model_pb2
+  File "/usr/local/lib/python3.13/dist-packages/sentencepiece/sentencepiece_model_pb2.py", line 12, in <module>
+    _runtime_version.ValidateProtobufRuntimeVersion(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        _runtime_version.Domain.PUBLIC,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        'sentencepiece_model.proto'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/google/protobuf/runtime_version.py", line 100, in ValidateProtobufRuntimeVersion
+    _ReportVersionError(
+    ~~~~~~~~~~~~~~~~~~~^
+        'Detected incompatible Protobuf Gencode/Runtime versions when loading'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f' {location}: gencode {gen_version} runtime {version}. Runtime version'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f' cannot be older than the linked gencode version. {error_prompt}'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/google/protobuf/runtime_version.py", line 50, in _ReportVersionError
+    raise VersionError(msg)
+google.protobuf.runtime_version.VersionError: Detected incompatible Protobuf Gencode/Runtime versions when loading sentencepiece_model.proto: gencode 7.36.1 runtime 6.33.6. Runtime version cannot be older than the linked gencode version. See Protobuf version guarantees at https://protobuf.dev/support/cross-version-runtime-guarantee.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798001508.318338    6124 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798001508.374718    6124 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798001511.883431    6124 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== sarvam-1 | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 48.52it/s]
+   params 2.53B | chat template True | attn sdpa | example prompt tokens 419
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2575}
+   zeroshot: 1206 items in 247.7s
+   vlora: Vashantor 9375 pairs, loss 0.9306, 461s | Vashantor test loss 3.0483 -> 0.6355 | MH items 1206 (360.9s)
+   dlora: train on ['chittagong', 'noakhali', 'sylhet', 'barishal', 'mymensingh'], 1 epoch(s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   dlora fold 0: train 795 (loss 0.1356 -> 0.1356, 265s) | test 252 + extra 53 (106.0s)
+   dlora fold 1: train 795 (loss 0.127 -> 0.127, 264s) | test 252 + extra 29 (98.1s)
+   dlora fold 2: train 810 (loss 0.126 -> 0.126, 271s) | test 234 + extra 21 (88.8s)
+   dlora fold 3: train 810 (loss 0.1225 -> 0.1225, 270s) | test 234 + extra 42 (97.7s)
+   dlora fold 4: train 810 (loss 0.1238 -> 0.1238, 271s) | test 234 + extra 34 (92.2s)
+   mix: train on ['standard', 'chittagong', 'noakhali', 'sylhet', 'barishal', 'mymensingh'], 1 epoch(s)
+   mix fold 0: train 954 (loss 0.1238 -> 0.1238, 316s) | test 252 + extra 53 (106.6s)
+   mix fold 1: train 954 (loss 0.1079 -> 0.1079, 316s) | test 252 + extra 29 (99.0s)
+   mix fold 2: train 972 (loss 0.112 -> 0.112, 324s) | test 234 + extra 21 (89.1s)
+   mix fold 3: train 972 (loss 0.1146 -> 0.1146, 322s) | test 234 + extra 42 (98.2s)
+   mix fold 4: train 972 (loss 0.1151 -> 0.1151, 324s) | test 234 + extra 34 (93.4s)
+   cthenm: control adapter 9375 pairs, loss 0.0413 | dialect->Standard test loss 3.0483 -> 3.6206
+   cthenm: merged /content/models/_adapters/sarvam-1/stdcopy
+   cthenm: train on ['standard'], 5 epoch(s)
+   cthenm fold 0: train 159 (loss 0.2722 -> 0.0102, 240s) | test 252 + extra 53 (106.7s)
+   cthenm fold 1: train 159 (loss 0.2479 -> 0.0056, 239s) | test 252 + extra 29 (98.6s)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798009511.727162    6700 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798009511.782340    6700 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798009515.266428    6700 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== sarvam-1 | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 46.36it/s]
+   params 2.53B | chat template True | attn sdpa | example prompt tokens 419
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2575}
+   zeroshot: done before, skipped
+   vlora: done before, skipped
+   dlora: done before, skipped
+   mix: done before, skipped
+   cthenm: merged /content/models/_adapters/sarvam-1/stdcopy
+   cthenm: train on ['standard'], 5 epoch(s)
+   cthenm fold 0: done before, skipped
+   cthenm fold 1: done before, skipped
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   cthenm fold 2: train 162 (loss 0.2491 -> 0.0128, 240s) | test 234 + extra 21 (89.2s)
+   cthenm fold 3: train 162 (loss 0.2502 -> 0.0072, 244s) | test 234 + extra 42 (97.5s)
+   cthenm fold 4: train 162 (loss 0.2426 -> 0.0095, 244s) | test 234 + extra 34 (93.4s)
+   -> /content/dialect-mh/data/poc/mh/sarvam-1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798010553.492328   11341 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798010553.548884   11341 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798010557.023897   11341 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== sarvam-1 | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 65.86it/s]
+   params 2.53B | chat template True | attn sdpa | example prompt tokens 419
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2575}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 65.05it/s]
+   mtrans: translated 1005 dialect messages (3576 sentences) in 167s -> translations_vlora.jsonl
+   mtrans: train on ['standard'], 5 epoch(s)
+   mtrans fold 0: train 159 (loss 0.4397 -> 0.0122, 239s) | test 252 + extra 0 (149.6s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mtrans fold 1: train 159 (loss 0.4225 -> 0.0068, 239s) | test 252 + extra 0 (149.0s)
+   mtrans fold 2: train 162 (loss 0.4128 -> 0.0128, 244s) | test 234 + extra 0 (140.3s)
+   mtrans fold 3: train 162 (loss 0.4149 -> 0.0117, 244s) | test 234 + extra 0 (140.7s)
+   mtrans fold 4: train 162 (loss 0.4097 -> 0.0158, 244s) | test 234 + extra 0 (135.9s)
+   -> /content/dialect-mh/data/poc/mh/sarvam-1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798012734.843597   20972 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798012734.899596   20972 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798012738.363145   20972 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== sarvam-1 | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 64.94it/s]
+   params 2.53B | chat template True | attn sdpa | example prompt tokens 419
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2575}
+   mlora: train on ['standard'], 5 epoch(s)
+   mlora fold 0: train 159 (loss 0.4397 -> 0.0122, 237s) | test 252 + extra 941 (368.7s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mlora fold 1: train 159 (loss 0.4225 -> 0.0068, 239s) | test 252 + extra 953 (369.3s)
+   mlora fold 2: train 162 (loss 0.4128 -> 0.013, 244s) | test 234 + extra 855 (334.6s)
+   mlora fold 3: train 162 (loss 0.4149 -> 0.0128, 245s) | test 234 + extra 888 (346.4s)
+   mlora fold 4: train 162 (loss 0.4097 -> 0.0151, 244s) | test 234 + extra 880 (340.4s)
+   mlora_cd50: train on ['standard'], 5 epoch(s)
+   mlora_cd50 fold 0: train 159 (loss 0.4458 -> 0.0278, 236s, 391 cue-dropped) | test 252 + extra 941 (370.7s)
+   mlora_cd50 fold 1: train 159 (loss 0.4281 -> 0.0238, 235s, 399 cue-dropped) | test 252 + extra 953 (370.1s)
+   mlora_cd50 fold 2: train 162 (loss 0.4204 -> 0.0257, 240s, 421 cue-dropped) | test 234 + extra 855 (335.7s)
+   mlora_cd50 fold 3: train 162 (loss 0.425 -> 0.027, 240s, 420 cue-dropped) | test 234 + extra 888 (346.3s)
+   mlora_cd50 fold 4: train 162 (loss 0.419 -> 0.0283, 241s, 428 cue-dropped) | test 234 + extra 880 (339.5s)
+   vthenm: merged /content/models/_adapters/sarvam-1/vashantor
+   vthenm: train on ['standard'], 5 epoch(s)
+   vthenm fold 0: train 159 (loss 0.3003 -> 0.0204, 240s) | test 252 + extra 941 (371.2s)
+   vthenm fold 1: train 159 (loss 0.2686 -> 0.0096, 240s) | test 252 + extra 953 (370.0s)
+   vthenm fold 2: train 162 (loss 0.271 -> 0.0196, 244s) | test 234 + extra 855 (334.3s)
+   vthenm fold 3: train 162 (loss 0.2661 -> 0.0134, 244s) | test 234 + extra 888 (345.0s)
+   vthenm fold 4: train 162 (loss 0.262 -> 0.0153, 244s) | test 234 + extra 880 (339.4s)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 64.96it/s]
+   vthenm_cd50: merged /content/models/_adapters/sarvam-1/vashantor
+   vthenm_cd50: train on ['standard'], 5 epoch(s)
+   vthenm_cd50 fold 0: train 159 (loss 0.3214 -> 0.0305, 235s, 391 cue-dropped) | test 252 + extra 941 (369.5s)
+   vthenm_cd50 fold 1: train 159 (loss 0.3023 -> 0.028, 234s, 399 cue-dropped) | test 252 + extra 953 (369.0s)
+   vthenm_cd50 fold 2: train 162 (loss 0.2984 -> 0.0289, 239s, 421 cue-dropped) | test 234 + extra 855 (334.0s)
+   vthenm_cd50 fold 3: train 162 (loss 0.2895 -> 0.0278, 239s, 420 cue-dropped) | test 234 + extra 888 (344.7s)
+   vthenm_cd50 fold 4: train 162 (loss 0.2867 -> 0.0282, 240s, 428 cue-dropped) | test 234 + extra 880 (339.5s)
+   -> /content/dialect-mh/data/poc/mh/sarvam-1

@@ -1,0 +1,106 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030101.049496    7590 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798030101.110426    7590 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030104.507466    7590 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   gemma-3-1b-it base: centred retrieval (mean of 5 dialects) peaks at layer 0/26 = 0.804; last layer 0.244 (11s)
+      chittagong  peak L0   0.661 | last 0.080
+      noakhali    peak L0   0.731 | last 0.149
+      sylhet      peak L0   0.896 | last 0.371
+      barishal    peak L0   0.760 | last 0.155
+      mymensingh  peak L0   0.971 | last 0.467
+   gemma-3-1b-it D: centred retrieval (mean of 5 dialects) peaks at layer 25/26 = 0.821; last layer 0.563 (7s)
+      chittagong  peak L25  0.677 | last 0.392
+      noakhali    peak L25  0.803 | last 0.504
+      sylhet      peak L0   0.896 | last 0.661
+      barishal    peak L25  0.800 | last 0.536
+      mymensingh  peak L0   0.971 | last 0.723
+   gemma-3-1b-it copy: centred retrieval (mean of 5 dialects) peaks at layer 0/26 = 0.804; last layer 0.238 (7s)
+      chittagong  peak L0   0.661 | last 0.104
+      noakhali    peak L0   0.731 | last 0.133
+      sylhet      peak L0   0.896 | last 0.347
+      barishal    peak L0   0.760 | last 0.165
+      mymensingh  peak L0   0.971 | last 0.443
+   -> /content/dialect-mh/data/poc/mech/gemma-3-1b-it/align.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030139.149158    7849 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798030139.197842    7849 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030142.532253    7849 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+   Llama-3.2-1B-Instruct base: centred retrieval (mean of 5 dialects) peaks at layer 4/16 = 0.925; last layer 0.780 (15s)
+      chittagong  peak L4   0.880 | last 0.667
+      noakhali    peak L4   0.904 | last 0.707
+      sylhet      peak L4   0.949 | last 0.851
+      barishal    peak L4   0.901 | last 0.715
+      mymensingh  peak L4   0.992 | last 0.960
+   Llama-3.2-1B-Instruct D: centred retrieval (mean of 5 dialects) peaks at layer 9/16 = 0.974; last layer 0.934 (14s)
+      chittagong  peak L9   0.963 | last 0.893
+      noakhali    peak L7   0.973 | last 0.920
+      sylhet      peak L9   0.979 | last 0.947
+      barishal    peak L9   0.971 | last 0.912
+      mymensingh  peak L8   1.000 | last 0.997
+   Llama-3.2-1B-Instruct copy: centred retrieval (mean of 5 dialects) peaks at layer 4/16 = 0.928; last layer 0.801 (14s)
+      chittagong  peak L4   0.885 | last 0.691
+      noakhali    peak L4   0.920 | last 0.728
+      sylhet      peak L4   0.947 | last 0.867
+      barishal    peak L4   0.893 | last 0.755
+      mymensingh  peak L4   0.995 | last 0.965
+   -> /content/dialect-mh/data/poc/mech/Llama-3.2-1B-Instruct/align.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030195.625080    8172 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798030195.672984    8172 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030199.081355    8172 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 67.06it/s]
+   sarvam-1 base: centred retrieval (mean of 5 dialects) peaks at layer 21/28 = 0.729; last layer 0.208 (14s)
+      chittagong  peak L17  0.587 | last 0.080
+      noakhali    peak L21  0.672 | last 0.131
+      sylhet      peak L21  0.784 | last 0.291
+      barishal    peak L0   0.693 | last 0.125
+      mymensingh  peak L0   0.939 | last 0.413
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.33it/s]
+   sarvam-1 D: centred retrieval (mean of 5 dialects) peaks at layer 21/28 = 0.889; last layer 0.380 (12s)
+      chittagong  peak L21  0.829 | last 0.181
+      noakhali    peak L20  0.832 | last 0.309
+      sylhet      peak L21  0.904 | last 0.469
+      barishal    peak L21  0.888 | last 0.296
+      mymensingh  peak L21  0.992 | last 0.643
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 67.33it/s]
+   sarvam-1 copy: centred retrieval (mean of 5 dialects) peaks at layer 0/28 = 0.715; last layer 0.194 (12s)
+      chittagong  peak L17  0.541 | last 0.077
+      noakhali    peak L0   0.651 | last 0.117
+      sylhet      peak L0   0.776 | last 0.269
+      barishal    peak L0   0.693 | last 0.131
+      mymensingh  peak L0   0.939 | last 0.373
+   -> /content/dialect-mh/data/poc/mech/sarvam-1/align.json
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030247.459818    8474 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798030247.514977    8474 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798030250.896540    8474 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 59.99it/s]
+   gemma-2-2b-it base: centred retrieval (mean of 5 dialects) peaks at layer 5/26 = 0.930; last layer 0.544 (18s)
+      chittagong  peak L3   0.899 | last 0.371
+      noakhali    peak L4   0.917 | last 0.437
+      sylhet      peak L5   0.944 | last 0.653
+      barishal    peak L3   0.915 | last 0.467
+      mymensingh  peak L5   0.989 | last 0.792
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 59.06it/s]
+   gemma-2-2b-it D: centred retrieval (mean of 5 dialects) peaks at layer 17/26 = 0.980; last layer 0.701 (17s)
+      chittagong  peak L8   0.968 | last 0.528
+      noakhali    peak L17  0.973 | last 0.635
+      sylhet      peak L17  0.989 | last 0.779
+      barishal    peak L16  0.987 | last 0.645
+      mymensingh  peak L6   1.000 | last 0.920
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 61.25it/s]
+   gemma-2-2b-it copy: centred retrieval (mean of 5 dialects) peaks at layer 4/26 = 0.925; last layer 0.495 (16s)
+      chittagong  peak L5   0.891 | last 0.344
+      noakhali    peak L4   0.920 | last 0.411
+      sylhet      peak L5   0.941 | last 0.619
+      barishal    peak L7   0.907 | last 0.347
+      mymensingh  peak L8   0.995 | last 0.755
+   -> /content/dialect-mh/data/poc/mech/gemma-2-2b-it/align.json
