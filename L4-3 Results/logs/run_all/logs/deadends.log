@@ -1,0 +1,3 @@
+RUN  meta-llama/Llama-3.2-3B-Instruct -> mh_Llama-3.2-3B-Instruct.log
+DONE meta-llama/Llama-3.2-3B-Instruct exit=0 2304s
+ALL DONE

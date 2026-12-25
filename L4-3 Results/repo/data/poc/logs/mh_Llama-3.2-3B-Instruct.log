@@ -1,0 +1,136 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798028488.553124  100571 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798028488.607782  100571 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798028491.964889  100571 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Llama-3.2-3B-Instruct | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 68.64it/s]
+   params 3.21B | chat template True | attn sdpa | example prompt tokens 547
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2387}
+   zeroshot: 1206 items in 400.1s
+   vlora: Vashantor 9375 pairs, loss 0.2705, 1633s | Vashantor test loss 0.685 -> 0.2006 | MH items 1206 (539.4s)
+   dlora: train on ['chittagong', 'noakhali', 'sylhet', 'barishal', 'mymensingh'], 1 epoch(s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   dlora fold 0: train 795 (loss 0.131 -> 0.131, 440s) | test 252 + extra 53 (152.3s)
+   dlora fold 1: train 795 (loss 0.1279 -> 0.1279, 437s) | test 252 + extra 29 (140.7s)
+   dlora fold 2: train 810 (loss 0.124 -> 0.124, 448s) | test 234 + extra 21 (127.5s)
+   dlora fold 3: train 810 (loss 0.1241 -> 0.1241, 449s) | test 234 + extra 42 (137.3s)
+   dlora fold 4: train 810 (loss 0.1222 -> 0.1222, 451s) | test 234 + extra 34 (129.5s)
+   mix: train on ['standard', 'chittagong', 'noakhali', 'sylhet', 'barishal', 'mymensingh'], 1 epoch(s)
+   mix fold 0: train 954 (loss 0.117 -> 0.117, 527s) | test 252 + extra 53 (152.8s)
+   mix fold 1: train 954 (loss 0.105 -> 0.105, 525s) | test 252 + extra 29 (140.0s)
+   mix fold 2: train 972 (loss 0.1047 -> 0.1047, 536s) | test 234 + extra 21 (128.7s)
+   mix fold 3: train 972 (loss 0.1078 -> 0.1078, 542s) | test 234 + extra 42 (136.5s)
+   mix fold 4: train 972 (loss 0.1118 -> 0.1118, 541s) | test 234 + extra 34 (128.9s)
+   cthenm: control adapter 9375 pairs, loss 0.004 | dialect->Standard test loss 0.685 -> 1.2053
+   cthenm: merged /content/models/_adapters/Llama-3.2-3B-Instruct/stdcopy
+   cthenm: train on ['standard'], 5 epoch(s)
+   cthenm fold 0: train 159 (loss 0.4867 -> 0.0043, 438s) | test 252 + extra 53 (152.5s)
+   cthenm fold 1: train 159 (loss 0.4495 -> 0.0022, 433s) | test 252 + extra 29 (140.1s)
+   cthenm fold 2: train 162 (loss 0.462 -> 0.0019, 444s) | test 234 + extra 21 (127.3s)
+   cthenm fold 3: train 162 (loss 0.4505 -> 0.0049, 446s) | test 234 + extra 42 (136.6s)
+   cthenm fold 4: train 162 (loss 0.4488 -> 0.0027, 446s) | test 234 + extra 34 (128.6s)
+   -> /content/dialect-mh/data/poc/mh/Llama-3.2-3B-Instruct
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798041947.332274  159222 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798041947.391910  159222 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798041950.822804  159222 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Llama-3.2-3B-Instruct | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 64.83it/s]
+   params 3.21B | chat template True | attn sdpa | example prompt tokens 547
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2387}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 64.11it/s]
+   mtrans: translated 1005 dialect messages (3576 sentences) in 582s -> translations_vlora.jsonl
+   mtrans: train on ['standard'], 5 epoch(s)
+   mtrans fold 0: train 159 (loss 0.4188 -> 0.0029, 438s) | test 252 + extra 0 (222.5s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mtrans fold 1: train 159 (loss 0.3884 -> 0.0027, 433s) | test 252 + extra 0 (222.1s)
+   mtrans fold 2: train 162 (loss 0.3928 -> 0.0036, 444s) | test 234 + extra 0 (209.7s)
+   mtrans fold 3: train 162 (loss 0.39 -> 0.0061, 445s) | test 234 + extra 0 (204.7s)
+   mtrans fold 4: train 162 (loss 0.3783 -> 0.0034, 446s) | test 234 + extra 0 (200.8s)
+   -> /content/dialect-mh/data/poc/mh/Llama-3.2-3B-Instruct
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798070351.293302  283267 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798070351.351766  283267 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798070354.682572  283267 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Llama-3.2-3B-Instruct | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 64.69it/s]
+   params 3.21B | chat template True | attn sdpa | example prompt tokens 547
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.2387}
+   mlora: train on ['standard'], 5 epoch(s)
+   mlora fold 0: train 159 (loss 0.4188 -> 0.0029, 438s) | test 252 + extra 941 (537.7s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mlora fold 1: train 159 (loss 0.39 -> 0.0036, 433s) | test 252 + extra 953 (544.6s)
+   mlora fold 2: train 162 (loss 0.3946 -> 0.0022, 444s) | test 234 + extra 855 (489.2s)
+   mlora fold 3: train 162 (loss 0.3915 -> 0.0053, 446s) | test 234 + extra 888 (504.5s)
+   mlora fold 4: train 162 (loss 0.3814 -> 0.0032, 446s) | test 234 + extra 880 (494.4s)
+   mlora_cd50: train on ['standard'], 5 epoch(s)
+   mlora_cd50 fold 0: train 159 (loss 0.4382 -> 0.0121, 420s, 391 cue-dropped) | test 252 + extra 941 (539.3s)
+   mlora_cd50 fold 1: train 159 (loss 0.4222 -> 0.0106, 417s, 399 cue-dropped) | test 252 + extra 953 (545.0s)
+   mlora_cd50 fold 2: train 162 (loss 0.4179 -> 0.0153, 423s, 421 cue-dropped) | test 234 + extra 855 (489.1s)
+   mlora_cd50 fold 3: train 162 (loss 0.4235 -> 0.0174, 425s, 420 cue-dropped) | test 234 + extra 888 (503.8s)
+   mlora_cd50 fold 4: train 162 (loss 0.4054 -> 0.0137, 426s, 428 cue-dropped) | test 234 + extra 880 (494.2s)
+   vthenm: merged /content/models/_adapters/Llama-3.2-3B-Instruct/vashantor
+   vthenm: train on ['standard'], 5 epoch(s)
+   vthenm fold 0: train 159 (loss 0.4436 -> 0.0034, 438s) | test 252 + extra 941 (538.1s)
+   vthenm fold 1: train 159 (loss 0.3956 -> 0.0036, 433s) | test 252 + extra 953 (545.3s)
+   vthenm fold 2: train 162 (loss 0.4077 -> 0.0023, 444s) | test 234 + extra 855 (487.4s)
+   vthenm fold 3: train 162 (loss 0.4069 -> 0.0042, 445s) | test 234 + extra 888 (502.9s)
+   vthenm fold 4: train 162 (loss 0.4026 -> 0.003, 446s) | test 234 + extra 880 (493.0s)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 63.73it/s]
+   vthenm_cd50: merged /content/models/_adapters/Llama-3.2-3B-Instruct/vashantor
+   vthenm_cd50: train on ['standard'], 5 epoch(s)
+   vthenm_cd50 fold 0: train 159 (loss 0.454 -> 0.0156, 420s, 391 cue-dropped) | test 252 + extra 941 (539.4s)
+   vthenm_cd50 fold 1: train 159 (loss 0.4106 -> 0.0147, 417s, 399 cue-dropped) | test 252 + extra 953 (545.6s)
+   vthenm_cd50 fold 2: train 162 (loss 0.4158 -> 0.0169, 423s, 421 cue-dropped) | test 234 + extra 855 (489.5s)
+   vthenm_cd50 fold 3: train 162 (loss 0.4241 -> 0.0144, 426s, 420 cue-dropped) | test 234 + extra 888 (506.4s)
+   vthenm_cd50 fold 4: train 162 (loss 0.4133 -> 0.0134, 426s, 428 cue-dropped) | test 234 + extra 880 (494.3s)
+   -> /content/dialect-mh/data/poc/mh/Llama-3.2-3B-Instruct
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798089359.186559  366181 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798089359.242435  366181 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798089362.658653  366181 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Llama-3.2-3B-Instruct | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.93it/s]
+   params 3.21B | chat template True | attn sdpa | example prompt tokens 547
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.1592}
+   mupper50: train on ['standard'], 5 epoch(s)
+   mupper50 fold 0: train 159 (loss 0.4788 -> 0.0673, 356s) | test 252 + extra 0 (103.4s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mupper50 fold 1: train 159 (loss 0.4476 -> 0.053, 352s) | test 252 + extra 0 (103.9s)
+   mupper50 fold 2: train 162 (loss 0.4539 -> 0.0508, 361s) | test 234 + extra 0 (96.5s)
+   mupper50 fold 3: train 162 (loss 0.4523 -> 0.047, 363s) | test 234 + extra 0 (95.1s)
+   mupper50 fold 4: train 162 (loss 0.443 -> 0.0489, 363s) | test 234 + extra 0 (93.1s)
+   mlower50: train on ['standard'], 5 epoch(s)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798095171.094905    6124 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798095171.148916    6124 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798095174.643415    6124 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Llama-3.2-3B-Instruct | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 44.17it/s]
+   params 3.21B | chat template True | attn sdpa | example prompt tokens 547
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.1592}
+   mupper50: done before, skipped
+   mlower50: train on ['standard'], 5 epoch(s)
+   mlower50 fold 0: train 159 (loss 0.4521 -> 0.0062, 349s) | test 252 + extra 0 (104.0s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mlower50 fold 1: train 159 (loss 0.4324 -> 0.0022, 348s) | test 252 + extra 0 (104.3s)
+   mlower50 fold 2: train 162 (loss 0.4323 -> 0.004, 357s) | test 234 + extra 0 (96.5s)
+   mlower50 fold 3: train 162 (loss 0.4256 -> 0.0042, 359s) | test 234 + extra 0 (95.5s)
+   mlower50 fold 4: train 162 (loss 0.418 -> 0.0025, 359s) | test 234 + extra 0 (93.5s)
+   -> /content/dialect-mh/data/poc/mh/Llama-3.2-3B-Instruct

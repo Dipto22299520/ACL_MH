@@ -1,0 +1,97 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798011722.034506   27395 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798011722.087843   27395 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798011725.458160   27395 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Qwen2.5-3B-Instruct | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 40.65it/s]
+   params 3.09B | chat template True | attn sdpa | example prompt tokens 511
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.7178}
+   zeroshot: 1206 items in 350.3s
+   vlora: Vashantor 9375 pairs, loss 0.3467, 1451s | Vashantor test loss 1.3881 -> 0.2315 | MH items 1206 (524.6s)
+   dlora: train on ['chittagong', 'noakhali', 'sylhet', 'barishal', 'mymensingh'], 1 epoch(s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   dlora fold 0: train 795 (loss 0.1784 -> 0.1784, 427s) | test 252 + extra 53 (162.4s)
+   dlora fold 1: train 795 (loss 0.193 -> 0.193, 423s) | test 252 + extra 29 (147.6s)
+   dlora fold 2: train 810 (loss 0.1775 -> 0.1775, 436s) | test 234 + extra 21 (135.6s)
+   dlora fold 3: train 810 (loss 0.1742 -> 0.1742, 436s) | test 234 + extra 42 (148.0s)
+   dlora fold 4: train 810 (loss 0.1887 -> 0.1887, 437s) | test 234 + extra 34 (136.1s)
+   mix: train on ['standard', 'chittagong', 'noakhali', 'sylhet', 'barishal', 'mymensingh'], 1 epoch(s)
+   mix fold 0: train 954 (loss 0.17 -> 0.17, 509s) | test 252 + extra 53 (162.2s)
+   mix fold 1: train 954 (loss 0.1607 -> 0.1607, 507s) | test 252 + extra 29 (148.3s)
+   mix fold 2: train 972 (loss 0.1669 -> 0.1669, 521s) | test 234 + extra 21 (135.8s)
+   mix fold 3: train 972 (loss 0.1574 -> 0.1574, 525s) | test 234 + extra 42 (148.6s)
+   mix fold 4: train 972 (loss 0.1595 -> 0.1595, 524s) | test 234 + extra 34 (137.0s)
+   cthenm: control adapter 9375 pairs, loss 0.0081 | dialect->Standard test loss 1.3881 -> 1.5246
+   cthenm: merged /content/models/_adapters/Qwen2.5-3B-Instruct/stdcopy
+   cthenm: train on ['standard'], 5 epoch(s)
+   cthenm fold 0: train 159 (loss 0.5112 -> 0.0145, 420s) | test 252 + extra 53 (162.6s)
+   cthenm fold 1: train 159 (loss 0.5108 -> 0.0104, 414s) | test 252 + extra 29 (148.0s)
+   cthenm fold 2: train 162 (loss 0.5013 -> 0.0132, 426s) | test 234 + extra 21 (136.1s)
+   cthenm fold 3: train 162 (loss 0.503 -> 0.0144, 427s) | test 234 + extra 42 (148.3s)
+   cthenm fold 4: train 162 (loss 0.5145 -> 0.0059, 428s) | test 234 + extra 34 (136.7s)
+   -> /content/dialect-mh/data/poc/mh/Qwen2.5-3B-Instruct
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798024638.590467   83695 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798024638.645708   83695 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798024642.011883   83695 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Qwen2.5-3B-Instruct | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 40.89it/s]
+   params 3.09B | chat template True | attn sdpa | example prompt tokens 511
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.7178}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 40.56it/s]
+   mtrans: translated 1005 dialect messages (3576 sentences) in 531s -> translations_vlora.jsonl
+   mtrans: train on ['standard'], 5 epoch(s)
+   mtrans fold 0: train 159 (loss 0.6605 -> 0.0067, 420s) | test 252 + extra 0 (241.2s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mtrans fold 1: train 159 (loss 0.6542 -> 0.0085, 414s) | test 252 + extra 0 (239.3s)
+   mtrans fold 2: train 162 (loss 0.636 -> 0.0043, 426s) | test 234 + extra 0 (226.7s)
+   mtrans fold 3: train 162 (loss 0.6311 -> 0.0054, 427s) | test 234 + extra 0 (223.4s)
+   mtrans fold 4: train 162 (loss 0.6508 -> 0.0119, 427s) | test 234 + extra 0 (215.6s)
+   -> /content/dialect-mh/data/poc/mh/Qwen2.5-3B-Instruct
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798051429.680049  200785 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798051429.739981  200785 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798051433.122851  200785 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== Qwen2.5-3B-Instruct | transformers 4.57.1 | items per variety {'standard': 201, 'chittagong': 201, 'noakhali': 201, 'sylhet': 201, 'barishal': 201, 'mymensingh': 201}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 40.09it/s]
+   params 3.09B | chat template True | attn sdpa | example prompt tokens 511
+   scorer: {'scorer': 'fast', 'check_tier_same': '12/12', 'check_tier_max_abs_diff': 0.7178}
+   mlora: train on ['standard'], 5 epoch(s)
+   mlora fold 0: train 159 (loss 0.6605 -> 0.0067, 420s) | test 252 + extra 941 (551.6s)
+/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:196: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+   mlora fold 1: train 159 (loss 0.6542 -> 0.0085, 414s) | test 252 + extra 953 (556.5s)
+   mlora fold 2: train 162 (loss 0.636 -> 0.0029, 426s) | test 234 + extra 855 (503.9s)
+   mlora fold 3: train 162 (loss 0.6311 -> 0.006, 427s) | test 234 + extra 888 (522.4s)
+   mlora fold 4: train 162 (loss 0.6508 -> 0.0129, 428s) | test 234 + extra 880 (504.5s)
+   mlora_cd50: train on ['standard'], 5 epoch(s)
+   mlora_cd50 fold 0: train 159 (loss 0.6865 -> 0.0218, 402s, 391 cue-dropped) | test 252 + extra 941 (554.5s)
+   mlora_cd50 fold 1: train 159 (loss 0.6791 -> 0.0189, 398s, 399 cue-dropped) | test 252 + extra 953 (557.3s)
+   mlora_cd50 fold 2: train 162 (loss 0.6568 -> 0.0215, 406s, 421 cue-dropped) | test 234 + extra 855 (506.7s)
+   mlora_cd50 fold 3: train 162 (loss 0.6754 -> 0.0193, 407s, 420 cue-dropped) | test 234 + extra 888 (521.4s)
+   mlora_cd50 fold 4: train 162 (loss 0.6658 -> 0.0195, 408s, 428 cue-dropped) | test 234 + extra 880 (505.7s)
+   vthenm: merged /content/models/_adapters/Qwen2.5-3B-Instruct/vashantor
+   vthenm: train on ['standard'], 5 epoch(s)
+   vthenm fold 0: train 159 (loss 0.5363 -> 0.0106, 420s) | test 252 + extra 941 (550.9s)
+   vthenm fold 1: train 159 (loss 0.5057 -> 0.0115, 414s) | test 252 + extra 953 (557.4s)
+   vthenm fold 2: train 162 (loss 0.5159 -> 0.0094, 426s) | test 234 + extra 855 (506.8s)
+   vthenm fold 3: train 162 (loss 0.5302 -> 0.0101, 427s) | test 234 + extra 888 (519.0s)
+   vthenm fold 4: train 162 (loss 0.5003 -> 0.0091, 428s) | test 234 + extra 880 (503.6s)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 39.24it/s]
+   vthenm_cd50: merged /content/models/_adapters/Qwen2.5-3B-Instruct/vashantor
+   vthenm_cd50: train on ['standard'], 5 epoch(s)
+   vthenm_cd50 fold 0: train 159 (loss 0.5446 -> 0.0191, 402s, 391 cue-dropped) | test 252 + extra 941 (552.9s)
+   vthenm_cd50 fold 1: train 159 (loss 0.5334 -> 0.019, 398s, 399 cue-dropped) | test 252 + extra 953 (557.3s)
+   vthenm_cd50 fold 2: train 162 (loss 0.522 -> 0.0226, 406s, 421 cue-dropped) | test 234 + extra 855 (506.1s)
+   vthenm_cd50 fold 3: train 162 (loss 0.5435 -> 0.0197, 407s, 420 cue-dropped) | test 234 + extra 888 (523.2s)
+   vthenm_cd50 fold 4: train 162 (loss 0.5271 -> 0.0181, 408s, 428 cue-dropped) | test 234 + extra 880 (505.4s)
+   -> /content/dialect-mh/data/poc/mh/Qwen2.5-3B-Instruct
